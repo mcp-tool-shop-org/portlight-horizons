@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "pins": {
+    "129582a4bc401c4d:ja": {
+      "lang": "ja",
+      "source": "- **Reacting 18-Good Economy & Guild Contracts:** Monotonic unit-by-unit `quote_buy` and `quote_sell` port pricing (zero buy/sell arbitrage), FIFO cargo lots, timed Merchant Guild delivery charters, four hull classes (Coastal Sloop, Swift Cutter, Trade Brigantine, Merchant Galleon) with Cargo / Cabins / Guns shipyard refits, and Trade, Discovery, and Naval Fame tracks.",
+      "translation": "- **変動する18品目の経済とギルド契約:** 売買裁定（アービトラージ）を排した単調な単位ごとの `quote_buy` / `quote_sell` 港湾価格設定、FIFO貨物ロット、期限付きの商人ギルド輸送契約、4種類の船体クラス（沿岸スループ、高速カッター、貿易ブリガンティン、商船ガレオン）と船倉・船室・砲門の造船所改装、そして交易・発見・海戦の3つの名声トラックを備えています。",
+      "pinnedAt": "2026-12-02T09:18:18.805Z"
+    },
+    "599f7a4123878dba:ja": {
+      "lang": "ja",
+      "source": "Code is licensed under the [MIT License](LICENSE) (`Copyright (c) 2026 mcp-tool-shop`). Original Salt Road artwork under `assets/art/` is licensed under **CC BY 4.0** (attribution: `mcp-tool-shop`).",
+      "translation": "コードは[MITライセンス](LICENSE)（`Copyright (c) 2026 mcp-tool-shop`）でライセンスされています。オリジナルの**Salt Road**アートワークは`assets/art/`の下で**CC BY 4.0**（帰属表示：`mcp-tool-shop`）でライセンスされています。",
+      "pinnedAt": "2026-12-02T09:18:18.807Z"
+    },
+    "8cbcf99928921059:ja": {
+      "lang": "ja",
+      "source": "- **20 Painted 2.5D Harbours & Specialist Officers:** Step ashore onto twenty bespoke Salt Road waterfront panoramas with calibrated perspective stone quays, animated water shimmer, and dusk/moonlight lighting to visit the **Market Exchange**, **Harbour Tavern**, **Merchant Guildhall**, and **Master Shipyard**.",
+      "translation": "- **20の絵画的な2.5D港と専門士官:** 遠近法が調整された石造りの埠頭、揺らめく水面、夕暮れや月明かりのライティングを備えた20種類の特注 **Salt Road** ウォーターフロント絵画に上陸し、**市場取引所**、**港の酒場**、**商人ギルドホール**、**造船所**を訪れることができます。",
+      "pinnedAt": "2026-12-02T09:18:18.806Z"
+    },
+    "ce3470ce1cda4e95:ja": {
+      "lang": "ja",
+      "source": "- **Data accessed:** Reads bundled project assets (`res://`) and writes local JSON save slots (`slot_1.json`–`slot_3.json`, `autosave.json`, and `.bak` backups) exclusively inside Godot's per-user application directory (`user://saves/`).\n- **No telemetry or network egress:** Makes zero network requests, collects zero analytics, and handles no credentials, wallets, or external secrets.\n- Full reporting and scope policy: [SECURITY.md](SECURITY.md).",
+      "translation": "- **アクセスされるデータ:** バンドルされたプロジェクトアセット（**`res://`**）を読み取り、ローカルのJSONセーブスロット（**`slot_1.json`**–**`slot_3.json`**、**`autosave.json`**、および**`.bak`**のバックアップ）を、**Godot**のユーザーごとのアプリケーションディレクトリ（**`user://saves/`**）内にのみ書き込みます。\n- **テレメトリやネットワークへの送信はなし:** ネットワークリクエストは行わず、分析データを収集せず、認証情報、ウォレット、または外部の秘密情報を処理しません。\n- 完全なレポートと範囲ポリシー: [SECURITY.md](SECURITY.md)。",
+      "pinnedAt": "2026-12-02T09:18:18.807Z"
+    }
+  }
+}
