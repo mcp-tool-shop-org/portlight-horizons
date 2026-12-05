@@ -1,0 +1,38 @@
+summary: ""
+boundaries:
+  - name: .github
+    globs:
+      - .github/**
+    role: config
+  - name: assets
+    globs:
+      - assets/**
+    role: config
+  - name: data
+    globs:
+      - data/**
+    role: data
+  - name: docs
+    globs:
+      - docs/**
+    role: docs
+  - name: root
+    globs:
+      - "*"
+    role: config
+  - name: scenes
+    globs:
+      - scenes/**
+    role: code
+  - name: scripts
+    globs:
+      - scripts/**
+    role: code
+  - name: shaders
+    globs:
+      - shaders/**
+    role: config
+  - name: site
+    globs:
+      - site/**
+    role: site
