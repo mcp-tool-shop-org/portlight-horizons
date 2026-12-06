@@ -1,6 +1,6 @@
 # Characters, Playable Captains, Mates & Rival Corsairs Canon
 
-All portraits render in unified **`salt_road_2512`** painterly gouache style (historically authentic early-modern maritime realism, zero anime, zero glossy 3D, zero text labels).
+All portraits render in unified **`saltroad-v4`** painterly gouache style (trained from `Qwen-Image-2512`; historically authentic early-modern maritime realism, zero anime, zero glossy 3D, zero text labels).
 
 ---
 

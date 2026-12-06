@@ -950,20 +950,316 @@
       "externals": 0,
       "files": [
         {
-          "hash": "c50fc68428a5efcf35233de21453aa306652e314b5399742e6a2cf6f2d76a9da",
+          "hash": "892ec9f874bddc1bf18c37f7819d571fa279307a3b33861c29d4d152bacb3baa",
           "path": "docs/canon/BIBLE.md"
+        },
+        {
+          "hash": "33b07462c93bb37c12f865bf6d604a9ce8e22bbeb18f7755013c276396ab9787",
+          "path": "docs/canon/README.md"
         },
         {
           "hash": "60f566a1366cde847da8e7cc8f300c274a898316af41cd1bf3fcad94f7b94b14",
           "path": "docs/canon/art_briefs.jsonl"
         },
         {
-          "hash": "305b4a7f784914444495d4e880060bfba7086d13ce863bdba4d390b642a4f5e5",
+          "hash": "27dadd7c28f1aa74810c12579b2146c934756be366e53a9a83b57faac443be53",
+          "path": "docs/canon/art_briefs_v2_expansion.jsonl"
+        },
+        {
+          "hash": "c48b934e64cc5b19835bf159a47a054be3ae30c88661c1a8ab445b9266c3304e",
+          "path": "docs/canon/captains/README.md"
+        },
+        {
+          "hash": "af4b24e702c5a6b12eeb900e1b39935c77dc9b23611ddd30089581b898960c79",
+          "path": "docs/canon/captains/ernst_scholar.md"
+        },
+        {
+          "hash": "aef3c77c8d40578613fd42146a62cb7d874ce96a5a9e30fc375157d23ae02b99",
+          "path": "docs/canon/captains/henrik_privateer.md"
+        },
+        {
+          "hash": "9bda0afc611018c2a9d24f9983d748a506db8c264a6bed25e77cc89d9b226afe",
+          "path": "docs/canon/captains/joao_navigator.md"
+        },
+        {
+          "hash": "6b5862bc090bc0d664d394973c9d6dbdcb079baa5ac65a43a60209423c64677b",
+          "path": "docs/canon/captains/lorenzo_merchant.md"
+        },
+        {
+          "hash": "1009247da2a4f9c1746b660ba8eb4440815e503adc957a7b97d8c94e98aca1ff",
+          "path": "docs/canon/captains/tariq_prince.md"
+        },
+        {
+          "hash": "bfaa101a64c84ef169004e2edc474ee0053274d1be3cebf0759b00571328e59c",
+          "path": "docs/canon/captains/vasco_smuggler.md"
+        },
+        {
+          "hash": "a49248f4831ee31506850c6301e0881aed7eef0fc2bc81d0d3820b2f1a26764f",
           "path": "docs/canon/characters.md"
+        },
+        {
+          "hash": "3b3ca11289582f76b7c380973bdcee87e2504f7998b6405570ed44835b1de31a",
+          "path": "docs/canon/corsairs/README.md"
+        },
+        {
+          "hash": "144dac8047c3f0ed9a225b520f0f6519f2a25d33d8a803502bf18595783a4b15",
+          "path": "docs/canon/corsairs/pirate_old_coral.md"
+        },
+        {
+          "hash": "0371a8d0d72b50116d4f9cda1bff63b10f3641a5d557fde18566f3c0939c092c",
+          "path": "docs/canon/corsairs/pirate_scarlet_ana.md"
+        },
+        {
+          "hash": "796dab739976a5eb492cc119c4a0cb363b1a348c212e2bd7577a55c89d5551c8",
+          "path": "docs/canon/corsairs/pirate_sergeant_kruze.md"
+        },
+        {
+          "hash": "6c3bee81f8161f0c2f0df0ad56c9a43c3abde0e0bcdc3df9a4526b2bd149c443",
+          "path": "docs/canon/corsairs/pirate_typhoon_mei.md"
+        },
+        {
+          "hash": "3fcc712c1c1934c38393de9f0e9056077b04294d3af302bad3f1818c2816d464",
+          "path": "docs/canon/discoveries/README.md"
+        },
+        {
+          "hash": "2e2023bc4b3cf938b5e9825289ea02ef3a6b748e4c22c69f44f16e9bcbb0fc7c",
+          "path": "docs/canon/discoveries/disc_amphora_reef.md"
+        },
+        {
+          "hash": "04aff1e25e1736a02885069e3ff7e0210de99dacb6748c32dfc0fd56e471afa7",
+          "path": "docs/canon/discoveries/disc_banyan_temple.md"
+        },
+        {
+          "hash": "9cc8e007121f212d21b4742bcf68b597513609776fd1f67476dbc081f1ce9b7f",
+          "path": "docs/canon/discoveries/disc_baobab_cape.md"
+        },
+        {
+          "hash": "9bb3a1fd8baf9df7bf8bd5703626d8a780da9e6022992b25a00959e8c2e26711",
+          "path": "docs/canon/discoveries/disc_bronze_bell.md"
+        },
+        {
+          "hash": "430d3cb68c500b01b1c6ec69079df079a30fc1d4c75a8f35e43584fa2a7bd542",
+          "path": "docs/canon/discoveries/disc_colossus_foot.md"
+        },
+        {
+          "hash": "96cf6106721d558a97cb3d3e7eafc778228b8324f2c95f5f163b42e407f56443",
+          "path": "docs/canon/discoveries/disc_fjord_runestones.md"
+        },
+        {
+          "hash": "54097d886dfad4f76405220f24f429317b30a67e6d1616237e382d6e149b398f",
+          "path": "docs/canon/discoveries/disc_giant_clam_reef.md"
+        },
+        {
+          "hash": "97eaa9941d566bd1e76a9189eccecad65d6274f10c7d91f197efa61345a31287",
+          "path": "docs/canon/discoveries/disc_golden_pagoda.md"
+        },
+        {
+          "hash": "5f239f4cd2033f5cb248b0643359f86641a2f3dc2bf88af865da17d2d9536359",
+          "path": "docs/canon/discoveries/disc_ivory_atoll.md"
+        },
+        {
+          "hash": "2561435e6b30e523fdece6ff80dbefbdf778653b6f72d6350db0065d54f38384",
+          "path": "docs/canon/discoveries/disc_lost_caravel.md"
+        },
+        {
+          "hash": "04ef50de657023cbf7cbea005ad7f5604cba1ed4c8981bc1e65f33f295a04cb7",
+          "path": "docs/canon/discoveries/disc_porcelain_shoal.md"
+        },
+        {
+          "hash": "530ec09f459557e9c8728ba08554acc8a08ed064366b851c07df77d9911d796f",
+          "path": "docs/canon/discoveries/disc_salt_pillars.md"
+        },
+        {
+          "hash": "6ab35b9d8252e54e85b899a5465673d6895ed900d1ca28ab8f3ff184f6c3ddbc",
+          "path": "docs/canon/discoveries/disc_singing_caldera.md"
+        },
+        {
+          "hash": "dbc7b0f205c5610b455b69b3a0fa4bd7cc61b98a75a960e14418ef1c50735a9b",
+          "path": "docs/canon/discoveries/disc_star_atoll.md"
+        },
+        {
+          "hash": "16abf17e1a012fcd945b1771e1e06f1683408e7210b12aaa6e952a6b0b292428",
+          "path": "docs/canon/discoveries/disc_whale_cape.md"
+        },
+        {
+          "hash": "29b4e23b7c8c54527269a4b6a6452b1e740e6861e617dc6feedfe0a5dbf52464",
+          "path": "docs/canon/economy/README.md"
+        },
+        {
+          "hash": "9a4280d72e9d33faec644f8dc9af1f115e3d007d5260d04f0ecd6e0083676438",
+          "path": "docs/canon/economy/contracts.md"
+        },
+        {
+          "hash": "0222ea1dc22b274bd84b4313bd80c5e0258815c7f233c4d2b9085c01cc3107e5",
+          "path": "docs/canon/economy/goods.md"
+        },
+        {
+          "hash": "b58cd7d36429ecdebac8061975da15dc2f7bfce1f58a138117747d33d768096c",
+          "path": "docs/canon/lanes/README.md"
+        },
+        {
+          "hash": "4a3c96ddeef9d007b038c3ecf56d627e502acd8849926267145d2123d715cb81",
+          "path": "docs/canon/lanes/east_indies.md"
+        },
+        {
+          "hash": "47392d093bf69c6764c50a0dc5712f71773c0b6ad7dfe07a58b9e9fd3e456b9f",
+          "path": "docs/canon/lanes/inter_regional.md"
+        },
+        {
+          "hash": "fcdfbbd2c32068147c5fc30e65105ac2a47dc5aaa26a91b59908860c8cc48a8d",
+          "path": "docs/canon/lanes/mediterranean.md"
+        },
+        {
+          "hash": "3e29588749e76e00e3918de660dd994d4dee0b0183dfa30c060d28f30d2070c8",
+          "path": "docs/canon/lanes/north_atlantic.md"
+        },
+        {
+          "hash": "979af4836c1c679ba17218179a572811a0505564341ee6b97956a37cd1732465",
+          "path": "docs/canon/lanes/south_seas.md"
+        },
+        {
+          "hash": "2d1d9faefbf3a69e6a9d7ff1cbd8b58e5c4ea8a956d794544914c187bd0b47da",
+          "path": "docs/canon/lanes/west_africa.md"
+        },
+        {
+          "hash": "bf0daa9654f989ada549a9c15b606d1eb86328accef62ef51b01e7c37c147618",
+          "path": "docs/canon/mates/README.md"
+        },
+        {
+          "hash": "5d33d10bdf9289333f19b588d73d2d91e156c845a1c8e761d969486e188c6b15",
+          "path": "docs/canon/mates/comp_diogo.md"
+        },
+        {
+          "hash": "78df9ff3416f1c2a2d352bdb9e433e1589ecfe178fb6dd94c0f3ba4d1b078cdb",
+          "path": "docs/canon/mates/comp_dr_brandt.md"
+        },
+        {
+          "hash": "52151c186e4d6f9652c558d01f0d5ac2fb9c7cedb35972a4f3a6ba1d0bea5070",
+          "path": "docs/canon/mates/comp_nasser.md"
+        },
+        {
+          "hash": "9bd877232049ac772599e49f0b2649b88eafa2bae8940eb0fc7f20eec0c5ba87",
+          "path": "docs/canon/mates/comp_old_henry.md"
+        },
+        {
+          "hash": "06b0c9369513a8a1819a1180a9e929e5cd1a41cb072782c67055f2d6187a03f7",
+          "path": "docs/canon/mates/comp_rui_campos.md"
+        },
+        {
+          "hash": "8fcb1bf2cf0e115b90fd83a6d9bc81fb00165a48d26cfad1de91dd98a5dabf17",
+          "path": "docs/canon/mates/comp_tomasz.md"
+        },
+        {
+          "hash": "b67118d3e1f4a90fd3a09ca044778ead8827a7766b0fff90e83e589808e14e0d",
+          "path": "docs/canon/npcs/README.md"
+        },
+        {
+          "hash": "31ae7de1bc762a6726e6fc5b705ad98e281a61aaf6b1761932e611a8e0541a2d",
+          "path": "docs/canon/ports/README.md"
+        },
+        {
+          "hash": "edd6b6118292ba02e4c49a00720814380ea95575133cb32dc101083a84ed85ea",
+          "path": "docs/canon/ports/al_manar.md"
+        },
+        {
+          "hash": "5c029d3e39bcc675747d49981fd68866f82e6329de51113765695242d8369005",
+          "path": "docs/canon/ports/coral_throne.md"
+        },
+        {
+          "hash": "3eb78ab20dfe94992777ea258bee5057689f057609765cd8f1b535bce971b816",
+          "path": "docs/canon/ports/corsairs_rest.md"
+        },
+        {
+          "hash": "8f612f806da21264e176251f2b9916662ad6ff6035c36bb90f889e0525ba7c9a",
+          "path": "docs/canon/ports/crosswind_isle.md"
+        },
+        {
+          "hash": "3a874ff1c846b3c37d67143b88d8985ef2b464fa298f42e638c82642f2348655",
+          "path": "docs/canon/ports/dragons_gate.md"
+        },
+        {
+          "hash": "dab50a1eca911fc5bc17935d222e22f882350448f7b7668e11a98ae2eb06530c",
+          "path": "docs/canon/ports/ember_isle.md"
+        },
+        {
+          "hash": "ffd163d46ee719d071e4470c5fd9b0b1d94d7ab350240c54c7a9d63b2f189086",
+          "path": "docs/canon/ports/iron_point.md"
+        },
+        {
+          "hash": "590671015a514485ab32bec1802153f8e728967f317a184d212ba1c425b39071",
+          "path": "docs/canon/ports/ironhaven.md"
+        },
+        {
+          "hash": "678baf44c9a479f2d6f8c3c6ad7e4002a33896fdc30020c2afd9756f809bb57d",
+          "path": "docs/canon/ports/jade_port.md"
+        },
+        {
+          "hash": "108b6f8d8b4770b71439d96226790322538a95eb752d3ffb4d69d1b50ea03584",
+          "path": "docs/canon/ports/monsoon_reach.md"
+        },
+        {
+          "hash": "6a8ef079ea355a2c2fff8fb95d404c9d4e516f0fcfcf420eebfaf66c1e05a486",
+          "path": "docs/canon/ports/palm_cove.md"
+        },
+        {
+          "hash": "a93132e4cf2c3f3b1e11613bb4ea570e588f9558f1e039713e10c8ff7c246a23",
+          "path": "docs/canon/ports/pearl_shallows.md"
+        },
+        {
+          "hash": "63d83b7f102469d86185223aa50d7315c0f2e91ce92ccbcea17438fe392feefb",
+          "path": "docs/canon/ports/porto_novo.md"
+        },
+        {
+          "hash": "d802141e6391719b7b316b780df48b7a1ad6266f234b878ab7ebacad4b33dd38",
+          "path": "docs/canon/ports/silk_haven.md"
+        },
+        {
+          "hash": "f53878ba7b56a1ef392e2790ef32098afd01be6e57bcf790114b22b67e7e8aee",
+          "path": "docs/canon/ports/silva_bay.md"
+        },
+        {
+          "hash": "0de98e653239b8b08e62f657fd282c267c41fe48d6752b9ebdabb57e1733d31d",
+          "path": "docs/canon/ports/spice_narrows.md"
+        },
+        {
+          "hash": "f5d9fdc6e3280dc1ce11058f0f67e292f32a8246fb3d35b22014190ed0e9533f",
+          "path": "docs/canon/ports/stormwall.md"
+        },
+        {
+          "hash": "1512be357cd8d1df5a4df08d58715dbcb6e436cced4d9d59d2f7639c3b34e484",
+          "path": "docs/canon/ports/sun_harbor.md"
+        },
+        {
+          "hash": "2a29b8bba9e7d855613228e179e9fc2b269e4e8d579aea43a4243c8a6c3b466e",
+          "path": "docs/canon/ports/thornport.md"
+        },
+        {
+          "hash": "67a20071af4cefb2f74fef5e9f4b1deba5fc3e9afd3242071c99bdf30a321ca2",
+          "path": "docs/canon/ports/typhoon_anchorage.md"
         },
         {
           "hash": "06cd1dc2d59372a1aa280511fbaf6567e079393d345d004d6fd73f9ca4697f88",
           "path": "docs/canon/regions.md"
+        },
+        {
+          "hash": "f75c49530db5cefac412c8ea19263d86abfc65da52bbdfec4cf88f4a55df9a41",
+          "path": "docs/canon/ships/README.md"
+        },
+        {
+          "hash": "589585318768bac38ab653fe12a7b4c686776c52efff4d9baecebdd860cb5119",
+          "path": "docs/canon/ships/brigantine.md"
+        },
+        {
+          "hash": "2ac93fdebb005a25980c0a2934df05addff77168896a0f3dbaf2b2974e2bd8dc",
+          "path": "docs/canon/ships/cutter.md"
+        },
+        {
+          "hash": "5d7e708a71c76da38a2b67651b861a387c8abebc4744c9a08478387fb19f4976",
+          "path": "docs/canon/ships/galleon.md"
+        },
+        {
+          "hash": "f3a23906dff7ee39ff9844a298b6e7de447df980838b1ae57b7154ffb93592b3",
+          "path": "docs/canon/ships/sloop.md"
         }
       ],
       "globs": [
@@ -1123,6 +1419,7 @@
           "exports": [
             "arrival_count",
             "arrival_line",
+            "corsair_id_for_vessel",
             "corsair_ids",
             "corsair_line",
             "corsair_name",
@@ -1130,7 +1427,7 @@
             "reload",
             "rumor_count"
           ],
-          "hash": "21681f5c9cbec0ad56fad76efeeb99021f539f50fd474c83ae5c42a4b5607409",
+          "hash": "7104f29e1c8a0717005f7364f0015868c68f254b7b85e58ddba0501ecd8aff50",
           "path": "scripts/canon_flavor.gd"
         },
         {
@@ -1249,7 +1546,7 @@
             "to_dict",
             "turn_in_contract"
           ],
-          "hash": "4b51e80747135b1f242a43a7b39959c4ddec710bd027681cd78c73e58a8151ad",
+          "hash": "193e7185d3ae526c36e8319c765b9acd5a53041721531a2ff3e88aafbf7afdb0",
           "importsFiles": [
             "scripts/sea_hud.gd",
             "scripts/ship_controller.gd",
@@ -1451,7 +1748,7 @@
                       "via": "_stub_ship"
                     },
                     {
-                      "line": 379,
+                      "line": 381,
                       "name": "save_game",
                       "target": {
                         "file": "scripts/save_manager.gd"
@@ -1459,7 +1756,7 @@
                       "via": "_test_save_roundtrip"
                     },
                     {
-                      "line": 380,
+                      "line": 382,
                       "name": "load_raw_slot",
                       "target": {
                         "file": "scripts/save_manager.gd"
@@ -1467,7 +1764,7 @@
                       "via": "_test_save_roundtrip"
                     },
                     {
-                      "line": 390,
+                      "line": 392,
                       "name": "save_game",
                       "target": {
                         "file": "scripts/save_manager.gd"
@@ -1475,7 +1772,7 @@
                       "via": "_test_save_roundtrip"
                     },
                     {
-                      "line": 397,
+                      "line": 399,
                       "name": "load_raw_slot",
                       "target": {
                         "file": "scripts/save_manager.gd"
@@ -1483,7 +1780,7 @@
                       "via": "_test_save_roundtrip"
                     },
                     {
-                      "line": 418,
+                      "line": 420,
                       "name": "arrival_count",
                       "target": {
                         "file": "scripts/canon_flavor.gd"
@@ -1491,7 +1788,7 @@
                       "via": "_test_flavor_coverage"
                     },
                     {
-                      "line": 418,
+                      "line": 420,
                       "name": "arrival_line",
                       "target": {
                         "file": "scripts/canon_flavor.gd"
@@ -1499,7 +1796,7 @@
                       "via": "_test_flavor_coverage"
                     },
                     {
-                      "line": 429,
+                      "line": 431,
                       "name": "rumor_count",
                       "target": {
                         "file": "scripts/canon_flavor.gd"
@@ -1507,7 +1804,7 @@
                       "via": "_test_flavor_coverage"
                     },
                     {
-                      "line": 429,
+                      "line": 431,
                       "name": "regional_rumor",
                       "target": {
                         "file": "scripts/canon_flavor.gd"
@@ -1515,7 +1812,7 @@
                       "via": "_test_flavor_coverage"
                     },
                     {
-                      "line": 433,
+                      "line": 435,
                       "name": "corsair_ids",
                       "target": {
                         "file": "scripts/canon_flavor.gd"
@@ -1523,7 +1820,7 @@
                       "via": "_test_flavor_coverage"
                     },
                     {
-                      "line": 436,
+                      "line": 438,
                       "name": "corsair_line",
                       "target": {
                         "file": "scripts/canon_flavor.gd"
@@ -1729,7 +2026,7 @@
           "path": "scripts/main_sea.gd.uid"
         },
         {
-          "entry": "start_duel",
+          "entry": "step_duel",
           "entryRule": 4,
           "exports": [
             "exit_duel",
@@ -1738,7 +2035,7 @@
             "start_duel",
             "step_duel"
           ],
-          "hash": "581eab514cec1aba4d6fa44915cfa95d2bb993cb8d672b3927c3f7c9a2ba90be",
+          "hash": "bb3119fab118693a378900c728c142c1090a17e426621392188ef71e736142db",
           "importsFiles": [
             "scripts/canon_flavor.gd",
             "scripts/economy_manager.gd",
@@ -1748,6 +2045,13 @@
           "sequences": [
             {
               "calls": [
+                {
+                  "line": 144,
+                  "name": "corsair_id_for_vessel",
+                  "target": {
+                    "file": "scripts/canon_flavor.gd"
+                  }
+                },
                 {
                   "line": 144,
                   "name": "corsair_line",
@@ -1763,6 +2067,14 @@
             },
             {
               "calls": [
+                {
+                  "line": 262,
+                  "name": "corsair_id_for_vessel",
+                  "target": {
+                    "file": "scripts/canon_flavor.gd"
+                  },
+                  "via": "_finish_duel"
+                },
                 {
                   "line": 264,
                   "name": "corsair_line",
@@ -1781,6 +2093,13 @@
               "calls": [
                 {
                   "line": 215,
+                  "name": "corsair_id_for_vessel",
+                  "target": {
+                    "file": "scripts/canon_flavor.gd"
+                  }
+                },
+                {
+                  "line": 215,
                   "name": "corsair_line",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
@@ -1794,6 +2113,14 @@
             },
             {
               "calls": [
+                {
+                  "line": 262,
+                  "name": "corsair_id_for_vessel",
+                  "target": {
+                    "file": "scripts/canon_flavor.gd"
+                  },
+                  "via": "_finish_duel"
+                },
                 {
                   "line": 264,
                   "name": "corsair_line",
@@ -1811,6 +2138,13 @@
             {
               "calls": [
                 {
+                  "line": 262,
+                  "name": "corsair_id_for_vessel",
+                  "target": {
+                    "file": "scripts/canon_flavor.gd"
+                  }
+                },
+                {
                   "line": 264,
                   "name": "corsair_line",
                   "target": {
@@ -1827,11 +2161,35 @@
               "calls": [
                 {
                   "line": 215,
+                  "name": "corsair_id_for_vessel",
+                  "target": {
+                    "file": "scripts/canon_flavor.gd"
+                  },
+                  "via": "_fire_enemy_broadside"
+                },
+                {
+                  "line": 215,
                   "name": "corsair_line",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
                   },
                   "via": "_fire_enemy_broadside"
+                },
+                {
+                  "line": 262,
+                  "name": "corsair_id_for_vessel",
+                  "target": {
+                    "file": "scripts/canon_flavor.gd"
+                  },
+                  "via": "_finish_duel"
+                },
+                {
+                  "line": 264,
+                  "name": "corsair_line",
+                  "target": {
+                    "file": "scripts/canon_flavor.gd"
+                  },
+                  "via": "_finish_duel"
                 }
               ],
               "exported": true,
@@ -1936,7 +2294,7 @@
           "path": "scripts/sea_atmosphere.gd.uid"
         },
         {
-          "entry": "setup",
+          "entry": "open_encounter",
           "entryRule": 4,
           "exports": [
             "angle_to_compass",
@@ -1952,7 +2310,7 @@
             "show_toast",
             "update_hud"
           ],
-          "hash": "77359c68bacb80c4fbc3d59d611d93376fa425c03b2758b695853fb9a7519401",
+          "hash": "1cd9b711b2a9a1f182ec3809a9a82473cf19cc6d8c9b0d544d710f8788cd7206",
           "importsFiles": [
             "scripts/canon_flavor.gd",
             "scripts/economy_manager.gd",
@@ -1980,6 +2338,13 @@
             },
             {
               "calls": [
+                {
+                  "line": 295,
+                  "name": "corsair_id_for_vessel",
+                  "target": {
+                    "file": "scripts/canon_flavor.gd"
+                  }
+                },
                 {
                   "line": 295,
                   "name": "corsair_line",
@@ -2054,7 +2419,7 @@
           "exports": [
             "run_all"
           ],
-          "hash": "69109fcb103bd29d5b6a0f73b62172934126bc3be413a4b1a22cb95969ea9ae2",
+          "hash": "b43defdd408e79b373da29533f3e8ae0887ddf350a695a6c7b92a3a9f9731569",
           "importsFiles": [
             "scripts/canon_flavor.gd",
             "scripts/economy_manager.gd",
@@ -2085,7 +2450,7 @@
                   "via": "_stub_ship"
                 },
                 {
-                  "line": 379,
+                  "line": 381,
                   "name": "save_game",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -2093,7 +2458,7 @@
                   "via": "_test_save_roundtrip"
                 },
                 {
-                  "line": 380,
+                  "line": 382,
                   "name": "load_raw_slot",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -2101,7 +2466,7 @@
                   "via": "_test_save_roundtrip"
                 },
                 {
-                  "line": 390,
+                  "line": 392,
                   "name": "save_game",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -2109,7 +2474,7 @@
                   "via": "_test_save_roundtrip"
                 },
                 {
-                  "line": 397,
+                  "line": 399,
                   "name": "load_raw_slot",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -2117,7 +2482,7 @@
                   "via": "_test_save_roundtrip"
                 },
                 {
-                  "line": 418,
+                  "line": 420,
                   "name": "arrival_count",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
@@ -2125,7 +2490,7 @@
                   "via": "_test_flavor_coverage"
                 },
                 {
-                  "line": 418,
+                  "line": 420,
                   "name": "arrival_line",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
@@ -2133,7 +2498,7 @@
                   "via": "_test_flavor_coverage"
                 },
                 {
-                  "line": 429,
+                  "line": 431,
                   "name": "rumor_count",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
@@ -2141,7 +2506,7 @@
                   "via": "_test_flavor_coverage"
                 },
                 {
-                  "line": 429,
+                  "line": 431,
                   "name": "regional_rumor",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
@@ -2149,7 +2514,7 @@
                   "via": "_test_flavor_coverage"
                 },
                 {
-                  "line": 433,
+                  "line": 435,
                   "name": "corsair_ids",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
@@ -2157,7 +2522,7 @@
                   "via": "_test_flavor_coverage"
                 },
                 {
-                  "line": 436,
+                  "line": 438,
                   "name": "corsair_line",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
@@ -2165,7 +2530,7 @@
                   "via": "_test_flavor_coverage"
                 },
                 {
-                  "line": 440,
+                  "line": 442,
                   "name": "arrival_line",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
@@ -2173,7 +2538,7 @@
                   "via": "_test_flavor_coverage"
                 },
                 {
-                  "line": 440,
+                  "line": 442,
                   "name": "corsair_line",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
@@ -2181,12 +2546,28 @@
                   "via": "_test_flavor_coverage"
                 },
                 {
-                  "line": 440,
+                  "line": 442,
                   "name": "regional_rumor",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
                   },
                   "via": "_test_flavor_coverage"
+                },
+                {
+                  "line": 491,
+                  "name": "corsair_id_for_vessel",
+                  "target": {
+                    "file": "scripts/canon_flavor.gd"
+                  },
+                  "via": "_test_naval_duel"
+                },
+                {
+                  "line": 495,
+                  "name": "corsair_line",
+                  "target": {
+                    "file": "scripts/canon_flavor.gd"
+                  },
+                  "via": "_test_naval_duel"
                 }
               ],
               "exported": true,
@@ -2379,14 +2760,14 @@
             {
               "calls": [
                 {
-                  "line": 379,
+                  "line": 381,
                   "name": "save_game",
                   "target": {
                     "file": "scripts/save_manager.gd"
                   }
                 },
                 {
-                  "line": 380,
+                  "line": 382,
                   "name": "load_raw_slot",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -2401,14 +2782,14 @@
                   "via": "_fresh_economy"
                 },
                 {
-                  "line": 390,
+                  "line": 392,
                   "name": "save_game",
                   "target": {
                     "file": "scripts/save_manager.gd"
                   }
                 },
                 {
-                  "line": 397,
+                  "line": 399,
                   "name": "load_raw_slot",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -2423,63 +2804,63 @@
             {
               "calls": [
                 {
-                  "line": 418,
+                  "line": 420,
                   "name": "arrival_count",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
                   }
                 },
                 {
-                  "line": 418,
+                  "line": 420,
                   "name": "arrival_line",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
                   }
                 },
                 {
-                  "line": 429,
+                  "line": 431,
                   "name": "rumor_count",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
                   }
                 },
                 {
-                  "line": 429,
+                  "line": 431,
                   "name": "regional_rumor",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
                   }
                 },
                 {
-                  "line": 433,
+                  "line": 435,
                   "name": "corsair_ids",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
                   }
                 },
                 {
-                  "line": 436,
+                  "line": 438,
                   "name": "corsair_line",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
                   }
                 },
                 {
-                  "line": 440,
+                  "line": 442,
                   "name": "arrival_line",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
                   }
                 },
                 {
-                  "line": 440,
+                  "line": 442,
                   "name": "corsair_line",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
                   }
                 },
                 {
-                  "line": 440,
+                  "line": 442,
                   "name": "regional_rumor",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
@@ -2490,6 +2871,28 @@
               "invokedAtTopLevel": false,
               "isDefaultExport": false,
               "name": "_test_flavor_coverage"
+            },
+            {
+              "calls": [
+                {
+                  "line": 491,
+                  "name": "corsair_id_for_vessel",
+                  "target": {
+                    "file": "scripts/canon_flavor.gd"
+                  }
+                },
+                {
+                  "line": 495,
+                  "name": "corsair_line",
+                  "target": {
+                    "file": "scripts/canon_flavor.gd"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_test_naval_duel"
             }
           ]
         },
@@ -2584,7 +2987,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "f34959c31a5e2f6ff02aafb84c36b792f4b6f4becb54c94d21db9d71bf442ad0",
+          "hash": "f2ab4baae4f49c8f39417a6c878ed5a2814ce827c842f780f9c3181561fcc49d",
           "importNames": [
             {
               "form": "import",
@@ -2693,28 +3096,40 @@
           "path": "site/src/content.config.ts"
         },
         {
-          "hash": "6abfee1ec1705c9f3f6a46a9b2d2e240f9367f1ae475806dabadb74ce3055acf",
+          "hash": "5649d9a0574459e1aa214282dfa7e23921aaf1dfbf865b710b2d3cb1e5e11111",
           "path": "site/src/content/docs/handbook/architecture-and-security.md"
         },
         {
-          "hash": "eb6dadc3f152e37a33a469fb054f637f7b9dfe5cc385417af9b2d63e20182d2a",
+          "hash": "a7b28693436a85b864b9b85675c03461212dcb36e9be596db8b2304926832812",
           "path": "site/src/content/docs/handbook/captains-and-mates.md"
         },
         {
-          "hash": "b9c3398be95d6bab4adfe6093cd6f1560602beb849d6b75ad13547469c60dd49",
+          "hash": "e90b446ac9c556e8918b62237bf719eafe041dff8d2439ec67eb31d4f361a8f5",
+          "path": "site/src/content/docs/handbook/discoveries-and-corsairs.md"
+        },
+        {
+          "hash": "6b6c5c4eeb2f9639fa98e9398097854f215122eef4ef52e113e1e1ff3b92572b",
           "path": "site/src/content/docs/handbook/getting-started.md"
         },
         {
-          "hash": "d36bf73f08f03e80694e694b4947327f73d0f3a09f2a3b8c232b5df008ca618f",
+          "hash": "6da4eb8edbe8d92da89701d21cff6ad73938aa7bd20d677c29384eafad0a5c61",
           "path": "site/src/content/docs/handbook/harbours-and-combat.md"
         },
         {
-          "hash": "a56727fcbb6f1919725a5da6ed03ab145e1a0328c12022725c07c0898eed1a65",
+          "hash": "b19b2ce986c684480dd50737df847abbb9a27e4963efd788bc58bd3c9ee1f8d5",
           "path": "site/src/content/docs/handbook/index.md"
         },
         {
-          "hash": "c3c51a7da032f37a20ec2e4899e0acafbe9e75056c54f1a4e1a829b5cf805add",
+          "hash": "6a4b16837872e316f2d6b7a5b91da84e8a76cd6af4dfe797807f52919a8a5af2",
           "path": "site/src/content/docs/handbook/navigation-and-trade.md"
+        },
+        {
+          "hash": "68d327c95cb457a298ddea9a10fca675a2360cae5c9a55d43c1367c5897f3cd8",
+          "path": "site/src/content/docs/handbook/trade-and-ships.md"
+        },
+        {
+          "hash": "bc3435b7d9c7ba826d6081a8320cb607013b0f5b972d7005278f4adcfd8d8fdf",
+          "path": "site/src/content/docs/handbook/world-atlas.md"
         },
         {
           "hash": "4fb84a646c4d833c33f4058e1ed1775849e855c65e5adb7e45d2a633674bd603",
@@ -3353,8 +3768,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "5c4c703dc2f926822d090d263ef736a786577267",
-    "tracked": 302
+    "commit": "fc35e6bf81fe17da7abbc72fc93ce3432d019744",
+    "tracked": 379
   },
   "landings": [
     {
@@ -4082,17 +4497,6 @@
         }
       ],
       "target": "site/src/content/docs",
-      "writers": []
-    },
-    {
-      "readers": [
-        {
-          "by": "site/astro.config.mjs",
-          "call": "autogenerate",
-          "confidence": "ast"
-        }
-      ],
-      "target": "site/src/content/docs/handbook",
       "writers": []
     }
   ],

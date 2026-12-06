@@ -1,18 +1,14 @@
 # portlight-horizons: how it works
 
-Mapped at 2026-12-06 from commit 5c4c703 by Atlas 1.28.0.
+Mapped at 2026-12-06 from commit fc35e6b by Atlas 1.28.0.
 
 ## What this is
 
 9 parts, mostly GDScript (17 files), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and shell (1). Work enters through 3 doors; CI and the game each reach 2 parts, and CI is followed because a pull request goes through it. It deploys a site to GitHub Pages. People run the game.
 
-## What changed since 2026-12-05 (de8d422)
+## What changed since 2026-12-06 (5c4c703)
 
-- data/canon_flavor.json is now read by scripts/canon_flavor.gd.
-- scripts/canon_flavor.gd is now read by scripts/harbour_desk.gd, scripts/naval_duel.gd, scripts/port_town.gd, scripts/sea_hud.gd and scripts/verify_suite.gd.
-- scripts/economy_manager.gd is now also read by scripts/verify_suite.gd.
-- And 6 more new writers and readers of places.
-- 5 files added and 8 changed content, across 2 parts.
+Nothing structural changed since 2026-12-06; 77 files added and 14 changed content.
 
 ## What comes in
 
