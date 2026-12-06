@@ -12,11 +12,11 @@ Every new campaign begins on the **Captain Select** screen (`scripts/captain_sel
 | Captain | Title | Home Port & Sea | Starting Vessel | Silver | Career Modifiers |
 |---------|-------|-----------------|-----------------|--------|------------------|
 | **Lorenzo Conti** | *The Guild Merchant* | Porto Novo (*Mediterranean*) | Trade Brigantine (`80t`, `6` guns) | `750s` | `+10%` sell margin, `-5%` buy discount |
-| **Mateo Vale** | *The Chart Navigator* | Silva Bay (*Mediterranean*) | Swift Cutter (`50t`, `4` guns) | `600s` | `+25%` fog lookout radius, `+35%` discovery rewards |
+| **Mateo Vale** | *The Chart Navigator* | Silva Bay (*Mediterranean*) | Swift Cutter (`50t`, `2` guns) | `600s` | `+25%` fog lookout radius, `+35%` discovery rewards |
 | **Henrik Lind** | *The Northern Privateer* | Stormwall (*North Atlantic*) | Trade Brigantine (`80t`, `6` guns) | `650s` | `+30%` naval broadside & boarding strength, `+10%` morale stability |
-| **Tariq Al-Mansur** | *The Spice Factor* | Al-Manar (*Mediterranean*) | Merchant Galleon (`140t`, `12` guns) | `900s` | `+8%` sell margin, `-4%` buy discount, commands heavy flagship from Day 1 |
-| **Vasco Duarte** | *The Coast Runner* | Palm Cove (*West Africa*) | Coastal Sloop (`35t`, `2` guns) | `700s` | `+6%` sell/buy edge, `-32%` corsair detection radius, nimble upwind tacking |
-| **Ernst Vermeer** | *The Royal Cartographer* | Jade Port (*East Indies*) | Swift Cutter (`50t`, `4` guns) | `700s` | `+18%` lookout radius, `+20%` discovery rewards, `+35%` crew morale stability |
+| **Tariq Al-Mansur** | *The Spice Factor* | Al-Manar (*Mediterranean*) | Merchant Galleon (`150t`, `12` guns) | `900s` | `+8%` sell margin, `-4%` buy discount, commands heavy flagship from Day 1 |
+| **Vasco Duarte** | *The Coast Runner* | Palm Cove (*West Africa*) | Coastal Sloop (`30t`, `2` guns) | `700s` | `+6%` sell/buy edge, `-32%` corsair detection radius, nimble upwind tacking |
+| **Ernst Vermeer** | *The Royal Cartographer* | Jade Port (*East Indies*) | Swift Cutter (`50t`, `2` guns) | `700s` | `+18%` lookout radius, `+20%` discovery rewards, `+35%` crew morale stability |
 
 ## Six Recruitable Tavern Mates
 

@@ -16,8 +16,19 @@ sidebar:
 
 ## Handbook Chapters
 
+### Player Guides
+
 - **[Getting Started](getting-started/)** — System requirements, launching on Windows/Linux/macOS, full keyboard and mouse controls, and your first profitable voyage.
 - **[Captains & Specialist Mates](captains-and-mates/)** — All six playable Captains, starting vessels, home ports, and the six recruitable tavern officers.
 - **[Navigation, Economy & Discoveries](navigation-and-trade/)** — Points of sail, ocean currents, storm survival, FIFO cargo holds, Guild contracts, and Spyglass exploration.
 - **[Painted Harbours & Naval Duels](harbours-and-combat/)** — Walking 2.5D port quays, Shipyard hull upgrades and refits, weather-gage broadside gunnery, and boarding actions.
+
+### World Reference
+
+- **[The Five Seas & Twenty Harbours](world-atlas/)** — Regional architecture and atmosphere, wind belts, the four ocean current highways, storm danger belts, and the complete 20-port trade directory.
+- **[Fleet & Maritime Economy](trade-and-ships/)** — All four hulls with exact sailing polars and upkeep, the eighteen trade goods and their corridors, unit-by-unit fair pricing, and Merchant Guild charters.
+- **[Uncharted Wonders & Named Corsairs](discoveries-and-corsairs/)** — Spyglass survey mechanics, non-spoiler expedition clues for the fifteen Uncharted Discoveries, and survival dossiers on the four named corsair captains.
+
+### Developer Reference
+
 - **[Architecture, Verification & Security](architecture-and-security/)** — Scene/script layout, `world_content.json` schema, atomic save format, `scripts/verify.sh`, and offline security posture.

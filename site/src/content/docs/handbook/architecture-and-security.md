@@ -2,7 +2,7 @@
 title: Architecture, Verification & Security
 description: Technical architecture, data schemas, atomic save design, headless CI verification, and offline security scope.
 sidebar:
-  order: 5
+  order: 8
 ---
 
 ## Technical Architecture

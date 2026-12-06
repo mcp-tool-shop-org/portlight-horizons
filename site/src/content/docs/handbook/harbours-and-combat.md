@@ -22,8 +22,8 @@ Each harbour defines its own perspective stone-quay walk line (`p0` → `p1`), d
 At any port equipped with a **Master Shipyard** (`[4]`), you can:
 
 1. **Repair & Resupply:** Patch storm or battle hull damage and top up Water and Food casks.
-2. **Purchase New Hulls (with 65% Trade-In):** Upgrade from a nimble **Coastal Sloop** (`35t`) or **Swift Cutter** (`50t`) to a **Trade Brigantine** (`80t`) or **Merchant Galleon** (`140t`, `12` cannon).
-3. **Custom Hull Remodeling:** Refit internal deck space between **Expanded Cargo Hold** (`+12t` per tier), **Reinforced Crew Cabins** (`+6` max crew for boarding), and **Heavy Broadside Gunports** (`+2` cannon per tier).
+2. **Purchase New Hulls (with 65% Trade-In):** Upgrade from a nimble **Coastal Sloop** (`30t`) or **Swift Cutter** (`50t`) to a **Trade Brigantine** (`80t`) or **Merchant Galleon** (`150t`, `12` cannon).
+3. **Custom Hull Remodeling:** Refit internal deck space (`25s` per step) between **Expanded Cargo Hold** (`+10t` per tier), **Provision Cabins** (`+5` supply days per tier), and **Heavy Broadside Gunports** (`+2` cannon per tier) — full trade-offs in [Fleet & Maritime Economy](../trade-and-ships/).
 
 ## Tactical 2.5D Naval Duels
 
