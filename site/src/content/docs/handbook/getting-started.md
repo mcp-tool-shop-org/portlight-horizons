@@ -63,5 +63,5 @@ On Windows, if Godot 4.7 is installed via WinGet (`GodotEngine.GodotEngine`), do
 1. **Choose a Captain:** On the opening screen, click any of the six Captains to preview their home harbour backdrop, vessel, silver treasury, and career modifiers. **Lorenzo Conti** (*Porto Novo*, Trade Brigantine, `750` silver) offers the most forgiving start for pure trade.
 2. **Step Into Porto Novo:** Press `E` right outside Porto Novo to step onto its sunlit stone quay.
 3. **Check Tavern Rumors & Guild Contracts:** Press `2` (Harbour Tavern) to read a live high-margin trade route tip and discovery rumor, then press `3` (Merchant Guild) to accept a delivery charter if one matches your route.
-4. **Load Local Exports:** Press `1` (Market Exchange) and buy goods produced cheaply in Porto Novo (such as **Grain**, **Wine**, or **Olive Oil**), leaving ~`80`–`120` silver reserve for provisions and port fees.
+4. **Load Local Exports:** Press `1` (Market Exchange) and buy goods produced cheaply in Porto Novo (such as **Grain** or **Rum**), leaving ~`80`–`120` silver reserve for provisions and port fees.
 5. **Sail With the Wind:** Weigh anchor (`Esc`), check the brass wind compass, and steer a broad reach toward **Al-Manar** or **Silva Bay** to sell at a strong profit and record your first harbour autosave.

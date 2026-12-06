@@ -24,7 +24,17 @@ export default defineConfig({
       sidebar: [
         {
           label: 'Handbook',
-          items: [{ autogenerate: { directory: 'handbook' } }],
+          items: [
+            'handbook',
+            'handbook/getting-started',
+            'handbook/captains-and-mates',
+            'handbook/navigation-and-trade',
+            'handbook/harbours-and-combat',
+            'handbook/world-atlas',
+            'handbook/trade-and-ships',
+            'handbook/discoveries-and-corsairs',
+            'handbook/architecture-and-security',
+          ],
         },
       ],
       customCss: ['./src/styles/starlight-custom.css'],
