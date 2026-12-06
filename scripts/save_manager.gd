@@ -96,6 +96,8 @@ static func save_game(
 		df.store_string(json_str)
 		df.flush()
 		df.close()
+		if FileAccess.file_exists(tmp_path):
+			DirAccess.remove_absolute(abs_tmp)
 	return {"ok": true, "msg": "Voyage saved to %s." % slot_name.replace("_", " ").capitalize()}
 
 static func load_raw_slot(slot_name: String) -> Dictionary:
@@ -105,7 +107,12 @@ static func load_raw_slot(slot_name: String) -> Dictionary:
 		if not FileAccess.file_exists(path):
 			continue
 		var txt := FileAccess.get_file_as_string(path)
-		var parsed: Variant = JSON.parse_string(txt)
+		# Parse silently (not JSON.parse_string): a torn or corrupt primary file
+		# is an expected condition we recover from via the rotated .bak copy.
+		var json := JSON.new()
+		if json.parse(txt) != OK:
+			continue
+		var parsed: Variant = json.data
 		if typeof(parsed) == TYPE_DICTIONARY and Dictionary(parsed).has("ship"):
 			return Dictionary(parsed)
 	return {}

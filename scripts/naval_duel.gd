@@ -55,6 +55,7 @@ var _banner_timer: float = 0.0
 var _ending: bool = false
 var _end_timer: float = 0.0
 var _pending_result: Dictionary = {}
+var _taunt_counter: int = 0
 
 var _hud_layer: CanvasLayer
 var _hud_draw: Control
@@ -139,7 +140,12 @@ func start_duel(vessel: Dictionary, wind_angle: float, wind_knots: float) -> voi
 	_p_wake.clear()
 	_e_wake.clear()
 	_wake_accum = 0.0
-	_show_banner("CLEAR FOR ACTION! %s closes to port — [Space] Broadside · [B] Board!" % String(vessel.get("name", "Corsair")), 3.6)
+	_taunt_counter = 0
+	var hail := CanonFlavor.corsair_line(String(vessel.get("portrait_id", "")), "parley", _e_power)
+	if hail.is_empty():
+		_show_banner("CLEAR FOR ACTION! %s closes to port — [Space] Broadside · [B] Board!" % String(vessel.get("name", "Corsair")), 3.6)
+	else:
+		_show_banner("\"%s\"  ·  [Space] Broadside · [B] Board!" % hail, 4.4)
 	_update_sprites()
 	queue_redraw()
 	_hud_draw.queue_redraw()
@@ -204,6 +210,11 @@ func _fire_player_broadside() -> void:
 
 func _fire_enemy_broadside() -> void:
 	_e_reload = RELOAD_ENEMY
+	_taunt_counter += 1
+	if _banner_timer <= 0.0 and (_taunt_counter % 3) == 1:
+		var taunt := CanonFlavor.corsair_line(String(_e_vessel.get("portrait_id", "")), "taunt", _taunt_counter)
+		if not taunt.is_empty():
+			_show_banner("\"%s\"" % taunt, 2.2)
 	var fwd := Vector2(cos(_e_heading), sin(_e_heading))
 	var right := Vector2(-fwd.y, fwd.x)
 	var to_p := _p_pos - _e_pos
@@ -248,6 +259,15 @@ func _finish_duel(outcome: String, msg: String) -> void:
 		return
 	_ending = true
 	_end_timer = 1.45
+	var corsair_pid := String(_e_vessel.get("portrait_id", ""))
+	if outcome == "victory_sink" or outcome == "victory_board":
+		var defeat_line := CanonFlavor.corsair_line(corsair_pid, "defeat", _e_power)
+		if not defeat_line.is_empty():
+			msg = "%s  ·  \"%s\"" % [msg, defeat_line]
+	elif outcome == "fled":
+		var parting := CanonFlavor.corsair_line(corsair_pid, "taunt", _e_power + 1)
+		if not parting.is_empty():
+			msg = "%s  ·  \"%s\"" % [msg, parting]
 	_show_banner(msg, 2.5)
 
 	var prize_silver := 0

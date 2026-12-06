@@ -18,6 +18,7 @@ var economy: EconomyManager
 var ship: ShipController
 var active: bool = false
 var tod: float = 0.42
+var _arrival_line: String = ""
 
 var _time: float = 0.0
 var _walk_t: float = 0.35          # Normalized 0..1 position along the painted perspective stone quay!
@@ -66,9 +67,10 @@ func setup(p_economy: EconomyManager, p_ship: ShipController) -> void:
 	_hud_draw.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_hud_layer.add_child(_hud_draw)
 
-func enter_port(p_port: Dictionary, p_tod: float) -> void:
+func enter_port(p_port: Dictionary, p_tod: float, p_day: int = 1) -> void:
 	port_data = p_port
 	tod = p_tod
+	_arrival_line = CanonFlavor.arrival_line(String(p_port.get("id", "")), p_day)
 	active = true
 	visible = true
 	_hud_layer.visible = true
@@ -406,7 +408,10 @@ func handle_town_input(event: InputEvent, desk_open: bool) -> bool:
 			for d in doors:
 				var dp := Vector2(Vector2(d["uv"]).x * STAGE_W, Vector2(d["uv"]).y * STAGE_H)
 				if click.distance_to(dp) < 68.0:
-					_target_t = float(d["t"])
+					# Clamp into the walkable quay range: a door anchored past the
+					# clamp would otherwise leave the captain walking in place and
+					# the pending door would never open.
+					_target_t = clampf(float(d["t"]), 0.04, 0.96)
 					_walking_to_target = true
 					_pending_door_tab = String(d["id"])
 					return true
@@ -671,15 +676,19 @@ class _TownHudCanvas extends Control:
 		var vp := get_viewport_rect().size
 		var font := ThemeDB.fallback_font
 
-		# Top-Left Port Banner
-		var tl := Rect2(18.0, 18.0, 396.0, 74.0)
+		# Top-Left Port Banner (third line carries the canon dockside arrival flavor)
+		var tip := town._arrival_line
+		if tip.is_empty():
+			tip = "Walk the stone quay or click any painted doorway to enter."
+		var tip_sz := font.get_string_size(tip, HORIZONTAL_ALIGNMENT_LEFT, -1, 11)
+		var tl := Rect2(18.0, 18.0, maxf(396.0, tip_sz.x + 30.0), 74.0)
 		draw_rect(tl, Color(0.09, 0.078, 0.064, 0.90), true)
 		draw_rect(tl, Color(0.84, 0.68, 0.36, 0.94), false, 1.8)
 		var pname: String = String(town.port_data.get("name", "Port"))
 		var reg: String = String(town.port_data.get("region", "")).to_upper()
 		draw_string(font, Vector2(32.0, 39.0), "%s  ·  HARBOUR QUAY" % reg, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(0.90, 0.76, 0.44))
 		draw_string(font, Vector2(32.0, 64.0), pname, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color(0.98, 0.94, 0.84))
-		draw_string(font, Vector2(32.0, 82.0), "Walk the stone quay or click any painted doorway to enter.", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(0.82, 0.79, 0.70))
+		draw_string(font, Vector2(32.0, 82.0), tip, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(0.82, 0.79, 0.70))
 
 		# Top-Right Silver / Cargo / Ship strip
 		var tr_w := 350.0

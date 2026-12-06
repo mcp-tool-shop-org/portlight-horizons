@@ -291,7 +291,9 @@ func open_encounter(vessel: Dictionary, player_silver: int) -> void:
 		_enc_portrait.texture = load("res://assets/art/portraits/npc_harbour_master.png") as Texture2D
 	var pwr: int = int(vessel.get("power", 2))
 	var threat: String = ["Light Raider", "Veteran Corsair", "Heavy Pirate Brig"][clampi(pwr - 1, 0, 2)]
-	_enc_desc.text = "%s has closed within grappling distance! Choose how to respond before they sweep your decks." % threat
+	var threat_desc := "%s has closed within grappling distance! Choose how to respond before they sweep your decks." % threat
+	var parley := CanonFlavor.corsair_line(String(vessel.get("portrait_id", "")), "parley", pwr)
+	_enc_desc.text = threat_desc if parley.is_empty() else "\"%s\"\n\n%s" % [parley, threat_desc]
 	var ransom := 80 + pwr * 40
 	_enc_ransom_btn.text = "[2] Pay Ransom (%d silver — you have %d)" % [ransom, player_silver]
 	_enc_ransom_btn.disabled = player_silver < ransom

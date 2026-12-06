@@ -292,7 +292,9 @@ func quote_sell(port_id: String, good_id: String, qty: int, current_day: int) ->
 			continue
 		var take := mini(remaining, int(lot["qty"]))
 		var same_port := (String(lot["acquired_port"]) == port_id) and ((current_day - int(lot["acquired_day"])) <= 3)
-		var cap_cost := int(round(float(lot["unit_cost"])))
+		# Floor (never round) the per-unit cap: rounding a .5 cost basis up would
+		# let a same-port dock flip sell for more than it was bought for.
+		var cap_cost := int(floor(float(lot["unit_cost"])))
 		for _i in range(take):
 			var unit := base_sell
 			if u_idx >= 5:
@@ -409,11 +411,31 @@ func get_available_contracts(port_id: String, current_day: int) -> Array[Diction
 		if current_day - int(cached["day"]) < 6:
 			var arr: Array[Dictionary] = []
 			for c in cached["list"]:
-				arr.append(c)
+				if not _matches_active_contract(c):
+					arr.append(c)
 			return arr
 	var generated := _generate_port_contracts(port_id, current_day)
 	port_contracts[port_id] = {"day": current_day, "list": generated}
-	return generated
+	var out: Array[Dictionary] = []
+	for c in generated:
+		if not _matches_active_contract(c):
+			out.append(c)
+	return out
+
+func _matches_active_contract(c: Dictionary) -> bool:
+	# The offer board is reseeded per 6-day window and not persisted, so after a
+	# load the same window regenerates offers identical to contracts the player
+	# already holds. Hide those so a contract can never be accepted twice.
+	for a in active_contracts:
+		if String(a["origin_port_id"]) != String(c["origin_port_id"]):
+			continue
+		if String(a["dest_port_id"]) != String(c["dest_port_id"]):
+			continue
+		if String(a["good_id"]) != String(c["good_id"]):
+			continue
+		if int(a["qty"]) == int(c["qty"]) and int(a["deadline_day"]) == int(c["deadline_day"]):
+			return true
+	return false
 
 func _generate_port_contracts(port_id: String, current_day: int) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
@@ -613,6 +635,13 @@ func recruit_mate(mate_id: String, ship: ShipController) -> Dictionary:
 	ship.silver -= cost
 	recruited_mates.append(mate_id)
 	return {"ok": true, "msg": "%s (%s) signed aboard!" % [String(m["name"]), String(m["role"])]}
+
+func dismiss_mate(mate_id: String) -> Dictionary:
+	if not recruited_mates.has(mate_id):
+		return {"ok": false, "msg": "That officer is not serving aboard."}
+	var m := get_mate_by_id(mate_id)
+	recruited_mates.erase(mate_id)
+	return {"ok": true, "msg": "%s paid off and went ashore. The berth is free again." % String(m.get("name", mate_id))}
 
 func build_live_tavern_rumor(port: Dictionary) -> String:
 	var pid: String = String(port["id"])

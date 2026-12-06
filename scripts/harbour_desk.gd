@@ -19,6 +19,7 @@ var current_day: int = 1
 var active_tab: String = "market" # market | guild | shipyard | tavern | saves
 var sea_menu_mode: bool = false
 var _last_rumor: String = ""
+var _rumor_salt: int = 0
 
 var _panel: PanelContainer
 var _banner_bg: TextureRect
@@ -227,7 +228,8 @@ func open_port(port: Dictionary, day_num: int, initial_tab: String = "market") -
 	active_port = port
 	current_day = day_num
 	active_tab = initial_tab
-	_last_rumor = economy.build_live_tavern_rumor(port)
+	_rumor_salt = day_num
+	_last_rumor = _compose_tavern_rumor()
 	_tab_row.visible = true
 	_walk_btn.visible = true
 	_sail_btn.text = "Weigh Anchor & Set Sail [E / Esc]"
@@ -247,6 +249,16 @@ func open_sea_save_menu(day_num: int) -> void:
 
 func close_desk() -> void:
 	visible = false
+
+func _compose_tavern_rumor() -> String:
+	# Live best-margin / wonder hint rumor + a canon regional tavern rumor.
+	var live := economy.build_live_tavern_rumor(active_port)
+	var canon := CanonFlavor.regional_rumor(String(active_port.get("region", "")), _rumor_salt)
+	if canon.is_empty():
+		return live
+	if live.is_empty():
+		return canon
+	return live + "\n" + canon
 
 func _load_art(path: String) -> Texture2D:
 	if _art_cache.has(path):
@@ -794,7 +806,8 @@ func _build_tavern_tab() -> void:
 		if ship.silver >= 25:
 			ship.silver -= 25
 			ship.morale = minf(100.0, ship.morale + 15.0)
-			_last_rumor = economy.build_live_tavern_rumor(active_port)
+			_rumor_salt += 1
+			_last_rumor = _compose_tavern_rumor()
 			sfx_coin_requested.emit()
 			toast_requested.emit("Crew cheers! Morale lifted & tavern whispers gathered.")
 			refresh()
@@ -827,6 +840,18 @@ func _build_tavern_tab() -> void:
 			ml.add_theme_font_size_override("font_size", 12)
 			ml.add_theme_color_override("font_color", Color(0.74, 0.95, 0.82))
 			card.add_child(ml)
+
+			var dis_btn := Button.new()
+			dis_btn.text = "Pay Off"
+			dis_btn.custom_minimum_size = Vector2(84, 28)
+			_style_btn(dis_btn, false)
+			var cap_dismiss := String(mid)
+			dis_btn.pressed.connect(func():
+				var res := economy.dismiss_mate(cap_dismiss)
+				toast_requested.emit(String(res["msg"]))
+				refresh()
+			)
+			card.add_child(dis_btn)
 
 	# 3. Officers Looking for a Berth in This Region
 	_add_section_header("Specialist Mates Drinking at %s" % String(active_port["name"]))

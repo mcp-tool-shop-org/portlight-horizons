@@ -7,7 +7,7 @@
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": true,
+        "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
@@ -23,7 +23,7 @@
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": true,
+        "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
@@ -39,7 +39,7 @@
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": true,
+        "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
@@ -55,7 +55,7 @@
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": true,
+        "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
@@ -71,7 +71,7 @@
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": true,
+        "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
@@ -87,7 +87,7 @@
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": true,
+        "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
@@ -103,7 +103,7 @@
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": true,
+        "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": [
@@ -121,7 +121,7 @@
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": true,
+        "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
@@ -137,7 +137,7 @@
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": true,
+        "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
@@ -155,8 +155,8 @@
     "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
     "files": [
       {
-        "commits": 1,
-        "lines": 65,
+        "commits": 2,
+        "lines": 72,
         "path": ".github/workflows/ci.yml"
       },
       {
@@ -1331,6 +1331,31 @@
       },
       {
         "commits": 1,
+        "lines": 74,
+        "path": "atlas/README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 38,
+        "path": "atlas/boundaries.yaml"
+      },
+      {
+        "commits": 1,
+        "lines": 213,
+        "path": "atlas/page.json"
+      },
+      {
+        "commits": 1,
+        "lines": 1701,
+        "path": "atlas/statistics.json"
+      },
+      {
+        "commits": 1,
+        "lines": 3356,
+        "path": "atlas/structure.json"
+      },
+      {
+        "commits": 1,
         "lines": 3150,
         "path": "data/world_content.json"
       },
@@ -1643,11 +1668,11 @@
   },
   "confidence": {
     "level": "low",
-    "reason": "fewer than 30 qualifying commits in the window, and fewer than 20 source files reach 10 revisions"
+    "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-12-05T18:31:06.596Z",
+  "generatedAt": "2026-12-06T02:02:08.806Z",
   "generatedFrom": {
-    "commit": "de8d422bb91955b600e57446322917fc39fe70c1"
+    "commit": "5c4c703dc2f926822d090d263ef736a786577267"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -1668,16 +1693,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-12-02T04:20:40-05:00",
-    "inScopeFiles": 297,
+    "headDate": "2026-12-05T13:57:50-05:00",
+    "inScopeFiles": 307,
     "pinnedStart": null,
-    "priorFloor": null,
-    "qualifyingCommits": 0,
+    "priorFloor": "fallen",
+    "qualifyingCommits": 1,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-05T09:20:40.000Z",
+    "since": "2026-06-08T18:57:50.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
