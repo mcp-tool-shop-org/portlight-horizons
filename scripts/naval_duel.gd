@@ -141,7 +141,7 @@ func start_duel(vessel: Dictionary, wind_angle: float, wind_knots: float) -> voi
 	_e_wake.clear()
 	_wake_accum = 0.0
 	_taunt_counter = 0
-	var hail := CanonFlavor.corsair_line(String(vessel.get("portrait_id", "")), "parley", _e_power)
+	var hail := CanonFlavor.corsair_line(CanonFlavor.corsair_id_for_vessel(vessel), "parley", _e_power)
 	if hail.is_empty():
 		_show_banner("CLEAR FOR ACTION! %s closes to port — [Space] Broadside · [B] Board!" % String(vessel.get("name", "Corsair")), 3.6)
 	else:
@@ -212,7 +212,7 @@ func _fire_enemy_broadside() -> void:
 	_e_reload = RELOAD_ENEMY
 	_taunt_counter += 1
 	if _banner_timer <= 0.0 and (_taunt_counter % 3) == 1:
-		var taunt := CanonFlavor.corsair_line(String(_e_vessel.get("portrait_id", "")), "taunt", _taunt_counter)
+		var taunt := CanonFlavor.corsair_line(CanonFlavor.corsair_id_for_vessel(_e_vessel), "taunt", int(floor(float(_taunt_counter) / 3.0)))
 		if not taunt.is_empty():
 			_show_banner("\"%s\"" % taunt, 2.2)
 	var fwd := Vector2(cos(_e_heading), sin(_e_heading))
@@ -259,7 +259,7 @@ func _finish_duel(outcome: String, msg: String) -> void:
 		return
 	_ending = true
 	_end_timer = 1.45
-	var corsair_pid := String(_e_vessel.get("portrait_id", ""))
+	var corsair_pid := CanonFlavor.corsair_id_for_vessel(_e_vessel)
 	if outcome == "victory_sink" or outcome == "victory_board":
 		var defeat_line := CanonFlavor.corsair_line(corsair_pid, "defeat", _e_power)
 		if not defeat_line.is_empty():

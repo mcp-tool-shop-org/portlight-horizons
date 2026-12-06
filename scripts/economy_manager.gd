@@ -433,7 +433,7 @@ func _matches_active_contract(c: Dictionary) -> bool:
 			continue
 		if String(a["good_id"]) != String(c["good_id"]):
 			continue
-		if int(a["qty"]) == int(c["qty"]) and int(a["deadline_day"]) == int(c["deadline_day"]):
+		if int(a["qty"]) == int(c["qty"]) and int(a.get("reward", 0)) == int(c.get("reward", 0)):
 			return true
 	return false
 

@@ -215,7 +215,8 @@ static func _test_contracts(world: WorldMapData) -> void:
 			alert_found = true
 	_check("contract_expiry", e.active_contracts.is_empty() and alert_found, "alerts=%d" % alerts.size())
 
-	# After a save/load the reseeded offer board must hide already-held contracts
+	# After a save/load, the same 6-day seed window regenerates matching offers
+	# (including on later days in the window where deadline_day shifts forward).
 	var e2 := _fresh_economy(world)
 	var offers2 := e2.get_available_contracts("porto_novo", 1)
 	e2.accept_contract("porto_novo", int(offers2[0]["uid"]))
@@ -224,9 +225,10 @@ static func _test_contracts(world: WorldMapData) -> void:
 	e3.from_dict(snap)
 	var held: Dictionary = e3.active_contracts[0]
 	var dupe_hidden := true
-	for c in e3.get_available_contracts("porto_novo", 1):
-		if String(c["dest_port_id"]) == String(held["dest_port_id"]) and String(c["good_id"]) == String(held["good_id"]) and int(c["qty"]) == int(held["qty"]) and int(c["deadline_day"]) == int(held["deadline_day"]):
-			dupe_hidden = false
+	for day_check in [1, 4]:
+		for c in e3.get_available_contracts("porto_novo", int(day_check)):
+			if String(c["dest_port_id"]) == String(held["dest_port_id"]) and String(c["good_id"]) == String(held["good_id"]) and int(c["qty"]) == int(held["qty"]):
+				dupe_hidden = false
 	_check("contract_no_dupe_after_load", e3.active_contracts.size() == 1 and dupe_hidden, "")
 	ship.free()
 
@@ -485,6 +487,13 @@ static func _test_naval_duel(duel: NavalDuel, ship: ShipController, economy: Eco
 	var water_before := ship.water_days
 	var morale_before := ship.morale
 	var hull_before := ship.hull_hp
+
+	var generic_ok := CanonFlavor.corsair_id_for_vessel({"name": "Barbary Xebec", "portrait_id": "pirate_scarlet_ana"}).is_empty()
+	var named_ok := CanonFlavor.corsair_id_for_vessel({"name": "Scarlet Ana — Crimson Tide", "portrait_id": "pirate_scarlet_ana"}) == "pirate_scarlet_ana"
+	var t_set := {}
+	for tc in [1, 4, 7]:
+		t_set[CanonFlavor.corsair_line("pirate_scarlet_ana", "taunt", int(floor(float(tc) / 3.0)))] = true
+	_check("duel_corsair_identity_and_taunts", generic_ok and named_ok and t_set.size() == 3, "taunts=%d" % t_set.size())
 
 	var vessel := {"name": "Verify Corsair", "sdir": "ship_cutter", "power": 2, "portrait_id": "pirate_scarlet_ana"}
 	duel.start_duel(vessel, 0.4, 14.0)

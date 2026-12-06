@@ -64,3 +64,11 @@ static func corsair_line(corsair_id: String, kind: String, salt: int = 0) -> Str
 
 static func corsair_name(corsair_id: String) -> String:
 	return String(_corsair_entry(corsair_id).get("name", ""))
+
+static func corsair_id_for_vessel(vessel: Dictionary) -> String:
+	var pid := String(vessel.get("portrait_id", ""))
+	var cname := corsair_name(pid)
+	if cname.is_empty():
+		return ""
+	var vname := String(vessel.get("name", ""))
+	return pid if vname.begins_with(cname) else ""
