@@ -115,7 +115,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "scripts",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     },
     {
@@ -147,7 +147,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "site",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     }
   ],
@@ -1330,8 +1330,8 @@
         "path": "assets/ships/ship_sloop/ship_sloop_f7.png.import"
       },
       {
-        "commits": 1,
-        "lines": 74,
+        "commits": 2,
+        "lines": 94,
         "path": "atlas/README.md"
       },
       {
@@ -1340,19 +1340,24 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 1,
-        "lines": 213,
+        "commits": 2,
+        "lines": 283,
         "path": "atlas/page.json"
       },
       {
-        "commits": 1,
-        "lines": 1701,
+        "commits": 2,
+        "lines": 1764,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 1,
-        "lines": 3356,
+        "commits": 2,
+        "lines": 4254,
         "path": "atlas/structure.json"
+      },
+      {
+        "commits": 1,
+        "lines": 261,
+        "path": "data/canon_flavor.json"
       },
       {
         "commits": 1,
@@ -1371,13 +1376,378 @@
       },
       {
         "commits": 1,
+        "lines": 24,
+        "path": "docs/canon/art_briefs_v2_expansion.jsonl"
+      },
+      {
+        "commits": 1,
+        "lines": 60,
+        "path": "docs/canon/captains/README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 115,
+        "path": "docs/canon/captains/ernst_scholar.md"
+      },
+      {
+        "commits": 1,
+        "lines": 114,
+        "path": "docs/canon/captains/henrik_privateer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 107,
+        "path": "docs/canon/captains/joao_navigator.md"
+      },
+      {
+        "commits": 1,
+        "lines": 108,
+        "path": "docs/canon/captains/lorenzo_merchant.md"
+      },
+      {
+        "commits": 1,
+        "lines": 107,
+        "path": "docs/canon/captains/tariq_prince.md"
+      },
+      {
+        "commits": 1,
+        "lines": 114,
+        "path": "docs/canon/captains/vasco_smuggler.md"
+      },
+      {
+        "commits": 1,
         "lines": 38,
         "path": "docs/canon/characters.md"
       },
       {
         "commits": 1,
+        "lines": 63,
+        "path": "docs/canon/corsairs/README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 87,
+        "path": "docs/canon/corsairs/pirate_old_coral.md"
+      },
+      {
+        "commits": 1,
+        "lines": 94,
+        "path": "docs/canon/corsairs/pirate_scarlet_ana.md"
+      },
+      {
+        "commits": 1,
+        "lines": 89,
+        "path": "docs/canon/corsairs/pirate_sergeant_kruze.md"
+      },
+      {
+        "commits": 1,
+        "lines": 95,
+        "path": "docs/canon/corsairs/pirate_typhoon_mei.md"
+      },
+      {
+        "commits": 1,
+        "lines": 39,
+        "path": "docs/canon/discoveries/README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 50,
+        "path": "docs/canon/discoveries/disc_amphora_reef.md"
+      },
+      {
+        "commits": 1,
+        "lines": 48,
+        "path": "docs/canon/discoveries/disc_banyan_temple.md"
+      },
+      {
+        "commits": 1,
+        "lines": 50,
+        "path": "docs/canon/discoveries/disc_baobab_cape.md"
+      },
+      {
+        "commits": 1,
+        "lines": 50,
+        "path": "docs/canon/discoveries/disc_bronze_bell.md"
+      },
+      {
+        "commits": 1,
+        "lines": 50,
+        "path": "docs/canon/discoveries/disc_colossus_foot.md"
+      },
+      {
+        "commits": 1,
+        "lines": 50,
+        "path": "docs/canon/discoveries/disc_fjord_runestones.md"
+      },
+      {
+        "commits": 1,
+        "lines": 50,
+        "path": "docs/canon/discoveries/disc_giant_clam_reef.md"
+      },
+      {
+        "commits": 1,
+        "lines": 48,
+        "path": "docs/canon/discoveries/disc_golden_pagoda.md"
+      },
+      {
+        "commits": 1,
+        "lines": 48,
+        "path": "docs/canon/discoveries/disc_ivory_atoll.md"
+      },
+      {
+        "commits": 1,
+        "lines": 48,
+        "path": "docs/canon/discoveries/disc_lost_caravel.md"
+      },
+      {
+        "commits": 1,
+        "lines": 48,
+        "path": "docs/canon/discoveries/disc_porcelain_shoal.md"
+      },
+      {
+        "commits": 1,
+        "lines": 50,
+        "path": "docs/canon/discoveries/disc_salt_pillars.md"
+      },
+      {
+        "commits": 1,
+        "lines": 50,
+        "path": "docs/canon/discoveries/disc_singing_caldera.md"
+      },
+      {
+        "commits": 1,
+        "lines": 50,
+        "path": "docs/canon/discoveries/disc_star_atoll.md"
+      },
+      {
+        "commits": 1,
+        "lines": 50,
+        "path": "docs/canon/discoveries/disc_whale_cape.md"
+      },
+      {
+        "commits": 1,
+        "lines": 131,
+        "path": "docs/canon/economy/README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 167,
+        "path": "docs/canon/economy/contracts.md"
+      },
+      {
+        "commits": 1,
+        "lines": 396,
+        "path": "docs/canon/economy/goods.md"
+      },
+      {
+        "commits": 1,
+        "lines": 96,
+        "path": "docs/canon/lanes/README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 203,
+        "path": "docs/canon/lanes/east_indies.md"
+      },
+      {
+        "commits": 1,
+        "lines": 293,
+        "path": "docs/canon/lanes/inter_regional.md"
+      },
+      {
+        "commits": 1,
+        "lines": 95,
+        "path": "docs/canon/lanes/mediterranean.md"
+      },
+      {
+        "commits": 1,
+        "lines": 59,
+        "path": "docs/canon/lanes/north_atlantic.md"
+      },
+      {
+        "commits": 1,
+        "lines": 59,
+        "path": "docs/canon/lanes/south_seas.md"
+      },
+      {
+        "commits": 1,
+        "lines": 95,
+        "path": "docs/canon/lanes/west_africa.md"
+      },
+      {
+        "commits": 1,
+        "lines": 63,
+        "path": "docs/canon/mates/README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 64,
+        "path": "docs/canon/mates/comp_diogo.md"
+      },
+      {
+        "commits": 1,
+        "lines": 62,
+        "path": "docs/canon/mates/comp_dr_brandt.md"
+      },
+      {
+        "commits": 1,
+        "lines": 65,
+        "path": "docs/canon/mates/comp_nasser.md"
+      },
+      {
+        "commits": 1,
+        "lines": 63,
+        "path": "docs/canon/mates/comp_old_henry.md"
+      },
+      {
+        "commits": 1,
+        "lines": 62,
+        "path": "docs/canon/mates/comp_rui_campos.md"
+      },
+      {
+        "commits": 1,
+        "lines": 67,
+        "path": "docs/canon/mates/comp_tomasz.md"
+      },
+      {
+        "commits": 1,
+        "lines": 79,
+        "path": "docs/canon/npcs/README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 63,
+        "path": "docs/canon/ports/README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 93,
+        "path": "docs/canon/ports/al_manar.md"
+      },
+      {
+        "commits": 1,
+        "lines": 92,
+        "path": "docs/canon/ports/coral_throne.md"
+      },
+      {
+        "commits": 1,
+        "lines": 94,
+        "path": "docs/canon/ports/corsairs_rest.md"
+      },
+      {
+        "commits": 1,
+        "lines": 99,
+        "path": "docs/canon/ports/crosswind_isle.md"
+      },
+      {
+        "commits": 1,
+        "lines": 89,
+        "path": "docs/canon/ports/dragons_gate.md"
+      },
+      {
+        "commits": 1,
+        "lines": 93,
+        "path": "docs/canon/ports/ember_isle.md"
+      },
+      {
+        "commits": 1,
+        "lines": 89,
+        "path": "docs/canon/ports/iron_point.md"
+      },
+      {
+        "commits": 1,
+        "lines": 94,
+        "path": "docs/canon/ports/ironhaven.md"
+      },
+      {
+        "commits": 1,
+        "lines": 94,
+        "path": "docs/canon/ports/jade_port.md"
+      },
+      {
+        "commits": 1,
+        "lines": 95,
+        "path": "docs/canon/ports/monsoon_reach.md"
+      },
+      {
+        "commits": 1,
+        "lines": 90,
+        "path": "docs/canon/ports/palm_cove.md"
+      },
+      {
+        "commits": 1,
+        "lines": 92,
+        "path": "docs/canon/ports/pearl_shallows.md"
+      },
+      {
+        "commits": 1,
+        "lines": 93,
+        "path": "docs/canon/ports/porto_novo.md"
+      },
+      {
+        "commits": 1,
+        "lines": 93,
+        "path": "docs/canon/ports/silk_haven.md"
+      },
+      {
+        "commits": 1,
+        "lines": 93,
+        "path": "docs/canon/ports/silva_bay.md"
+      },
+      {
+        "commits": 1,
+        "lines": 95,
+        "path": "docs/canon/ports/spice_narrows.md"
+      },
+      {
+        "commits": 1,
+        "lines": 91,
+        "path": "docs/canon/ports/stormwall.md"
+      },
+      {
+        "commits": 1,
+        "lines": 94,
+        "path": "docs/canon/ports/sun_harbor.md"
+      },
+      {
+        "commits": 1,
+        "lines": 90,
+        "path": "docs/canon/ports/thornport.md"
+      },
+      {
+        "commits": 1,
+        "lines": 92,
+        "path": "docs/canon/ports/typhoon_anchorage.md"
+      },
+      {
+        "commits": 1,
         "lines": 35,
         "path": "docs/canon/regions.md"
+      },
+      {
+        "commits": 1,
+        "lines": 109,
+        "path": "docs/canon/ships/README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 101,
+        "path": "docs/canon/ships/brigantine.md"
+      },
+      {
+        "commits": 1,
+        "lines": 101,
+        "path": "docs/canon/ships/cutter.md"
+      },
+      {
+        "commits": 1,
+        "lines": 101,
+        "path": "docs/canon/ships/galleon.md"
+      },
+      {
+        "commits": 1,
+        "lines": 103,
+        "path": "docs/canon/ships/sloop.md"
       },
       {
         "commits": 1,
@@ -1406,6 +1776,16 @@
       },
       {
         "commits": 1,
+        "lines": 74,
+        "path": "scripts/canon_flavor.gd"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "scripts/canon_flavor.gd.uid"
+      },
+      {
+        "commits": 1,
         "lines": 358,
         "path": "scripts/captain_select.gd"
       },
@@ -1425,8 +1805,8 @@
         "path": "scripts/discovery_layer.gd.uid"
       },
       {
-        "commits": 1,
-        "lines": 752,
+        "commits": 2,
+        "lines": 787,
         "path": "scripts/economy_manager.gd"
       },
       {
@@ -1435,8 +1815,8 @@
         "path": "scripts/economy_manager.gd.uid"
       },
       {
-        "commits": 1,
-        "lines": 1054,
+        "commits": 2,
+        "lines": 1083,
         "path": "scripts/harbour_desk.gd"
       },
       {
@@ -1445,8 +1825,8 @@
         "path": "scripts/harbour_desk.gd.uid"
       },
       {
-        "commits": 1,
-        "lines": 978,
+        "commits": 2,
+        "lines": 996,
         "path": "scripts/main_sea.gd"
       },
       {
@@ -1455,8 +1835,8 @@
         "path": "scripts/main_sea.gd.uid"
       },
       {
-        "commits": 1,
-        "lines": 533,
+        "commits": 2,
+        "lines": 555,
         "path": "scripts/naval_duel.gd"
       },
       {
@@ -1475,8 +1855,8 @@
         "path": "scripts/port_marker.gd.uid"
       },
       {
-        "commits": 1,
-        "lines": 704,
+        "commits": 2,
+        "lines": 723,
         "path": "scripts/port_town.gd"
       },
       {
@@ -1485,8 +1865,8 @@
         "path": "scripts/port_town.gd.uid"
       },
       {
-        "commits": 1,
-        "lines": 170,
+        "commits": 2,
+        "lines": 179,
         "path": "scripts/save_manager.gd"
       },
       {
@@ -1505,8 +1885,8 @@
         "path": "scripts/sea_atmosphere.gd.uid"
       },
       {
-        "commits": 1,
-        "lines": 649,
+        "commits": 2,
+        "lines": 653,
         "path": "scripts/sea_hud.gd"
       },
       {
@@ -1535,9 +1915,19 @@
         "path": "scripts/storm_system.gd.uid"
       },
       {
-        "commits": 1,
-        "lines": 33,
+        "commits": 2,
+        "lines": 84,
         "path": "scripts/verify.sh"
+      },
+      {
+        "commits": 1,
+        "lines": 542,
+        "path": "scripts/verify_suite.gd"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "scripts/verify_suite.gd.uid"
       },
       {
         "commits": 1,
@@ -1580,8 +1970,8 @@
         "path": "shaders/world_sea.gdshader.uid"
       },
       {
-        "commits": 1,
-        "lines": 36,
+        "commits": 2,
+        "lines": 48,
         "path": "site/astro.config.mjs"
       },
       {
@@ -1610,34 +2000,49 @@
         "path": "site/src/content.config.ts"
       },
       {
-        "commits": 1,
-        "lines": 43,
+        "commits": 2,
+        "lines": 45,
         "path": "site/src/content/docs/handbook/architecture-and-security.md"
       },
       {
-        "commits": 1,
-        "lines": 41,
+        "commits": 2,
+        "lines": 49,
         "path": "site/src/content/docs/handbook/captains-and-mates.md"
       },
       {
         "commits": 1,
-        "lines": 67,
+        "lines": 149,
+        "path": "site/src/content/docs/handbook/discoveries-and-corsairs.md"
+      },
+      {
+        "commits": 2,
+        "lines": 69,
         "path": "site/src/content/docs/handbook/getting-started.md"
       },
       {
-        "commits": 1,
-        "lines": 34,
+        "commits": 2,
+        "lines": 38,
         "path": "site/src/content/docs/handbook/harbours-and-combat.md"
       },
       {
-        "commits": 1,
-        "lines": 23,
+        "commits": 2,
+        "lines": 34,
         "path": "site/src/content/docs/handbook/index.md"
       },
       {
-        "commits": 1,
-        "lines": 33,
+        "commits": 2,
+        "lines": 47,
         "path": "site/src/content/docs/handbook/navigation-and-trade.md"
+      },
+      {
+        "commits": 1,
+        "lines": 159,
+        "path": "site/src/content/docs/handbook/trade-and-ships.md"
+      },
+      {
+        "commits": 1,
+        "lines": 176,
+        "path": "site/src/content/docs/handbook/world-atlas.md"
       },
       {
         "commits": 1,
@@ -1670,9 +2075,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-12-06T02:02:08.806Z",
+  "generatedAt": "2026-12-06T02:20:50.330Z",
   "generatedFrom": {
-    "commit": "5c4c703dc2f926822d090d263ef736a786577267"
+    "commit": "fc35e6bf81fe17da7abbc72fc93ce3432d019744"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -1693,16 +2098,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-12-05T13:57:50-05:00",
-    "inScopeFiles": 307,
+    "headDate": "2026-12-05T21:14:07-05:00",
+    "inScopeFiles": 384,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 1,
+    "qualifyingCommits": 5,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-08T18:57:50.000Z",
+    "since": "2026-06-09T02:14:07.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

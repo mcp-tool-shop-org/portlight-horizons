@@ -36,3 +36,23 @@ Inherited directly from `salt-road-art-contract.md` (Director's `2026-07-30` bri
 - **Hard Bans (`NOT THAT`):**
   - No anime, no glossy 3D plastic renders, no fantasy magic/glowing runes, no cartoon pirate clichés, no overlaid text/captions/UI frames in generated art.
   - Character full-body plates for rigging stay empty-handed in neutral A-pose; chest/half portraits keep weathered historical early-modern maritime attire.
+
+---
+
+## 3. Master Canon Directory
+
+The complete canon library lives beside this file under `docs/canon/`. [README.md](./README.md) is the master index and contract — source-of-truth precedence, the tag legend, and the data-to-runtime divergence ledger.
+
+- [Master Canon Index & Contract](./README.md)
+- [Regional Architecture, Climate & Trade Canon](./regions.md)
+- [Characters, Playable Captains, Mates & Rival Corsairs Canon](./characters.md)
+- [Port Dossier Canon — the 20 harbours](./ports/README.md)
+- [Sea Lanes Atlas — 43 lanes, 5 wind belts, 4 currents](./lanes/README.md)
+- [Uncharted Discoveries — 15 world marvels](./discoveries/README.md)
+- [Playable Captains — roster canon](./captains/README.md)
+- [Recruitable Tavern Mates — officer canon](./mates/README.md)
+- [Port NPC Archetypes — the six faces of every harbour](./npcs/README.md)
+- [Rival Corsairs — the rogues' gallery](./corsairs/README.md)
+- [Vessels of the Salt Road — fleet canon](./ships/README.md)
+- [Trade Economy overview](./economy/README.md) · [Goods Almanac — 18 goods](./economy/goods.md) · [Guild Contracts — 24 templates](./economy/contracts.md)
+- [Approved art briefs, v1 — 58 entries](./art_briefs.jsonl) · [v2 expansion — 24 entries](./art_briefs_v2_expansion.jsonl)
