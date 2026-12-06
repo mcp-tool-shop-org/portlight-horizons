@@ -48,6 +48,7 @@ var _rng := RandomNumberGenerator.new()
 var _capture_dir: String = ""
 var _capture_step: int = 0
 var _capture_frames: int = 0
+var _verify_mode: bool = false
 
 func _ready() -> void:
 	_rng.randomize()
@@ -202,7 +203,7 @@ func _ready() -> void:
 	hud.ship_upgraded.connect(func():
 		player_ship.apply_refits(economy)
 		if in_port_town and not hud.active_harbour_port.is_empty():
-			port_town.enter_port(hud.active_harbour_port, fposmod(_day_float, 1.0))
+			port_town.enter_port(hud.active_harbour_port, fposmod(_day_float, 1.0), int(floor(_day_float)))
 	)
 	add_child(hud)
 
@@ -222,6 +223,7 @@ func _ready() -> void:
 		if arg.begins_with("--preview-capture="):
 			_capture_dir = arg.substr("--preview-capture=".length())
 		elif arg == "--verify-only":
+			_verify_mode = true
 			in_title_screen = false
 			captain_select.visible = false
 			var ok_all := _run_self_verification()
@@ -425,7 +427,7 @@ func _enter_harbour(port: Dictionary) -> void:
 	camera.enabled = false
 	hud.set_sea_hud_visible(false)
 	hud.close_harbour()
-	port_town.enter_port(port, fposmod(_day_float, 1.0))
+	port_town.enter_port(port, fposmod(_day_float, 1.0), int(floor(_day_float)))
 
 func _on_town_door_entered(tab_id: String) -> void:
 	if not in_port_town or hud.active_harbour_port.is_empty():
@@ -615,7 +617,9 @@ func _on_naval_duel_finished(res: Dictionary) -> void:
 					"unit_cost": 0.0,
 				})
 				loot_txt = " & %dx %s" % [add_q, String(economy.goods_by_id[loot_g]["name"])]
-		if _capture_dir.is_empty():
+		# No SFX during the headless verify gate: an in-flight Ogg playback at
+		# quit() would be reported as leaked ObjectDB instances.
+		if _capture_dir.is_empty() and not _verify_mode:
 			sfx_coin.play()
 		hud.show_toast("VICTORY! Captured %ds%s, 4d supplies & +%d Naval Fame!" % [prize_s, loot_txt, prize_f], 4.8)
 	else:
@@ -918,6 +922,14 @@ func _run_self_verification() -> bool:
 		DirAccess.remove_absolute(p_clean)
 	if not save_ok:
 		ok = false
+
+	# 5. Expanded gameplay verification suite: captains, trade invariants,
+	#    contracts, discoveries, mates, saves, canon flavor coverage, walkable
+	#    town doors, and the naval duel state machine.
+	var suite := VerifySuite.run_all(world_data, economy, player_ship, port_town, naval_duel, fog_img)
+	if not bool(suite.get("ok", false)):
+		ok = false
+	print("HORIZONS_VERIFY_SUITE checks=%d failed=%d" % [int(suite.get("checks", 0)), int(suite.get("fails", 0))])
 
 	print("HORIZONS_VERIFY_M2 world=%.0fx%.0f ports=%d/%d discoveries=%d/%d goods=%d arb_safe=%s(buy=%d,sell=%d) contract=%s save=%s status=%s" % [
 		WorldMapData.WORLD_W, WorldMapData.WORLD_H,

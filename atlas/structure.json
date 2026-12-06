@@ -923,6 +923,10 @@
       "externals": 0,
       "files": [
         {
+          "hash": "c6e31c7a53a469cea17b541ed4b86c438d83600f9237829c58cefa7730db1ad0",
+          "path": "data/canon_flavor.json"
+        },
+        {
           "hash": "02ee049980ddf1554320d66d288f1e46abc174e5b62c90d4677314bc79f693bc",
           "path": "data/world_content.json"
         }
@@ -1092,10 +1096,10 @@
       "unresolvedSites": 0
     },
     {
-      "dynamicReads": 10,
+      "dynamicReads": 12,
       "dynamicSpawns": 0,
       "dynamicSpawnsInTests": 0,
-      "dynamicWrites": 3,
+      "dynamicWrites": 5,
       "entryPoints": [],
       "externals": 0,
       "files": [
@@ -1114,6 +1118,24 @@
         {
           "hash": "387744f6726ddf68f49f699f68a5d7630d620d88dc71c1bf34626c60b85892ac",
           "path": "scripts/ai_fleet.gd.uid"
+        },
+        {
+          "exports": [
+            "arrival_count",
+            "arrival_line",
+            "corsair_ids",
+            "corsair_line",
+            "corsair_name",
+            "regional_rumor",
+            "reload",
+            "rumor_count"
+          ],
+          "hash": "21681f5c9cbec0ad56fad76efeeb99021f539f50fd474c83ae5c42a4b5607409",
+          "path": "scripts/canon_flavor.gd"
+        },
+        {
+          "hash": "e39c9dfbe273167d2382e56dbcaf349b2137872c3400992b66823dc9cdd71857",
+          "path": "scripts/canon_flavor.gd.uid"
         },
         {
           "entry": "setup",
@@ -1187,6 +1209,7 @@
           "exports": [
             "accept_contract",
             "build_live_tavern_rumor",
+            "dismiss_mate",
             "execute_buy",
             "execute_sell",
             "from_dict",
@@ -1226,7 +1249,7 @@
             "to_dict",
             "turn_in_contract"
           ],
-          "hash": "89d9f74d7124214b438ab84cc56b84b1a6a5a8a52098fc761177b0d1e3e02c5b",
+          "hash": "4b51e80747135b1f242a43a7b39959c4ddec710bd027681cd78c73e58a8151ad",
           "importsFiles": [
             "scripts/sea_hud.gd",
             "scripts/ship_controller.gd",
@@ -1238,7 +1261,7 @@
               "calls": [
                 {
                   "branch": "not nearest_w.is_empty()",
-                  "line": 656,
+                  "line": 685,
                   "name": "angle_to_compass",
                   "target": {
                     "file": "scripts/sea_hud.gd"
@@ -1264,14 +1287,16 @@
             "refresh",
             "setup"
           ],
-          "hash": "db2352dbadfd761fc6881ac50f763ffefaddef81a9a6aabe3575ccd7ba6ef5cf",
+          "hash": "31d20fb855b0dcbe9ca4e53b10834d8af0b34a677b08c9c36f7dd1072248b473",
           "importOrder": [
             "scripts/world_map_data.gd",
             "scripts/economy_manager.gd",
             "scripts/ship_controller.gd",
+            "scripts/canon_flavor.gd",
             "scripts/save_manager.gd"
           ],
           "importsFiles": [
+            "scripts/canon_flavor.gd",
             "scripts/economy_manager.gd",
             "scripts/save_manager.gd",
             "scripts/ship_controller.gd",
@@ -1286,7 +1311,7 @@
         {
           "entry": "_ready",
           "entryRule": 1,
-          "hash": "f67626099ea394f2c4ba5e8859418202573462acd7f6320dfc20f74332f70444",
+          "hash": "9de4fab2885e61375334ddae0b63377c4ec48a8e659babe2c479c581c8a04829",
           "importsFiles": [
             "scripts/ai_fleet.gd",
             "scripts/captain_select.gd",
@@ -1300,6 +1325,7 @@
             "scripts/sea_hud.gd",
             "scripts/ship_controller.gd",
             "scripts/storm_system.gd",
+            "scripts/verify_suite.gd",
             "scripts/world_map_data.gd"
           ],
           "path": "scripts/main_sea.gd",
@@ -1307,91 +1333,91 @@
             {
               "calls": [
                 {
-                  "line": 54,
+                  "line": 55,
                   "name": "new",
                   "target": {
                     "file": "scripts/world_map_data.gd"
                   }
                 },
                 {
-                  "line": 57,
+                  "line": 58,
                   "name": "new",
                   "target": {
                     "file": "scripts/economy_manager.gd"
                   }
                 },
                 {
-                  "line": 94,
+                  "line": 95,
                   "name": "new",
                   "target": {
                     "file": "scripts/port_marker.gd"
                   }
                 },
                 {
-                  "line": 110,
+                  "line": 111,
                   "name": "new",
                   "target": {
                     "file": "scripts/ship_controller.gd"
                   }
                 },
                 {
-                  "line": 136,
+                  "line": 137,
                   "name": "new",
                   "target": {
                     "file": "scripts/storm_system.gd"
                   }
                 },
                 {
-                  "line": 142,
+                  "line": 143,
                   "name": "new",
                   "target": {
                     "file": "scripts/ai_fleet.gd"
                   }
                 },
                 {
-                  "line": 152,
+                  "line": 153,
                   "name": "new",
                   "target": {
                     "file": "scripts/sea_atmosphere.gd"
                   }
                 },
                 {
-                  "line": 157,
+                  "line": 158,
                   "name": "new",
                   "target": {
                     "file": "scripts/discovery_layer.gd"
                   }
                 },
                 {
-                  "line": 163,
+                  "line": 164,
                   "name": "new",
                   "target": {
                     "file": "scripts/port_town.gd"
                   }
                 },
                 {
-                  "line": 170,
+                  "line": 171,
                   "name": "new",
                   "target": {
                     "file": "scripts/naval_duel.gd"
                   }
                 },
                 {
-                  "line": 185,
+                  "line": 186,
                   "name": "new",
                   "target": {
                     "file": "scripts/sea_hud.gd"
                   }
                 },
                 {
-                  "line": 210,
+                  "line": 211,
                   "name": "new",
                   "target": {
                     "file": "scripts/captain_select.gd"
                   }
                 },
                 {
-                  "line": 913,
+                  "line": 917,
                   "name": "save_game",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -1399,10 +1425,117 @@
                   "via": "_run_self_verification"
                 },
                 {
-                  "line": 914,
+                  "line": 918,
                   "name": "load_raw_slot",
                   "target": {
                     "file": "scripts/save_manager.gd"
+                  },
+                  "via": "_run_self_verification"
+                },
+                {
+                  "inner": [
+                    {
+                      "line": 42,
+                      "name": "new",
+                      "target": {
+                        "file": "scripts/economy_manager.gd"
+                      },
+                      "via": "_fresh_economy"
+                    },
+                    {
+                      "line": 49,
+                      "name": "new",
+                      "target": {
+                        "file": "scripts/ship_controller.gd"
+                      },
+                      "via": "_stub_ship"
+                    },
+                    {
+                      "line": 379,
+                      "name": "save_game",
+                      "target": {
+                        "file": "scripts/save_manager.gd"
+                      },
+                      "via": "_test_save_roundtrip"
+                    },
+                    {
+                      "line": 380,
+                      "name": "load_raw_slot",
+                      "target": {
+                        "file": "scripts/save_manager.gd"
+                      },
+                      "via": "_test_save_roundtrip"
+                    },
+                    {
+                      "line": 390,
+                      "name": "save_game",
+                      "target": {
+                        "file": "scripts/save_manager.gd"
+                      },
+                      "via": "_test_save_roundtrip"
+                    },
+                    {
+                      "line": 397,
+                      "name": "load_raw_slot",
+                      "target": {
+                        "file": "scripts/save_manager.gd"
+                      },
+                      "via": "_test_save_roundtrip"
+                    },
+                    {
+                      "line": 418,
+                      "name": "arrival_count",
+                      "target": {
+                        "file": "scripts/canon_flavor.gd"
+                      },
+                      "via": "_test_flavor_coverage"
+                    },
+                    {
+                      "line": 418,
+                      "name": "arrival_line",
+                      "target": {
+                        "file": "scripts/canon_flavor.gd"
+                      },
+                      "via": "_test_flavor_coverage"
+                    },
+                    {
+                      "line": 429,
+                      "name": "rumor_count",
+                      "target": {
+                        "file": "scripts/canon_flavor.gd"
+                      },
+                      "via": "_test_flavor_coverage"
+                    },
+                    {
+                      "line": 429,
+                      "name": "regional_rumor",
+                      "target": {
+                        "file": "scripts/canon_flavor.gd"
+                      },
+                      "via": "_test_flavor_coverage"
+                    },
+                    {
+                      "line": 433,
+                      "name": "corsair_ids",
+                      "target": {
+                        "file": "scripts/canon_flavor.gd"
+                      },
+                      "via": "_test_flavor_coverage"
+                    },
+                    {
+                      "line": 436,
+                      "name": "corsair_line",
+                      "target": {
+                        "file": "scripts/canon_flavor.gd"
+                      },
+                      "via": "_test_flavor_coverage"
+                    }
+                  ],
+                  "innerTruncated": true,
+                  "line": 929,
+                  "name": "run_all",
+                  "target": {
+                    "file": "scripts/verify_suite.gd"
                   },
                   "via": "_run_self_verification"
                 }
@@ -1415,7 +1548,7 @@
             {
               "calls": [
                 {
-                  "line": 469,
+                  "line": 471,
                   "name": "load_raw_slot",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -1423,7 +1556,7 @@
                   "via": "_on_load_slot"
                 },
                 {
-                  "line": 473,
+                  "line": 475,
                   "name": "apply_loaded_save",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -1439,7 +1572,7 @@
             {
               "calls": [
                 {
-                  "line": 503,
+                  "line": 505,
                   "name": "angle_to_compass",
                   "target": {
                     "file": "scripts/sea_hud.gd"
@@ -1447,7 +1580,7 @@
                   "via": "_use_spyglass"
                 },
                 {
-                  "line": 463,
+                  "line": 465,
                   "name": "save_game",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -1463,7 +1596,7 @@
             {
               "calls": [
                 {
-                  "line": 423,
+                  "line": 425,
                   "name": "save_game",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -1478,7 +1611,7 @@
             {
               "calls": [
                 {
-                  "line": 463,
+                  "line": 465,
                   "name": "save_game",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -1493,14 +1626,14 @@
             {
               "calls": [
                 {
-                  "line": 469,
+                  "line": 471,
                   "name": "load_raw_slot",
                   "target": {
                     "file": "scripts/save_manager.gd"
                   }
                 },
                 {
-                  "line": 473,
+                  "line": 475,
                   "name": "apply_loaded_save",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -1515,7 +1648,7 @@
             {
               "calls": [
                 {
-                  "line": 503,
+                  "line": 505,
                   "name": "angle_to_compass",
                   "target": {
                     "file": "scripts/sea_hud.gd"
@@ -1531,7 +1664,7 @@
               "calls": [
                 {
                   "branch": "in_title_screen",
-                  "line": 423,
+                  "line": 425,
                   "name": "save_game",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -1547,17 +1680,24 @@
             {
               "calls": [
                 {
-                  "line": 913,
+                  "line": 917,
                   "name": "save_game",
                   "target": {
                     "file": "scripts/save_manager.gd"
                   }
                 },
                 {
-                  "line": 914,
+                  "line": 918,
                   "name": "load_raw_slot",
                   "target": {
                     "file": "scripts/save_manager.gd"
+                  }
+                },
+                {
+                  "line": 929,
+                  "name": "run_all",
+                  "target": {
+                    "file": "scripts/verify_suite.gd"
                   }
                 }
               ],
@@ -1569,7 +1709,7 @@
             {
               "calls": [
                 {
-                  "line": 423,
+                  "line": 425,
                   "name": "save_game",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -1589,6 +1729,8 @@
           "path": "scripts/main_sea.gd.uid"
         },
         {
+          "entry": "start_duel",
+          "entryRule": 4,
           "exports": [
             "exit_duel",
             "handle_duel_input",
@@ -1596,12 +1738,108 @@
             "start_duel",
             "step_duel"
           ],
-          "hash": "90cc601da81d514c0837a5eddbfcdf5bab8bc701064a1f72aaf7d8bc616295c8",
+          "hash": "581eab514cec1aba4d6fa44915cfa95d2bb993cb8d672b3927c3f7c9a2ba90be",
           "importsFiles": [
+            "scripts/canon_flavor.gd",
             "scripts/economy_manager.gd",
             "scripts/ship_controller.gd"
           ],
-          "path": "scripts/naval_duel.gd"
+          "path": "scripts/naval_duel.gd",
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "line": 144,
+                  "name": "corsair_line",
+                  "target": {
+                    "file": "scripts/canon_flavor.gd"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "start_duel"
+            },
+            {
+              "calls": [
+                {
+                  "line": 264,
+                  "name": "corsair_line",
+                  "target": {
+                    "file": "scripts/canon_flavor.gd"
+                  },
+                  "via": "_finish_duel"
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "handle_duel_input"
+            },
+            {
+              "calls": [
+                {
+                  "line": 215,
+                  "name": "corsair_line",
+                  "target": {
+                    "file": "scripts/canon_flavor.gd"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_fire_enemy_broadside"
+            },
+            {
+              "calls": [
+                {
+                  "line": 264,
+                  "name": "corsair_line",
+                  "target": {
+                    "file": "scripts/canon_flavor.gd"
+                  },
+                  "via": "_finish_duel"
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_attempt_boarding"
+            },
+            {
+              "calls": [
+                {
+                  "line": 264,
+                  "name": "corsair_line",
+                  "target": {
+                    "file": "scripts/canon_flavor.gd"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_finish_duel"
+            },
+            {
+              "calls": [
+                {
+                  "line": 215,
+                  "name": "corsair_line",
+                  "target": {
+                    "file": "scripts/canon_flavor.gd"
+                  },
+                  "via": "_fire_enemy_broadside"
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "step_duel"
+            }
+          ]
         },
         {
           "hash": "125169dabc6af139050f3d258e7df2a576530258bece290e9c8f96ec5098b090",
@@ -1620,6 +1858,8 @@
           "path": "scripts/port_marker.gd.uid"
         },
         {
+          "entry": "enter_port",
+          "entryRule": 4,
           "exports": [
             "enter_port",
             "exit_port",
@@ -1627,12 +1867,30 @@
             "setup",
             "step_town"
           ],
-          "hash": "0efcb5586f6b88abc0e18545030c0ef07e676b0418e82ad78b4e566fd3aa265f",
+          "hash": "a00a83317e3cb26cda9ee8287cac7464ff7c07555176ad5cbf81d47c405b13c3",
           "importsFiles": [
+            "scripts/canon_flavor.gd",
             "scripts/economy_manager.gd",
             "scripts/ship_controller.gd"
           ],
-          "path": "scripts/port_town.gd"
+          "path": "scripts/port_town.gd",
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "line": 73,
+                  "name": "arrival_line",
+                  "target": {
+                    "file": "scripts/canon_flavor.gd"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "enter_port"
+            }
+          ]
         },
         {
           "hash": "90fe741a32258b9b3c494d4772628ddff7d4b728ec7d93bc4b161d675b99a259",
@@ -1645,7 +1903,7 @@
             "load_raw_slot",
             "save_game"
           ],
-          "hash": "b53ad7c9cc3b6aecf94583440013e29c8f57aa5381b185a9a4d52cfae2e0ed0b",
+          "hash": "718ee8de6d296a78e661a47b782e4b069fb7905a6b55e10d3fb1cb9e19a7dd44",
           "importOrder": [
             "scripts/world_map_data.gd",
             "scripts/ship_controller.gd",
@@ -1694,8 +1952,9 @@
             "show_toast",
             "update_hud"
           ],
-          "hash": "3a514285f375b3528d560a12da8f46eedb716a685b46b410fec9c6b6d80d0b2f",
+          "hash": "77359c68bacb80c4fbc3d59d611d93376fa425c03b2758b695853fb9a7519401",
           "importsFiles": [
+            "scripts/canon_flavor.gd",
             "scripts/economy_manager.gd",
             "scripts/harbour_desk.gd",
             "scripts/ship_controller.gd",
@@ -1718,6 +1977,21 @@
               "invokedAtTopLevel": false,
               "isDefaultExport": false,
               "name": "setup"
+            },
+            {
+              "calls": [
+                {
+                  "line": 295,
+                  "name": "corsair_line",
+                  "target": {
+                    "file": "scripts/canon_flavor.gd"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "open_encounter"
             }
           ]
         },
@@ -1771,8 +2045,457 @@
           "path": "scripts/storm_system.gd.uid"
         },
         {
-          "hash": "1ae7aa48a5d9ffb0640ce3a7fba1af217cfa15a1d0e4aed641097e02499b0c95",
+          "hash": "21a6b040cfee2223be88a5ac10e9d208aff0a612ca02a9ac8b2a30ad2badd61e",
           "path": "scripts/verify.sh"
+        },
+        {
+          "entry": "run_all",
+          "entryRule": 4,
+          "exports": [
+            "run_all"
+          ],
+          "hash": "69109fcb103bd29d5b6a0f73b62172934126bc3be413a4b1a22cb95969ea9ae2",
+          "importsFiles": [
+            "scripts/canon_flavor.gd",
+            "scripts/economy_manager.gd",
+            "scripts/naval_duel.gd",
+            "scripts/port_town.gd",
+            "scripts/save_manager.gd",
+            "scripts/ship_controller.gd",
+            "scripts/world_map_data.gd"
+          ],
+          "path": "scripts/verify_suite.gd",
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "line": 42,
+                  "name": "new",
+                  "target": {
+                    "file": "scripts/economy_manager.gd"
+                  },
+                  "via": "_fresh_economy"
+                },
+                {
+                  "line": 49,
+                  "name": "new",
+                  "target": {
+                    "file": "scripts/ship_controller.gd"
+                  },
+                  "via": "_stub_ship"
+                },
+                {
+                  "line": 379,
+                  "name": "save_game",
+                  "target": {
+                    "file": "scripts/save_manager.gd"
+                  },
+                  "via": "_test_save_roundtrip"
+                },
+                {
+                  "line": 380,
+                  "name": "load_raw_slot",
+                  "target": {
+                    "file": "scripts/save_manager.gd"
+                  },
+                  "via": "_test_save_roundtrip"
+                },
+                {
+                  "line": 390,
+                  "name": "save_game",
+                  "target": {
+                    "file": "scripts/save_manager.gd"
+                  },
+                  "via": "_test_save_roundtrip"
+                },
+                {
+                  "line": 397,
+                  "name": "load_raw_slot",
+                  "target": {
+                    "file": "scripts/save_manager.gd"
+                  },
+                  "via": "_test_save_roundtrip"
+                },
+                {
+                  "line": 418,
+                  "name": "arrival_count",
+                  "target": {
+                    "file": "scripts/canon_flavor.gd"
+                  },
+                  "via": "_test_flavor_coverage"
+                },
+                {
+                  "line": 418,
+                  "name": "arrival_line",
+                  "target": {
+                    "file": "scripts/canon_flavor.gd"
+                  },
+                  "via": "_test_flavor_coverage"
+                },
+                {
+                  "line": 429,
+                  "name": "rumor_count",
+                  "target": {
+                    "file": "scripts/canon_flavor.gd"
+                  },
+                  "via": "_test_flavor_coverage"
+                },
+                {
+                  "line": 429,
+                  "name": "regional_rumor",
+                  "target": {
+                    "file": "scripts/canon_flavor.gd"
+                  },
+                  "via": "_test_flavor_coverage"
+                },
+                {
+                  "line": 433,
+                  "name": "corsair_ids",
+                  "target": {
+                    "file": "scripts/canon_flavor.gd"
+                  },
+                  "via": "_test_flavor_coverage"
+                },
+                {
+                  "line": 436,
+                  "name": "corsair_line",
+                  "target": {
+                    "file": "scripts/canon_flavor.gd"
+                  },
+                  "via": "_test_flavor_coverage"
+                },
+                {
+                  "line": 440,
+                  "name": "arrival_line",
+                  "target": {
+                    "file": "scripts/canon_flavor.gd"
+                  },
+                  "via": "_test_flavor_coverage"
+                },
+                {
+                  "line": 440,
+                  "name": "corsair_line",
+                  "target": {
+                    "file": "scripts/canon_flavor.gd"
+                  },
+                  "via": "_test_flavor_coverage"
+                },
+                {
+                  "line": 440,
+                  "name": "regional_rumor",
+                  "target": {
+                    "file": "scripts/canon_flavor.gd"
+                  },
+                  "via": "_test_flavor_coverage"
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "run_all"
+            },
+            {
+              "calls": [
+                {
+                  "line": 42,
+                  "name": "new",
+                  "target": {
+                    "file": "scripts/economy_manager.gd"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_fresh_economy"
+            },
+            {
+              "calls": [
+                {
+                  "line": 49,
+                  "name": "new",
+                  "target": {
+                    "file": "scripts/ship_controller.gd"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_stub_ship"
+            },
+            {
+              "calls": [
+                {
+                  "line": 42,
+                  "name": "new",
+                  "target": {
+                    "file": "scripts/economy_manager.gd"
+                  },
+                  "via": "_fresh_economy"
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_test_captains"
+            },
+            {
+              "calls": [
+                {
+                  "line": 42,
+                  "name": "new",
+                  "target": {
+                    "file": "scripts/economy_manager.gd"
+                  },
+                  "via": "_fresh_economy"
+                },
+                {
+                  "line": 49,
+                  "name": "new",
+                  "target": {
+                    "file": "scripts/ship_controller.gd"
+                  },
+                  "via": "_stub_ship"
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_test_trade_invariants"
+            },
+            {
+              "calls": [
+                {
+                  "line": 42,
+                  "name": "new",
+                  "target": {
+                    "file": "scripts/economy_manager.gd"
+                  },
+                  "via": "_fresh_economy"
+                },
+                {
+                  "line": 49,
+                  "name": "new",
+                  "target": {
+                    "file": "scripts/ship_controller.gd"
+                  },
+                  "via": "_stub_ship"
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_test_cargo_weight"
+            },
+            {
+              "calls": [
+                {
+                  "line": 42,
+                  "name": "new",
+                  "target": {
+                    "file": "scripts/economy_manager.gd"
+                  },
+                  "via": "_fresh_economy"
+                },
+                {
+                  "line": 49,
+                  "name": "new",
+                  "target": {
+                    "file": "scripts/ship_controller.gd"
+                  },
+                  "via": "_stub_ship"
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_test_contracts"
+            },
+            {
+              "calls": [
+                {
+                  "line": 42,
+                  "name": "new",
+                  "target": {
+                    "file": "scripts/economy_manager.gd"
+                  },
+                  "via": "_fresh_economy"
+                },
+                {
+                  "line": 49,
+                  "name": "new",
+                  "target": {
+                    "file": "scripts/ship_controller.gd"
+                  },
+                  "via": "_stub_ship"
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_test_discoveries"
+            },
+            {
+              "calls": [
+                {
+                  "line": 42,
+                  "name": "new",
+                  "target": {
+                    "file": "scripts/economy_manager.gd"
+                  },
+                  "via": "_fresh_economy"
+                },
+                {
+                  "line": 49,
+                  "name": "new",
+                  "target": {
+                    "file": "scripts/ship_controller.gd"
+                  },
+                  "via": "_stub_ship"
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_test_mates"
+            },
+            {
+              "calls": [
+                {
+                  "line": 49,
+                  "name": "new",
+                  "target": {
+                    "file": "scripts/ship_controller.gd"
+                  },
+                  "via": "_stub_ship"
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_test_ship_survival"
+            },
+            {
+              "calls": [
+                {
+                  "line": 379,
+                  "name": "save_game",
+                  "target": {
+                    "file": "scripts/save_manager.gd"
+                  }
+                },
+                {
+                  "line": 380,
+                  "name": "load_raw_slot",
+                  "target": {
+                    "file": "scripts/save_manager.gd"
+                  }
+                },
+                {
+                  "line": 42,
+                  "name": "new",
+                  "target": {
+                    "file": "scripts/economy_manager.gd"
+                  },
+                  "via": "_fresh_economy"
+                },
+                {
+                  "line": 390,
+                  "name": "save_game",
+                  "target": {
+                    "file": "scripts/save_manager.gd"
+                  }
+                },
+                {
+                  "line": 397,
+                  "name": "load_raw_slot",
+                  "target": {
+                    "file": "scripts/save_manager.gd"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_test_save_roundtrip"
+            },
+            {
+              "calls": [
+                {
+                  "line": 418,
+                  "name": "arrival_count",
+                  "target": {
+                    "file": "scripts/canon_flavor.gd"
+                  }
+                },
+                {
+                  "line": 418,
+                  "name": "arrival_line",
+                  "target": {
+                    "file": "scripts/canon_flavor.gd"
+                  }
+                },
+                {
+                  "line": 429,
+                  "name": "rumor_count",
+                  "target": {
+                    "file": "scripts/canon_flavor.gd"
+                  }
+                },
+                {
+                  "line": 429,
+                  "name": "regional_rumor",
+                  "target": {
+                    "file": "scripts/canon_flavor.gd"
+                  }
+                },
+                {
+                  "line": 433,
+                  "name": "corsair_ids",
+                  "target": {
+                    "file": "scripts/canon_flavor.gd"
+                  }
+                },
+                {
+                  "line": 436,
+                  "name": "corsair_line",
+                  "target": {
+                    "file": "scripts/canon_flavor.gd"
+                  }
+                },
+                {
+                  "line": 440,
+                  "name": "arrival_line",
+                  "target": {
+                    "file": "scripts/canon_flavor.gd"
+                  }
+                },
+                {
+                  "line": 440,
+                  "name": "corsair_line",
+                  "target": {
+                    "file": "scripts/canon_flavor.gd"
+                  }
+                },
+                {
+                  "line": 440,
+                  "name": "regional_rumor",
+                  "target": {
+                    "file": "scripts/canon_flavor.gd"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_test_flavor_coverage"
+            }
+          ]
+        },
+        {
+          "hash": "a429c1edd55b5e5252e85fd36e0a13c9d9c3cc68d55417276ffb57f29341a669",
+          "path": "scripts/verify_suite.gd.uid"
         },
         {
           "exports": [
@@ -2502,7 +3225,7 @@
             "file": "scripts/main_sea.gd",
             "from": "scenes/main_sea.tscn"
           },
-          "files": 15
+          "files": 17
         }
       ],
       "readers": [
@@ -2589,6 +3312,12 @@
           "call": "import",
           "confidence": "ast",
           "target": "scripts"
+        },
+        {
+          "by": "scripts/verify_suite.gd",
+          "call": "import",
+          "confidence": "ast",
+          "target": "scripts"
         }
       ],
       "runs": [
@@ -2624,8 +3353,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "de8d422bb91955b600e57446322917fc39fe70c1",
-    "tracked": 297
+    "commit": "5c4c703dc2f926822d090d263ef736a786577267",
+    "tracked": 302
   },
   "landings": [
     {
@@ -2910,6 +3639,17 @@
     {
       "readers": [
         {
+          "by": "scripts/canon_flavor.gd",
+          "call": "file_exists",
+          "confidence": "ast"
+        }
+      ],
+      "target": "data/canon_flavor.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "scripts/main_sea.gd",
           "call": "literal",
           "confidence": "ast"
@@ -2942,6 +3682,37 @@
         }
       ],
       "target": "scripts/ai_fleet.gd",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "scripts/harbour_desk.gd",
+          "call": "import",
+          "confidence": "ast"
+        },
+        {
+          "by": "scripts/naval_duel.gd",
+          "call": "import",
+          "confidence": "ast"
+        },
+        {
+          "by": "scripts/port_town.gd",
+          "call": "import",
+          "confidence": "ast"
+        },
+        {
+          "by": "scripts/sea_hud.gd",
+          "call": "import",
+          "confidence": "ast"
+        },
+        {
+          "by": "scripts/verify_suite.gd",
+          "call": "import",
+          "confidence": "ast"
+        }
+      ],
+      "target": "scripts/canon_flavor.gd",
       "writers": []
     },
     {
@@ -3002,6 +3773,11 @@
           "by": "scripts/ship_controller.gd",
           "call": "import",
           "confidence": "ast"
+        },
+        {
+          "by": "scripts/verify_suite.gd",
+          "call": "import",
+          "confidence": "ast"
         }
       ],
       "target": "scripts/economy_manager.gd",
@@ -3035,6 +3811,11 @@
           "by": "scripts/main_sea.gd",
           "call": "import",
           "confidence": "ast"
+        },
+        {
+          "by": "scripts/verify_suite.gd",
+          "call": "import",
+          "confidence": "ast"
         }
       ],
       "target": "scripts/naval_duel.gd",
@@ -3057,6 +3838,11 @@
           "by": "scripts/main_sea.gd",
           "call": "import",
           "confidence": "ast"
+        },
+        {
+          "by": "scripts/verify_suite.gd",
+          "call": "import",
+          "confidence": "ast"
         }
       ],
       "target": "scripts/port_town.gd",
@@ -3076,6 +3862,11 @@
         },
         {
           "by": "scripts/main_sea.gd",
+          "call": "import",
+          "confidence": "ast"
+        },
+        {
+          "by": "scripts/verify_suite.gd",
           "call": "import",
           "confidence": "ast"
         }
@@ -3146,6 +3937,11 @@
           "by": "scripts/sea_hud.gd",
           "call": "import",
           "confidence": "ast"
+        },
+        {
+          "by": "scripts/verify_suite.gd",
+          "call": "import",
+          "confidence": "ast"
         }
       ],
       "target": "scripts/ship_controller.gd",
@@ -3165,6 +3961,17 @@
         }
       ],
       "target": "scripts/storm_system.gd",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "scripts/main_sea.gd",
+          "call": "import",
+          "confidence": "ast"
+        }
+      ],
+      "target": "scripts/verify_suite.gd",
       "writers": []
     },
     {
@@ -3221,6 +4028,11 @@
         },
         {
           "by": "scripts/storm_system.gd",
+          "call": "import",
+          "confidence": "ast"
+        },
+        {
+          "by": "scripts/verify_suite.gd",
           "call": "import",
           "confidence": "ast"
         }

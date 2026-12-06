@@ -1,14 +1,18 @@
 # portlight-horizons: how it works
 
-Mapped at 2026-12-05 from commit de8d422 by Atlas 1.28.0.
+Mapped at 2026-12-06 from commit 5c4c703 by Atlas 1.28.0.
 
 ## What this is
 
-9 parts, mostly GDScript (15 files), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and shell (1). Work enters through 3 doors; CI and the game each reach 2 parts, and CI is followed because a pull request goes through it. It deploys a site to GitHub Pages. People run the game.
+9 parts, mostly GDScript (17 files), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and shell (1). Work enters through 3 doors; CI and the game each reach 2 parts, and CI is followed because a pull request goes through it. It deploys a site to GitHub Pages. People run the game.
 
-## What changed since the last map
+## What changed since 2026-12-05 (de8d422)
 
-This is the first map.
+- data/canon_flavor.json is now read by scripts/canon_flavor.gd.
+- scripts/canon_flavor.gd is now read by scripts/harbour_desk.gd, scripts/naval_duel.gd, scripts/port_town.gd, scripts/sea_hud.gd and scripts/verify_suite.gd.
+- scripts/economy_manager.gd is now also read by scripts/verify_suite.gd.
+- And 6 more new writers and readers of places.
+- 5 files added and 8 changed content, across 2 parts.
 
 ## What comes in
 
@@ -55,11 +59,11 @@ No two parts export a helper that looks alike.
 
 ## Generated, never hand-edited
 
-- **scripts/** is written by scripts/main_sea.gd, except scripts/ai_fleet.gd, scripts/captain_select.gd, scripts/discovery_layer.gd, scripts/economy_manager.gd, scripts/naval_duel.gd, scripts/port_marker.gd, scripts/port_town.gd, scripts/save_manager.gd, scripts/sea_atmosphere.gd, scripts/sea_hud.gd, scripts/ship_controller.gd, scripts/storm_system.gd and scripts/world_map_data.gd, which it reads and people write.
+- **scripts/** is written by scripts/main_sea.gd, except scripts/ai_fleet.gd, scripts/captain_select.gd, scripts/discovery_layer.gd, scripts/economy_manager.gd, scripts/naval_duel.gd, scripts/port_marker.gd, scripts/port_town.gd, scripts/save_manager.gd, scripts/sea_atmosphere.gd, scripts/sea_hud.gd, scripts/ship_controller.gd, scripts/storm_system.gd, scripts/verify_suite.gd and scripts/world_map_data.gd, which it reads and people write.
 
 ## Hand-authored
 
-People write .github/, assets/, docs/, the repository root, shaders/ and site/. The data in data/ is written by no code this map names; 3 writes with paths built at run time may land here.
+People write .github/, assets/, docs/, the repository root, shaders/ and site/. The data in data/ is written by no code this map names; 5 writes with paths built at run time may land here.
 
 ## Where to start
 
@@ -67,8 +71,8 @@ CI reaches scripts (1 file) and the site (5 files), but no file it runs leads on
 
 ## What this map cannot see
 
-- 3 writes and 10 reads use paths built at run time and are not named here.
+- 5 writes and 12 reads use paths built at run time and are not named here.
 - 1 write and 1 read go to the player's data directory (user://), not to this repository.
-- Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 20 source files reach 10 revisions.
+- Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.

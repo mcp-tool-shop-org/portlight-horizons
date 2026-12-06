@@ -1,0 +1,261 @@
+{
+  "version": 1,
+  "currency": "silver",
+  "source": "Grounded in docs/canon/BIBLE.md, docs/canon/regions.md, docs/canon/characters.md and data/world_content.json",
+  "port_arrivals": {
+    "porto_novo": [
+      "Grain barges jostle three-deep at the quay while the exchange bell rings another fat harvest ashore.",
+      "Ochre limewash and terracotta roofs catch the morning sun; stevedores call tallies over creaking hoist beams.",
+      "The gangplank drops onto worn warm stone - Porto Novo smells of fresh bread, tarred rope, and honest silver."
+    ],
+    "al_manar": [
+      "Saffron, clove, and cinnamon drift from the domed bazaar long before your mooring lines are made fast.",
+      "Minarets and arched arcades rise over the spice quay; factors in ochre kaftans already bid for your manifest.",
+      "An old merchant taps his scales in welcome: grain and iron are worth a prince's ransom in Al-Manar."
+    ],
+    "silva_bay": [
+      "Sawpits whine and resin hangs sweet in the air - half the keels on these seas were laid in Silva Bay.",
+      "Fresh-cut timber stacks tower over the quay, and shipwrights eye your hull like surgeons sizing a patient.",
+      "Pine-clad hills crowd the anchorage; somewhere up the slipway a new brigantine takes her first coat of tar."
+    ],
+    "corsairs_rest": [
+      "No customs men, no flags, no questions - just cliff shadows, cheap rum, and eyes that count your cannon.",
+      "Smugglers' lanterns wink from the cliff caves as you tie up between two ships with freshly painted names.",
+      "The harbourmaster here is whoever has the most knives; keep your silver close and your manifest closer."
+    ],
+    "ironhaven": [
+      "Forge smoke stains the slate sky and cinders hiss into the harbour - Ironhaven never lets its fires die.",
+      "Granite quays ring with hammer blows; crated muskets and pig iron queue for every outbound hold.",
+      "Soot-faced dockers wave you to a berth between ore lighters while foundry chimneys glow against the fog."
+    ],
+    "stormwall": [
+      "Grey bastions loom over the strait and a garrison officer boards to stamp your papers before you even moor.",
+      "Cannon watch from the fortress walls; below, soldiers trade a week's pay for rum, tea, and news of the south.",
+      "The wind off the northern strait cuts like a blade - sailors hunch into tarred coats and hurry for the gate."
+    ],
+    "thornport": [
+      "Old flensing yards now stack tea chests and tobacco bales; the whale-oil smell never quite washed out.",
+      "Pelts and timber crowd the quay while traders with weathered faces ask what medicines you carry.",
+      "A low slate town under a silver sky - Thornport pays gold prices for warm cargo and good gossip."
+    ],
+    "sun_harbor": [
+      "Cotton bales stack higher than the warehouses, and gold-dust changes hands under canvas shade awnings.",
+      "Sandstone arcades blaze in the equatorial sun; the waterfront roars with brokers, drums, and lighter crews.",
+      "Dockhands roll your lines around sun-warmed bollards - the Gold Coast trade is open for business."
+    ],
+    "palm_cove": [
+      "Rum barrels outnumber the townsfolk, and half the lanterns stay dark on purpose after sundown.",
+      "A sheltered turquoise cove behind the palms - cheap provisions on the books, quieter cargo off them.",
+      "A runner meets your bow line with a grin: the night tide is kind here to captains who ask no questions."
+    ],
+    "iron_point": [
+      "Red river water stains the bay where ore lighters shuttle from the mine mouth to the loading quay.",
+      "Everything here is priced in iron - the settlement imports its bread, its beer, and most of its luck.",
+      "Mudbrick barracks and a creaking crane: Iron Point works from first light until the ore runs out."
+    ],
+    "pearl_shallows": [
+      "Divers surface in the warm lagoon with nets of oysters while patient fortunes dry on the beach.",
+      "The quay is quiet but the strongboxes are not - pearls leave this port under double guard.",
+      "Turquoise shallows glow over white sand; an old diver offers to read your luck in a shell."
+    ],
+    "jade_port": [
+      "Kiln smoke rises in neat columns behind the waterfront where porcelain cools in celadon rows.",
+      "Junks and lorchas crowd the roadstead; iron and grain in your hold are worth their weight in gold here.",
+      "Lacquered lanterns swing over the landing stairs as factors unwrap sample vases with gloved hands."
+    ],
+    "monsoon_reach": [
+      "The whole port watches the sky - warehouses, prices, and tempers all turn with the monsoon.",
+      "Storm-braced yards and deep-keeled hulls: Monsoon Reach builds for endurance, not for show.",
+      "Spice convoys shelter in the crossroads anchorage, waiting for the wind to swing fair."
+    ],
+    "silk_haven": [
+      "Bolts of silk in every dye the East knows spill from the emporium arcades down to the water stairs.",
+      "Teak verandas and gold-leaf signboards - Silk Haven wears its wealth openly and guards it quietly.",
+      "A silk factor bows over your manifest: rum and iron, captain, will buy you anything in this city."
+    ],
+    "crosswind_isle": [
+      "Every flag on the sea flies somewhere in this free port, and every one of them is watching the others.",
+      "The trade winds cross right over the anchorage - everything passes through, nothing stays cheap.",
+      "Harbour clerks in a dozen tongues wave ships to numbered buoys; neutral water, sharpened prices."
+    ],
+    "dragons_gate": [
+      "Chain towers guard the strait and the fortress searchlight lingers on your gunports a moment too long.",
+      "Weapons are contraband past these walls, but a crate of medicines opens doors a broadside never could.",
+      "Tea and porcelain move under seal through the gate; the garrison counts everything twice."
+    ],
+    "spice_narrows": [
+      "Clove and nutmeg hang so thick in the hidden anchorage you can taste the cargo before you see it.",
+      "Channels wind between jungle islets; only pilots who know the marks bring hulls in whole.",
+      "The most concentrated spice market in the world keeps no ledgers it cannot burn."
+    ],
+    "ember_isle": [
+      "Black basalt seawalls steam where hot springs meet the tide under the volcano's ash-grey crown.",
+      "Healers and dye-makers barter on obsidian sand - the island's plants are worth more than its ore.",
+      "Sulfur ghosts drift across the harbour; the mountain rumbles, and the dockers do not look up."
+    ],
+    "typhoon_anchorage": [
+      "Lashed hardwood piers and storm-scarred hulls - this refuge has been rebuilt more times than it is old.",
+      "Only the boldest captains call here, and the pearl buyers pay them accordingly.",
+      "Wind moans through the storm braces; the shipwrights nod approval at any vessel that arrives intact."
+    ],
+    "coral_throne": [
+      "Pale coral-stone pavilions rise from the reef, and the king's wardens log every gun aboard.",
+      "Woven palm halls open to the sea breeze; pearls flow to the throne and tribute silk flows back.",
+      "Reef water glows neon-turquoise beneath your keel as drummers announce a trading sail."
+    ]
+  },
+  "regional_rumors": {
+    "North Atlantic": [
+      "Ironhaven muskets sell for triple at Dragon's Gate and the South Seas garrisons - if the crossing does not eat the profit first.",
+      "Thornport tea is cheap as ballast right now; Stormwall's garrison and the Mediterranean exchanges pay handsomely for it.",
+      "The Tea and Tobacco Road still pays steady silver - Thornport warmth hauled north to Stormwall's cold.",
+      "Jade Port porcelain fetches a fortune in these grey waters. The Northern Passage is the longest profitable route in the world, if you have the hull for it.",
+      "The North Atlantic Drift runs eastward like a mill race - ride it out, fight it home.",
+      "A gale is brewing off the fjords again. When the North Atlantic Gale finds you, reef your sails and ride it out, or lose your sticks.",
+      "Fishermen swear the Drowned Abbey Bell still tolls beneath the swells before a winter storm breaks. Find it and the Guild will pay.",
+      "An old skipper sells star bearings he copied off sunken runestones on a mist-wrapped northern skerry. Spyglass weather, captain.",
+      "Sergeant Kruze's Iron Wolves patrol the Stormwall-Thornport lane like it is their parade ground. Pay the toll or outsail the volley.",
+      "The Iron Wolves fly a black brig on the Iron Point-Crosswind run too - Kruze posts his wolves wherever iron moves.",
+      "Thornport pelts cost next to nothing and the East Indies tailors cannot get enough of them.",
+      "Old Henry and Tomasz Vane both drink in northern taverns between berths - a sailmaster and a master gunner for hire, if your purse is deep."
+    ],
+    "Mediterranean": [
+      "The Grain Road never sleeps: grain loads cheap at Porto Novo and Al-Manar's merchants bid fiercely for every sack.",
+      "Al-Manar spice is the cheapest west of the Narrows - run it north or west and double your silver.",
+      "Silva Bay timber keeps the East Indies shipyards alive; the Timber Run is short, safe, and steady pay.",
+      "Eastern silk and porcelain are worth a small estate on this sea - every noble house wants what the junks carry.",
+      "Scarlet Ana's Crimson Tide was sighted on the Shadow Lane off Corsair's Rest again. She calls her broadsides 'the toll'.",
+      "A Barbary xebec flying Ana's crimson swept the Silva Bay lane last week - two grain ships lighter for it.",
+      "The Mediterranean Squall squats over the central sea this season. Watch the sky south of Corsair's Rest.",
+      "A weathered bronze foot and fluted marble drums tumble in the surf of an uncharted islet - the old Harbour Colossus, shattered. The Guild pays for its charting.",
+      "Divers off the ancient trade strait swear hundreds of Phoenician wine jars glimmer in the shallows. Amphorae mean patronage silver.",
+      "South of the central sea stand blinding white salt pillars carved by corsair-channel spray. No chart names them yet.",
+      "The Monsoon Shortcut from Al-Manar is a gambler's lane: catch the monsoon right and you fly; catch it wrong and you drown.",
+      "Nasser Haddad keeps books in a Mediterranean tavern these days - they say his tongue is worth twelve percent on every sale."
+    ],
+    "West Africa": [
+      "Sun Harbor cotton rides the Cotton Crossing north to clothe the Mediterranean - the route that clothed an empire still pays.",
+      "Palm Cove rum is practically free at the barrelhead; Stormwall's garrison and the eastern ports drink it at four times the price.",
+      "Pearl Shallows pearls end up in royal crowns. A quiet captain with a fast hull can take the crown's commission.",
+      "Weapons are scarce along the whole Gold Coast - Ironhaven steel sells at a premium in every arcade.",
+      "The Canary and Gold Coast Current runs south along the coast like a king's highway - southbound captains make port days early.",
+      "The Equatorial Tempest wanders the mid-ocean crossings. Galleon weather, captain - smaller hulls should hug the coast.",
+      "Navigators trade a secret landmark: a thousand-year baobab crowning an ochre sea arch. Chart it and the Guild pays well.",
+      "Thousands of white herons nest on a crescent sandbar inside the southern bight - a wonder no chart yet carries.",
+      "Where the cold southern current meets the warm drift, great whales breach in pods. The Cape of Singing Leviathans, the old hands call it.",
+      "A privateer flies Old Coral's deep-reef colors on the Sun Harbor-Palm Cove lane - the South Seas corsair has a long arm.",
+      "The Long Crossing to Crosswind Isle breaks more captains than it makes. Weeks of open water - provision like you mean it.",
+      "Dr. Willem Brandt takes his wine in a coast tavern between ships - a surgeon who can keep a crew whole through fever water."
+    ],
+    "East Indies": [
+      "Jade Port pays its porcelain out cheap and buys iron and grain at gold prices - the Northern Passage runs profit both ways.",
+      "Spice Narrows is the densest spice market in the world. Load deep there and the Mediterranean will make you rich.",
+      "Silk Haven is dry of rum and short of iron - a West-country runner with both can name a price.",
+      "The Silk Road by Sea between Jade Port and Silk Haven is the shortest fat route in the East - and everyone knows it, pirates included.",
+      "The monsoon swings every thirty days or so - southwest wind out, northeast wind home. Time your crossing or beat into it for weeks.",
+      "The Monsoon Cyclone is circling the trade crossroads again. Harbour fees are cheaper than new masts.",
+      "Typhoon Mei's Monsoon Syndicate hunts the Spice Narrows-Monsoon Reach strait. She hails you like a creditor calling in a debt.",
+      "Moss-grown stupas rise straight out of an emerald tidal inlet somewhere in the archipelago - the Guild pays handsomely for the banyan sanctuary's bearing.",
+      "A sunken imperial junk sits upright on pale sand, hold aglitter with cobalt vases. The kiln wreck would make a chart-maker's name.",
+      "Sailors hear bronze chimes a league offshore - a gilded pagoda balanced on a sea needle, they say. No chart carries it.",
+      "Weapons are contraband at Dragon's Gate, but the garrison quietly pays gold for medicines.",
+      "Rui Campos pilots these straits blind drunk better than most pilots sober - find him in an archipelago tavern if you dare the narrows."
+    ],
+    "South Seas": [
+      "The king at Coral Throne trades pearls for weapons and demands his tribute in silk - a hold of both is a diplomatic fortune.",
+      "Ember Isle medicines and dyes load cheap under the volcano; the northern fever ports pay whatever you ask.",
+      "Grain fetches famine prices across the whole South Seas - a humble cargo out here is a rich one.",
+      "Typhoon Anchorage pearls reward the brave; the lane down Typhoon Alley punishes everyone else.",
+      "The South Seas Typhoon is the fiercest weather on any chart. When the sky turns green-black, run for the lashed piers.",
+      "They say the sea boils on bad days along the Volcanic Passage - sulfur air, warm currents, and hulls that cook their own barnacles.",
+      "Old Coral's Deep Reef corsairs circle the Ember Isle-Coral Throne lane. The old pirate waits like a reef - patient and sharp.",
+      "A half-drowned obsidian caldera vents turquoise plumes under a halo of steam. The Guild would pay dearly for its charting.",
+      "Divers whisper of giant cobalt-shelled clams on a sunlit shelf far off the chartered lanes - a garden of them.",
+      "Wayfinder stones circle a crystal atoll somewhere in the far south - proof of voyages older than any guild chart. Fame for whoever fixes its position.",
+      "The Monsoon and Coral Gyre sweeps from the Indies down through these islands - ride it south, claw your way north.",
+      "The Deep South Run links pearl to pearl - Pearl Shallows divers and Coral Throne divers, same craft, different kingdoms."
+    ]
+  },
+  "corsair_lines": {
+    "pirate_scarlet_ana": {
+      "name": "Scarlet Ana",
+      "fleet": "Crimson Tide",
+      "region": "Mediterranean",
+      "parley": [
+        "Captain! The Shadow Lane has a toll, and I am her collector. Your purse or your powder - choose with style.",
+        "Scarlet Ana, at your service - and the Crimson Tide at your throat. Shall we talk silver, or shall we dance?",
+        "Every merchant denies sailing this lane, yet here you are. Pay the Tide's due and sail on with my blessing."
+      ],
+      "taunt": [
+        "You call that a broadside? The Tide has taken fatter prizes from braver fools!",
+        "Run out your guns, darling - I want this worth the powder!",
+        "The crimson you see is not paint, captain. Strike your colors while they are still yours!"
+      ],
+      "defeat": [
+        "Enough! The Tide ebbs... you sail with more iron than luck, captain.",
+        "Struck by a merchant! Ana will drink to you in Corsair's Rest - once she stops cursing you.",
+        "Take your victory and my respect - and know the Crimson Tide remembers every debt."
+      ]
+    },
+    "pirate_sergeant_kruze": {
+      "name": "Sergeant Kruze",
+      "fleet": "Iron Wolves",
+      "region": "North Atlantic",
+      "parley": [
+        "Heave to for inspection! The Iron Wolves levy this strait - cargo tithe or cannon drill, your pick, sailor.",
+        "Sergeant Kruze, late of the northern garrisons. My wolves are hungry and your hold is full. Negotiate.",
+        "This lane belongs to the Wolves. Pay the levy like a sensible merchant or stand to like a soldier."
+      ],
+      "taunt": [
+        "Volley fire! Show this merchant what disciplined guns sound like!",
+        "Sloppy sailing, captain! My wolves eat better crews than yours for breakfast!",
+        "Hold the line and fire as she bears - the Wolves do not miss twice!"
+      ],
+      "defeat": [
+        "Cease fire... cease fire! Discipline holds even in defeat. Well fought, captain.",
+        "The Wolves withdraw in good order - this strait will remember your guns.",
+        "Beaten by a trader's broadside... the garrison will never let me live this down."
+      ]
+    },
+    "pirate_typhoon_mei": {
+      "name": "Typhoon Mei",
+      "fleet": "Monsoon Syndicate",
+      "region": "East Indies",
+      "parley": [
+        "Captain. Every pipe of spice east of Crosswind Isle moves by the Syndicate's leave - including yours. Shall we settle accounts?",
+        "Typhoon Mei greets you. The monsoon turns, the ledger turns, and today it has turned to your cargo.",
+        "The Narrows are mine, the Reach is mine, and the wind between them is mine. What you carry through them is negotiable."
+      ],
+      "taunt": [
+        "You trade in a storm's waters, captain - and the storm has come to collect!",
+        "The Syndicate's guns are patient as the monsoon. Yours sound... rushed.",
+        "Every broadside you fire is interest on a debt you cannot pay!"
+      ],
+      "defeat": [
+        "The ledger closes... in your favor, this once. The Syndicate honors its losses.",
+        "A typhoon knows when to pass, captain. Enjoy the calm - it will not last.",
+        "You have cost me a hull and a reputation. Both can be rebuilt. Sail carefully."
+      ]
+    },
+    "pirate_old_coral": {
+      "name": "Old Coral",
+      "fleet": "Deep Reef",
+      "region": "South Seas",
+      "parley": [
+        "Slow water, young captain. The Deep Reef rises under every keel in these seas sooner or later. It has risen under yours.",
+        "Old Coral has watched a hundred sails cross this lane. The patient reef takes its share of each. Yours is due.",
+        "The sea gave me these islands long before your charts named them. Passage is paid in cargo or in timber - the reef cares not which."
+      ],
+      "taunt": [
+        "The reef does not chase, captain - it waits. And you have sailed right onto it!",
+        "Coral grows slow and cuts deep! Feel it now!",
+        "Storms pass, kings drown, and the Deep Reef remains. Your hull will learn this!"
+      ],
+      "defeat": [
+        "So... even a reef wears down. Take the lane, captain. The sea will outlast us both.",
+        "Old Coral slips back beneath the swell. Mark your chart: you earned this water.",
+        "The Deep Reef bows to no one - but it drifts aside for you, this once."
+      ]
+    }
+  }
+}

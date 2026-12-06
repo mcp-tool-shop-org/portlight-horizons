@@ -29,16 +29,69 @@
     }
   ],
   "changes": {
-    "first": true
+    "fileCounts": {
+      "added": 5,
+      "assigned": 0,
+      "changed": 8,
+      "moved": 0,
+      "parts": 2,
+      "removed": 0,
+      "unassigned": 0
+    },
+    "items": [
+      {
+        "kind": "landing",
+        "sentence": "data/canon_flavor.json is now read by scripts/canon_flavor.gd.",
+        "subjects": [
+          "data/canon_flavor.json",
+          "scripts/canon_flavor.gd"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "scripts/canon_flavor.gd is now read by scripts/harbour_desk.gd, scripts/naval_duel.gd, scripts/port_town.gd, scripts/sea_hud.gd and scripts/verify_suite.gd.",
+        "subjects": [
+          "scripts/canon_flavor.gd",
+          "scripts/harbour_desk.gd",
+          "scripts/naval_duel.gd",
+          "scripts/port_town.gd",
+          "scripts/sea_hud.gd",
+          "scripts/verify_suite.gd"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "scripts/economy_manager.gd is now also read by scripts/verify_suite.gd.",
+        "subjects": [
+          "scripts/economy_manager.gd",
+          "scripts/verify_suite.gd"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "And 6 more new writers and readers of places.",
+        "subjects": []
+      },
+      {
+        "kind": "counts",
+        "sentence": "5 files added and 8 changed content, across 2 parts.",
+        "subjects": []
+      }
+    ],
+    "since": {
+      "commit": "de8d422bb91955b600e57446322917fc39fe70c1",
+      "generatedAt": "2026-12-05T18:31:06.596Z"
+    },
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "de8d422bb91955b600e57446322917fc39fe70c1",
+  "commit": "5c4c703dc2f926822d090d263ef736a786577267",
   "defaultBranch": "main",
-  "derived": "9 parts, mostly GDScript (15 files), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and shell (1). Work enters through 3 doors; CI and the game each reach 2 parts, and CI is followed because a pull request goes through it. It deploys a site to GitHub Pages. People run the game.",
+  "derived": "9 parts, mostly GDScript (17 files), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and shell (1). Work enters through 3 doors; CI and the game each reach 2 parts, and CI is followed because a pull request goes through it. It deploys a site to GitHub Pages. People run the game.",
   "doors": [
     {
       "checks": [],
@@ -129,7 +182,7 @@
         {
           "boundary": "scripts",
           "depth": 1,
-          "files": 15
+          "files": 17
         }
       ],
       "runs": [
@@ -163,6 +216,7 @@
         "scripts/sea_hud.gd",
         "scripts/ship_controller.gd",
         "scripts/storm_system.gd",
+        "scripts/verify_suite.gd",
         "scripts/world_map_data.gd"
       ],
       "writers": [
@@ -170,11 +224,11 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-05T18:31:06.596Z",
+  "generatedAt": "2026-12-06T02:02:08.806Z",
   "limits": [
-    "3 writes and 10 reads use paths built at run time and are not named here.",
+    "5 writes and 12 reads use paths built at run time and are not named here.",
     "1 write and 1 read go to the player's data directory (user://), not to this repository.",
-    "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 20 source files reach 10 revisions."
+    "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
   ],
   "mainDoor": ".github/workflows/ci.yml",
   "partLabels": {
@@ -201,7 +255,7 @@
   "testedBy": {
     "scripts": 0
   },
-  "unnamedWrites": 3,
+  "unnamedWrites": 5,
   "unread": [],
   "unreadFiles": 0,
   "unreadNote": [],
