@@ -8,7 +8,10 @@
 
 ## Reporting a Vulnerability
 
-Email: **64996768+mcp-tool-shop@users.noreply.github.com**
+Please report security vulnerabilities privately rather than opening a public issue:
+
+- **GitHub Private Vulnerability Reporting:** [Open a private security advisory](https://github.com/mcp-tool-shop-org/portlight-horizons/security/advisories/new)
+- **Email:** **64996768+mcp-tool-shop@users.noreply.github.com**
 
 Include:
 - Description of the vulnerability
@@ -22,7 +25,7 @@ Include:
 |--------|--------|
 | Acknowledge report | 48 hours |
 | Assess severity | 7 days |
-| Release fix | 30 days |
+| Release fix & coordinated disclosure | 30 days target / 90 days maximum SLA |
 
 ## Security & Data Scope (Threat Model)
 
