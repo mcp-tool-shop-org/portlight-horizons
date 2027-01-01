@@ -262,6 +262,7 @@ func _on_start_new_voyage(captain_id: String) -> void:
 		var is_h := (String(world_data.ports[i]["id"]) == String(hp["id"]))
 		world_data.ports[i]["discovered"] = is_h
 		port_markers[i].discovered = is_h
+	world_data.reset_discoveries()
 
 	var ship_id: String = String(capt.get("start_ship_id", "trade_brigantine"))
 	for i in range(world_data.ships.size()):
@@ -270,8 +271,7 @@ func _on_start_new_voyage(captain_id: String) -> void:
 			break
 	player_ship.silver = int(capt.get("start_silver", 750))
 	player_ship.apply_refits(economy)
-	player_ship.resupply_full()
-	player_ship.repair_hull_full()
+	player_ship.reset_for_new_voyage()
 
 	var sd: Vector2 = hp.get("sea_dir", Vector2.DOWN)
 	var spos: Vector2 = Vector2(hp["dock_pos"]) + sd * 68.0
@@ -279,13 +279,11 @@ func _on_start_new_voyage(captain_id: String) -> void:
 		spos = hp["dock_pos"]
 	player_ship.position = spos
 	player_ship.heading = sd.angle()
-	player_ship.velocity = Vector2.ZERO
-	player_ship.anchored = false
-	player_ship.clear_wake()
 	camera.reset_smoothing()
 
 	_day_float = 1.42
 	_last_day_int = 1
+	_last_reveal_cell = Vector2i(-999, -999)
 	fog_img.fill(Color(0.0, 0.0, 0.0, 1.0))
 	_reveal_fog_around(spos, 22.0 * economy.get_lookout_mult())
 	_reveal_fog_around(hp["town_pos"], 18.0)
@@ -293,7 +291,8 @@ func _on_start_new_voyage(captain_id: String) -> void:
 	hud.refresh_minimap(fog_img)
 
 	if _capture_dir.is_empty():
-		sfx_newgame.play()
+		if not _verify_mode:
+			sfx_newgame.play()
 		hud.show_toast("%s sets sail from %s! Press [E] near harbour to step ashore, [Q] for Spyglass." % [String(capt["name"]), String(hp["name"])], 4.8)
 
 func _on_continue_from_title(slot_name: String) -> void:
@@ -925,8 +924,8 @@ func _run_self_verification() -> bool:
 
 	# 5. Expanded gameplay verification suite: captains, trade invariants,
 	#    contracts, discoveries, mates, saves, canon flavor coverage, walkable
-	#    town doors, and the naval duel state machine.
-	var suite := VerifySuite.run_all(world_data, economy, player_ship, port_town, naval_duel, fog_img)
+	#    town doors, naval duel state machine, and new-voyage campaign reset.
+	var suite := VerifySuite.run_all(world_data, economy, player_ship, port_town, naval_duel, fog_img, self)
 	if not bool(suite.get("ok", false)):
 		ok = false
 	print("HORIZONS_VERIFY_SUITE checks=%d failed=%d" % [int(suite.get("checks", 0)), int(suite.get("fails", 0))])

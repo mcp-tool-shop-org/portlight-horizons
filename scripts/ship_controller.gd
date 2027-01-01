@@ -160,6 +160,21 @@ func resupply_full() -> void:
 func repair_hull_full() -> void:
 	hull_hp = hull_max
 
+func reset_for_new_voyage() -> void:
+	resupply_full()
+	repair_hull_full()
+	morale = 100.0
+	half_rations = false
+	speed_multiplier = 1.0
+	velocity = Vector2.ZERO
+	current_knots = 0.0
+	sail_knots = 0.0
+	anchored = false
+	mouse_steering = false
+	storm_warning = ""
+	in_irons_luff = 0.0
+	clear_wake()
+
 func clear_wake() -> void:
 	_wake_points.clear()
 	if _wake_center != null:

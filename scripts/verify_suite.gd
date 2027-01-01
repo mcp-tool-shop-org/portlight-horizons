@@ -12,7 +12,7 @@ const CORSAIR_IDS := ["pirate_scarlet_ana", "pirate_sergeant_kruze", "pirate_typ
 static var _checks: int = 0
 static var _fails: int = 0
 
-static func run_all(world: WorldMapData, live_economy: EconomyManager, live_ship: ShipController, town: PortTown, duel: NavalDuel, fog_img: Image) -> Dictionary:
+static func run_all(world: WorldMapData, live_economy: EconomyManager, live_ship: ShipController, town: PortTown, duel: NavalDuel, fog_img: Image, main_sea: Node2D = null) -> Dictionary:
 	_checks = 0
 	_fails = 0
 	_test_captains(world)
@@ -26,6 +26,8 @@ static func run_all(world: WorldMapData, live_economy: EconomyManager, live_ship
 	_test_flavor_coverage(world)
 	_test_port_town(world, town)
 	_test_naval_duel(duel, live_ship, live_economy)
+	if main_sea != null:
+		_test_new_voyage_reset(main_sea, world, live_economy, live_ship)
 	return {"ok": _fails == 0, "checks": _checks, "fails": _fails}
 
 static func _check(check_name: String, cond: bool, detail: String = "") -> bool:
@@ -540,3 +542,54 @@ static func _test_naval_duel(duel: NavalDuel, ship: ShipController, economy: Eco
 	while economy.cargo_lots.size() > cargo_before:
 		economy.cargo_lots.pop_back()
 	duel.duel_finished.disconnect(catcher)
+
+# --- 10. New voyage reset: clears world discoveries & ship survival/speed state ---
+static func _test_new_voyage_reset(main_sea: Node2D, world: WorldMapData, economy: EconomyManager, ship: ShipController) -> void:
+	# Chart and report wonder 0, chart wonder 1 (unreported), and mutate ship state
+	var w0: Dictionary = world.discoveries[0]
+	var w1: Dictionary = world.discoveries[1]
+	var scan0 := economy.spyglass_scan(Vector2(w0["world_pos"]))
+	var rep0 := economy.report_all_discoveries(ship)
+	var scan1 := economy.spyglass_scan(Vector2(w1["world_pos"]))
+	var pre_dirty := bool(scan0.get("charted", false)) and bool(rep0.get("ok", false)) and bool(scan1.get("charted", false))
+	pre_dirty = pre_dirty and economy.get_discovered_wonders_count() == 2
+
+	ship.morale = 22.0
+	ship.half_rations = true
+	ship.speed_multiplier = 3.0
+	ship.hull_hp = 35.0
+	ship.food_days = 3.0
+	ship.water_days = 2.0
+	ship.anchored = true
+	ship.storm_warning = "Cyclone!"
+
+	# Start a fresh voyage WITHOUT manually resetting discovery flags in the test
+	main_sea.call("_on_start_new_voyage", "joao_navigator")
+
+	var all_clear := economy.get_discovered_wonders_count() == 0 and economy.get_unreported_wonders().is_empty()
+	for d in world.discoveries:
+		if bool(d.get("discovered", false)) or bool(d.get("reported", false)):
+			all_clear = false
+			break
+
+	var ship_reset := absf(ship.morale - 100.0) < 0.001
+	ship_reset = ship_reset and (not ship.half_rations)
+	ship_reset = ship_reset and absf(ship.speed_multiplier - 1.0) < 0.001
+	ship_reset = ship_reset and absf(ship.hull_hp - ship.hull_max) < 0.001
+	ship_reset = ship_reset and absf(ship.food_days - ship.max_supplies_days) < 0.001
+	ship_reset = ship_reset and absf(ship.water_days - ship.max_supplies_days) < 0.001
+	ship_reset = ship_reset and (not ship.anchored) and ship.storm_warning.is_empty()
+
+	# Verify previously discovered wonder can be re-charted and claimed in the new campaign
+	var silver_before := ship.silver
+	var rescan := economy.spyglass_scan(Vector2(w0["world_pos"]))
+	var reclaim := economy.report_all_discoveries(ship)
+	var can_reclaim := bool(rescan.get("charted", false)) and bool(reclaim.get("ok", false)) and ship.silver > silver_before
+
+	# Reset back to a clean voyage state
+	main_sea.call("_on_start_new_voyage", "lorenzo_merchant")
+	var clean_after := economy.get_discovered_wonders_count() == 0
+
+	_check("new_voyage_resets_discoveries_and_ship",
+		pre_dirty and all_clear and ship_reset and can_reclaim and clean_after,
+		"pre=%s clear=%s ship=%s reclaim=%s" % [str(pre_dirty), str(all_clear), str(ship_reset), str(can_reclaim)])
