@@ -273,6 +273,11 @@ func _place_world_discoveries(raw_list: Array) -> void:
 		if is_navigable(wpos, 0.005):
 			reachable_discovery_count += 1
 
+func reset_discoveries() -> void:
+	for d in discoveries:
+		d["discovered"] = false
+		d["reported"] = false
+
 func _snap_to_open_water(pos: Vector2) -> Vector2:
 	if is_navigable(pos, 0.025):
 		return pos
