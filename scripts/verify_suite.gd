@@ -30,6 +30,7 @@ static func run_all(world: WorldMapData, live_economy: EconomyManager, live_ship
 	if main_sea != null:
 		_test_new_voyage_reset(main_sea, world, live_economy, live_ship)
 		_test_minimap_and_culling(main_sea, world, fog_img)
+		_test_worldgen_and_harbour_reuse(main_sea, world, live_economy, live_ship)
 	return {"ok": _fails == 0, "checks": _checks, "fails": _fails}
 
 static func _check(check_name: String, cond: bool, detail: String = "") -> bool:
@@ -749,4 +750,39 @@ static func _test_minimap_and_culling(main_sea: Node2D, world: WorldMapData, fog
 		"terrain=%s dirty=%s parity=%s portCull=%s stormCull=%s fleetCull=%s" % [
 			str(terrain_precomputed), str(dirty_bounded), str(rect_parity),
 			str(culled_offscreen and shown_onscreen), str(storms_culled), str(fleet_culled)
+		])
+
+# --- 12. Flat-array worldgen BFS reachability & in-place HarbourDesk market reuse ---
+static func _test_worldgen_and_harbour_reuse(main_sea: Node2D, world: WorldMapData, live_economy: EconomyManager, live_ship: ShipController) -> void:
+	var all_reachable := world.reachable_port_count == world.ports.size() and world.ports.size() >= 20
+	var img_ok := world.world_image != null and world.world_image.get_width() == WorldMapData.GRID_W and world.world_image.get_height() == WorldMapData.GRID_H
+
+	var hud: SeaHud = main_sea.get("hud")
+	var desk: HarbourDesk = hud.harbour_desk
+	var p0: Dictionary = world.ports[0]
+	var pid: String = String(p0["id"])
+	live_ship.silver = maxi(live_ship.silver, 5000)
+	desk.open_port(p0, 1, "market")
+	var cache_ok := not desk._market_cache_goods.is_empty() and desk._market_cache_port == pid
+	var reused_row := false
+	var updated_in_place := false
+	if cache_ok:
+		var gid: String = desk._market_cache_goods[0]
+		var rec_before: Dictionary = desk._market_row_widgets[gid]
+		var row_id: int = rec_before["row"].get_instance_id()
+		var stock_before: String = rec_before["stock_lbl"].text
+		var buy_res := live_economy.execute_buy(pid, gid, 1, live_ship, 1)
+		desk.refresh()
+		var rec_after: Dictionary = desk._market_row_widgets[gid]
+		reused_row = (rec_after["row"].get_instance_id() == row_id)
+		updated_in_place = bool(buy_res["ok"]) and (rec_after["stock_lbl"].text != stock_before)
+	var styles_cached := desk._btn_styles_primary.size() == 3 and desk._btn_styles_secondary.size() == 3
+	desk.close_desk()
+	main_sea.call("_on_start_new_voyage", "lorenzo_merchant")
+
+	_check("worldgen_bfs_and_harbour_reuse",
+		all_reachable and img_ok and cache_ok and reused_row and updated_in_place and styles_cached,
+		"reach=%d/%d img=%s reuse=%s updated=%s styles=%s" % [
+			world.reachable_port_count, world.ports.size(), str(img_ok),
+			str(reused_row), str(updated_in_place), str(styles_cached)
 		])

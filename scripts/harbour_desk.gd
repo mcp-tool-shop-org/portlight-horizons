@@ -36,6 +36,12 @@ var _body_vbox: VBoxContainer
 var _walk_btn: Button
 var _sail_btn: Button
 var _art_cache: Dictionary = {}
+var _last_header_tab_key: String = ""
+var _market_cache_port: String = ""
+var _market_cache_goods: Array[String] = []
+var _market_row_widgets: Dictionary = {}
+var _btn_styles_primary: Array[StyleBoxFlat] = []
+var _btn_styles_secondary: Array[StyleBoxFlat] = []
 
 func setup(p_world: WorldMapData, p_econ: EconomyManager, p_ship: ShipController) -> void:
 	world_data = p_world
@@ -285,6 +291,9 @@ func _update_illustrated_header() -> void:
 		"saves": ["res://assets/art/portraits/npc_harbour_master.png", "Harbour Master: \"Every voyage deserves a clean logbook before the tide turns.\""],
 	}
 	var tab_key := "saves" if sea_menu_mode else active_tab
+	if tab_key == _last_header_tab_key:
+		return
+	_last_header_tab_key = tab_key
 	_banner_bg.texture = _load_art(String(bg_map.get(tab_key, bg_map["market"])))
 	var np: Array = npc_map.get(tab_key, npc_map["market"])
 	_npc_portrait.texture = _load_art(String(np[0]))
@@ -321,6 +330,10 @@ func refresh() -> void:
 		var b: Button = _tab_buttons[tid]
 		_style_btn(b, String(tid) == active_tab)
 
+	if active_tab == "market" and not sea_menu_mode and _try_update_market_tab_in_place():
+		return
+
+	_clear_market_cache()
 	for ch in _body_vbox.get_children():
 		ch.queue_free()
 
@@ -330,6 +343,92 @@ func refresh() -> void:
 		"shipyard": _build_shipyard_tab()
 		"tavern": _build_tavern_tab()
 		"saves": _build_saves_tab()
+
+func _clear_market_cache() -> void:
+	_market_cache_port = ""
+	_market_cache_goods.clear()
+	_market_row_widgets.clear()
+
+func _collect_market_good_ids(pmap: Dictionary) -> Array[String]:
+	var good_ids: Array[String] = []
+	for g in world_data.goods:
+		var gid: String = String(g["id"])
+		if pmap.has(gid) or economy.get_cargo_qty(gid) > 0:
+			good_ids.append(gid)
+	return good_ids
+
+func _try_update_market_tab_in_place() -> bool:
+	if active_port.is_empty() or _market_row_widgets.is_empty():
+		return false
+	var pid: String = String(active_port["id"])
+	if pid != _market_cache_port:
+		return false
+	var pmap: Dictionary = economy.markets.get(pid, {})
+	var good_ids := _collect_market_good_ids(pmap)
+	if good_ids != _market_cache_goods:
+		return false
+	var free_tons := maxf(0.0, economy.get_effective_cargo_cap(ship.get_current_ship()) - economy.get_cargo_used_tons())
+	for gid in good_ids:
+		var wrec: Dictionary = _market_row_widgets.get(gid, {})
+		if wrec.is_empty():
+			return false
+		_sync_market_row_widgets(pid, gid, pmap, free_tons, wrec)
+	return true
+
+func _sync_market_row_widgets(pid: String, gid: String, pmap: Dictionary, free_tons: float, wrec: Dictionary) -> void:
+	var g: Dictionary = economy.goods_by_id[gid]
+	var in_market := pmap.has(gid)
+	var hold_qty := economy.get_cargo_qty(gid)
+	var avg_cost := economy.get_cargo_avg_cost(gid)
+	var slot: Dictionary = pmap[gid] if in_market else economy._get_or_virtual_slot(pid, gid)
+
+	var stock := int(slot["stock_current"]) if in_market else 0
+	var buy_p := int(slot["buy_price"]) if in_market else 0
+	var sell_p := int(slot["sell_price"])
+	var w: float = float(g["weight_per_unit"])
+
+	var stock_lbl: Label = wrec["stock_lbl"]
+	var buy_lbl: Label = wrec["buy_lbl"]
+	var sell_lbl: Label = wrec["sell_lbl"]
+	var hold_lbl: Label = wrec["hold_lbl"]
+
+	stock_lbl.text = str(stock) if in_market else "—"
+	buy_lbl.text = ("%ds" % buy_p) if in_market else "—"
+	var sell_col := Color(0.52, 0.92, 0.62) if (hold_qty > 0 and sell_p > avg_cost) else Color(0.88, 0.84, 0.74)
+	sell_lbl.text = "%ds" % sell_p
+	sell_lbl.add_theme_color_override("font_color", sell_col)
+	hold_lbl.text = ("%d (%ds)" % [hold_qty, avg_cost]) if hold_qty > 0 else "0"
+	hold_lbl.add_theme_color_override("font_color", Color(0.72, 0.90, 0.94) if hold_qty > 0 else Color(0.55, 0.54, 0.50))
+
+	var max_fit := int(floor(free_tons / maxf(w, 0.1)))
+	var max_buy := mini(stock, max_fit)
+	if in_market and buy_p > 0:
+		var affordable := int(ship.silver / maxi(1, buy_p))
+		max_buy = mini(max_buy, affordable)
+	wrec["max_buy"] = max_buy
+	wrec["hold_qty"] = hold_qty
+
+	var buy_btns: Array = wrec["buy_btns"]
+	var buy_qtys := [1, 5, max_buy]
+	for idx in range(3):
+		var qn: int = int(buy_qtys[idx])
+		var b: Button = buy_btns[idx]
+		var can_buy := in_market and qn > 0 and stock >= qn and max_fit >= qn
+		if can_buy:
+			var q_check := economy.quote_buy(pid, gid, qn)
+			can_buy = bool(q_check["ok"]) and ship.silver >= int(q_check["total"])
+		b.disabled = not can_buy
+
+	var sell_btns: Array = wrec["sell_btns"]
+	var sell_qtys := [1, 5, hold_qty]
+	for idx in range(3):
+		var sq: int = int(sell_qtys[idx])
+		var sb: Button = sell_btns[idx]
+		var want_primary := (idx == 2 and hold_qty > 0)
+		if bool(wrec.get("sell_all_primary", false)) != want_primary and idx == 2:
+			_style_btn(sb, want_primary)
+			wrec["sell_all_primary"] = want_primary
+		sb.disabled = (hold_qty <= 0 or sq <= 0 or hold_qty < sq)
 
 func _build_market_tab() -> void:
 	if active_port.is_empty():
@@ -348,22 +447,16 @@ func _build_market_tab() -> void:
 	_add_col_label(hdr, "Trade Actions (Fair Unit Curve)", 360, Color(0.92, 0.80, 0.48), 12)
 
 	# Show all goods stocked here + any foreign goods currently carried in hold
-	var good_ids: Array[String] = []
-	for g in world_data.goods:
-		var gid: String = String(g["id"])
-		if pmap.has(gid) or economy.get_cargo_qty(gid) > 0:
-			good_ids.append(gid)
+	var good_ids := _collect_market_good_ids(pmap)
+	var free_tons := maxf(0.0, economy.get_effective_cargo_cap(ship.get_current_ship()) - economy.get_cargo_used_tons())
+	_market_cache_port = pid
+	_market_cache_goods = good_ids.duplicate()
+	_market_row_widgets.clear()
 
 	for gid in good_ids:
 		var g: Dictionary = economy.goods_by_id[gid]
 		var in_market := pmap.has(gid)
-		var hold_qty := economy.get_cargo_qty(gid)
-		var avg_cost := economy.get_cargo_avg_cost(gid)
 		var slot: Dictionary = pmap[gid] if in_market else economy._get_or_virtual_slot(pid, gid)
-
-		var stock := int(slot["stock_current"]) if in_market else 0
-		var buy_p := int(slot["buy_price"]) if in_market else 0
-		var sell_p := int(slot["sell_price"])
 		var aff := float(slot.get("local_affinity", 1.0))
 
 		var tag_txt := "STANDARD"
@@ -384,70 +477,77 @@ func _build_market_tab() -> void:
 		var w_tag := (" (%.1ft)" % w) if absf(w - 1.0) > 0.05 else ""
 		_add_col_label(row, g_name + w_tag, 155, Color(0.96, 0.92, 0.84), 13)
 		_add_col_label(row, tag_txt, 96, tag_col, 11)
-		_add_col_label(row, str(stock) if in_market else "—", 52, Color(0.84, 0.82, 0.76), 12)
-		_add_col_label(row, ("%ds" % buy_p) if in_market else "—", 56, Color(0.96, 0.86, 0.62), 12)
-		var sell_col := Color(0.52, 0.92, 0.62) if (hold_qty > 0 and sell_p > avg_cost) else Color(0.88, 0.84, 0.74)
-		_add_col_label(row, "%ds" % sell_p, 56, sell_col, 12)
-		var hold_str := ("%d (%ds)" % [hold_qty, avg_cost]) if hold_qty > 0 else "0"
-		_add_col_label(row, hold_str, 95, Color(0.72, 0.90, 0.94) if hold_qty > 0 else Color(0.55, 0.54, 0.50), 12)
+		var stock_lbl := _add_col_label(row, "—", 52, Color(0.84, 0.82, 0.76), 12)
+		var buy_lbl := _add_col_label(row, "—", 56, Color(0.96, 0.86, 0.62), 12)
+		var sell_lbl := _add_col_label(row, "0s", 56, Color(0.88, 0.84, 0.74), 12)
+		var hold_lbl := _add_col_label(row, "0", 95, Color(0.55, 0.54, 0.50), 12)
 
 		var actions := HBoxContainer.new()
 		actions.add_theme_constant_override("separation", 4)
 		row.add_child(actions)
 
-		# Buy 1 / Buy 5 / Buy Max
-		var free_tons := maxf(0.0, economy.get_effective_cargo_cap(ship.get_current_ship()) - economy.get_cargo_used_tons())
-		var max_fit := int(floor(free_tons / maxf(w, 0.1)))
-		var max_buy := mini(stock, max_fit)
-		if in_market and buy_p > 0:
-			var affordable := int(ship.silver / maxi(1, buy_p))
-			max_buy = mini(max_buy, affordable)
+		var wrec := {
+			"row": row,
+			"stock_lbl": stock_lbl,
+			"buy_lbl": buy_lbl,
+			"sell_lbl": sell_lbl,
+			"hold_lbl": hold_lbl,
+			"buy_btns": [],
+			"sell_btns": [],
+			"max_buy": 0,
+			"hold_qty": 0,
+			"sell_all_primary": false,
+		}
 
-		for qty_spec in [[1, "+1"], [5, "+5"], [max_buy, "Max"]]:
-			var qn: int = int(qty_spec[0])
-			var lbl: String = String(qty_spec[1])
+		# Buy 1 / Buy 5 / Buy Max
+		for spec_idx in range(3):
+			var lbl: String = ["+1", "+5", "Max"][spec_idx]
 			var b := Button.new()
 			b.text = lbl
 			b.custom_minimum_size = Vector2(46, 26)
 			_style_btn(b, false)
-			var can_buy := in_market and qn > 0 and stock >= qn and max_fit >= qn
-			if can_buy:
-				var q_check := economy.quote_buy(pid, gid, qn)
-				can_buy = bool(q_check["ok"]) and ship.silver >= int(q_check["total"])
-			b.disabled = not can_buy
 			var cap_gid := gid
-			var cap_q := qn
+			var cap_idx := spec_idx
 			b.pressed.connect(func():
-				var res := economy.execute_buy(pid, cap_gid, cap_q, ship, current_day)
+				var cur_pid := String(active_port.get("id", pid))
+				var rec: Dictionary = _market_row_widgets.get(cap_gid, {})
+				var qty_now := 1 if cap_idx == 0 else (5 if cap_idx == 1 else int(rec.get("max_buy", 0)))
+				var res := economy.execute_buy(cur_pid, cap_gid, qty_now, ship, current_day)
 				if bool(res["ok"]):
 					sfx_coin_requested.emit()
 				toast_requested.emit(String(res["msg"]))
 				refresh()
 			)
 			actions.add_child(b)
+			wrec["buy_btns"].append(b)
 
 		var sep := VSeparator.new()
 		actions.add_child(sep)
 
 		# Sell 1 / Sell 5 / Sell All
-		for sq_spec in [[1, "-1"], [5, "-5"], [hold_qty, "All"]]:
-			var sq: int = int(sq_spec[0])
-			var slbl: String = String(sq_spec[1])
+		for spec_idx in range(3):
+			var slbl: String = ["-1", "-5", "All"][spec_idx]
 			var sb := Button.new()
 			sb.text = slbl
 			sb.custom_minimum_size = Vector2(46, 26)
-			_style_btn(sb, slbl == "All" and hold_qty > 0)
-			sb.disabled = (hold_qty <= 0 or sq <= 0 or hold_qty < sq)
+			_style_btn(sb, false)
 			var cap_gid2 := gid
-			var cap_sq := sq
+			var cap_sidx := spec_idx
 			sb.pressed.connect(func():
-				var res := economy.execute_sell(pid, cap_gid2, cap_sq, ship, current_day)
+				var cur_pid := String(active_port.get("id", pid))
+				var rec: Dictionary = _market_row_widgets.get(cap_gid2, {})
+				var sq_now := 1 if cap_sidx == 0 else (5 if cap_sidx == 1 else int(rec.get("hold_qty", 0)))
+				var res := economy.execute_sell(cur_pid, cap_gid2, sq_now, ship, current_day)
 				if bool(res["ok"]):
 					sfx_coin_requested.emit()
 				toast_requested.emit(String(res["msg"]))
 				refresh()
 			)
 			actions.add_child(sb)
+			wrec["sell_btns"].append(sb)
+
+		_market_row_widgets[gid] = wrec
+		_sync_market_row_widgets(pid, gid, pmap, free_tons, wrec)
 
 func _build_guild_tab() -> void:
 	if active_port.is_empty():
@@ -1038,13 +1138,14 @@ func _make_card_box(bg: Color) -> VBoxContainer:
 	pc.add_child(vb)
 	return vb
 
-func _add_col_label(parent: Node, txt: String, width: float, col: Color, fsize: int) -> void:
+func _add_col_label(parent: Node, txt: String, width: float, col: Color, fsize: int) -> Label:
 	var l := Label.new()
 	l.text = txt
 	l.custom_minimum_size = Vector2(width, 0)
 	l.add_theme_font_size_override("font_size", fsize)
 	l.add_theme_color_override("font_color", col)
 	parent.add_child(l)
+	return l
 
 func _apply_panel_style(panel: PanelContainer, border_col: Color) -> void:
 	var style := StyleBoxFlat.new()
@@ -1058,24 +1159,31 @@ func _apply_panel_style(panel: PanelContainer, border_col: Color) -> void:
 	style.content_margin_bottom = 16
 	panel.add_theme_stylebox_override("panel", style)
 
+func _get_btn_styles(primary: bool) -> Array[StyleBoxFlat]:
+	var cache := _btn_styles_primary if primary else _btn_styles_secondary
+	if cache.is_empty():
+		var n := StyleBoxFlat.new()
+		n.bg_color = Color(0.28, 0.21, 0.12, 0.96) if primary else Color(0.17, 0.145, 0.11, 0.92)
+		n.border_color = Color(0.90, 0.74, 0.40, 0.96) if primary else Color(0.56, 0.46, 0.28, 0.80)
+		n.set_border_width_all(1)
+		n.set_corner_radius_all(4)
+		n.content_margin_left = 8
+		n.content_margin_right = 8
+		n.content_margin_top = 4
+		n.content_margin_bottom = 4
+		var h: StyleBoxFlat = n.duplicate()
+		h.bg_color = n.bg_color.lightened(0.15)
+		var d: StyleBoxFlat = n.duplicate()
+		d.bg_color = Color(0.11, 0.10, 0.09, 0.65)
+		d.border_color = Color(0.32, 0.28, 0.22, 0.50)
+		cache.assign([n, h, d])
+	return cache
+
 func _style_btn(btn: Button, primary: bool) -> void:
-	var n := StyleBoxFlat.new()
-	n.bg_color = Color(0.28, 0.21, 0.12, 0.96) if primary else Color(0.17, 0.145, 0.11, 0.92)
-	n.border_color = Color(0.90, 0.74, 0.40, 0.96) if primary else Color(0.56, 0.46, 0.28, 0.80)
-	n.set_border_width_all(1)
-	n.set_corner_radius_all(4)
-	n.content_margin_left = 8
-	n.content_margin_right = 8
-	n.content_margin_top = 4
-	n.content_margin_bottom = 4
-	var h := n.duplicate()
-	h.bg_color = n.bg_color.lightened(0.15)
-	var d := n.duplicate()
-	d.bg_color = Color(0.11, 0.10, 0.09, 0.65)
-	d.border_color = Color(0.32, 0.28, 0.22, 0.50)
-	btn.add_theme_stylebox_override("normal", n)
-	btn.add_theme_stylebox_override("hover", h)
-	btn.add_theme_stylebox_override("pressed", n)
-	btn.add_theme_stylebox_override("disabled", d)
+	var styles := _get_btn_styles(primary)
+	btn.add_theme_stylebox_override("normal", styles[0])
+	btn.add_theme_stylebox_override("hover", styles[1])
+	btn.add_theme_stylebox_override("pressed", styles[0])
+	btn.add_theme_stylebox_override("disabled", styles[2])
 	btn.add_theme_color_override("font_color", Color(0.98, 0.93, 0.82))
 	btn.add_theme_color_override("font_disabled_color", Color(0.48, 0.46, 0.42))
