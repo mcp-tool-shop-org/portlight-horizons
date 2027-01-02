@@ -13,7 +13,7 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "f603ca5361e2ba3dc0c32747734d19250496f16a7da751ccdd080879a5dfbdef",
+          "hash": "13f05120c6d70038e62bdef310e8a6b9f8d540c94c30273418ee3c48e1fa1045",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -21,7 +21,7 @@
           "path": ".github/workflows/codeql.yml"
         },
         {
-          "hash": "2f558dbcf31ca1ca2bb90c6f3ef0fcb35a52dd853afeb8fd68b47b6d4ec6e70c",
+          "hash": "6f61be9714d1edfad110c1724523092bb192f90fe57a41384d8ff1de7dde4634",
           "path": ".github/workflows/pages.yml"
         },
         {
@@ -3452,6 +3452,8 @@
             "curl",
             "echo",
             "godot",
+            "install",
+            "mkdir",
             "sha256sum",
             "sudo",
             "unzip"
@@ -3546,7 +3548,9 @@
           ]
         }
       ],
-      "landings": [],
+      "landings": [
+        "scripts"
+      ],
       "mentions": [],
       "name": "CI",
       "permissions": [
@@ -3555,9 +3559,14 @@
       "pushes": false,
       "reach": [
         {
-          "boundary": "scripts",
+          "boundary": "scenes",
           "depth": 0,
           "files": 1
+        },
+        {
+          "boundary": "scripts",
+          "depth": 0,
+          "files": 18
         },
         {
           "boundary": "site",
@@ -3565,8 +3574,104 @@
           "files": 6
         }
       ],
-      "readers": [],
+      "readers": [
+        {
+          "by": "scenes/main_sea.tscn",
+          "call": "import",
+          "confidence": "ast",
+          "target": "scripts"
+        },
+        {
+          "by": "scripts/ai_fleet.gd",
+          "call": "import",
+          "confidence": "ast",
+          "target": "scripts"
+        },
+        {
+          "by": "scripts/captain_select.gd",
+          "call": "import",
+          "confidence": "ast",
+          "target": "scripts"
+        },
+        {
+          "by": "scripts/discovery_layer.gd",
+          "call": "import",
+          "confidence": "ast",
+          "target": "scripts"
+        },
+        {
+          "by": "scripts/economy_manager.gd",
+          "call": "import",
+          "confidence": "ast",
+          "target": "scripts"
+        },
+        {
+          "by": "scripts/harbour_desk.gd",
+          "call": "import",
+          "confidence": "ast",
+          "target": "scripts"
+        },
+        {
+          "by": "scripts/main_sea.gd",
+          "call": "import",
+          "confidence": "ast",
+          "target": "scripts"
+        },
+        {
+          "by": "scripts/naval_duel.gd",
+          "call": "import",
+          "confidence": "ast",
+          "target": "scripts"
+        },
+        {
+          "by": "scripts/port_town.gd",
+          "call": "import",
+          "confidence": "ast",
+          "target": "scripts"
+        },
+        {
+          "by": "scripts/save_manager.gd",
+          "call": "import",
+          "confidence": "ast",
+          "target": "scripts"
+        },
+        {
+          "by": "scripts/sea_atmosphere.gd",
+          "call": "import",
+          "confidence": "ast",
+          "target": "scripts"
+        },
+        {
+          "by": "scripts/sea_hud.gd",
+          "call": "import",
+          "confidence": "ast",
+          "target": "scripts"
+        },
+        {
+          "by": "scripts/ship_controller.gd",
+          "call": "import",
+          "confidence": "ast",
+          "target": "scripts"
+        },
+        {
+          "by": "scripts/storm_system.gd",
+          "call": "import",
+          "confidence": "ast",
+          "target": "scripts"
+        },
+        {
+          "by": "scripts/verify_suite.gd",
+          "call": "import",
+          "confidence": "ast",
+          "target": "scripts"
+        }
+      ],
       "runs": [
+        {
+          "job": "verify-godot",
+          "path": "scenes/main_sea.tscn",
+          "runKind": "executes"
+        },
         {
           "job": "verify-godot",
           "path": "scripts/verify.sh",
@@ -3588,7 +3693,7 @@
           "via": "astro build"
         }
       ],
-      "runsCount": 3,
+      "runsCount": 4,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -3620,6 +3725,7 @@
         }
       ],
       "uses": [
+        "actions/cache",
         "actions/checkout",
         "actions/setup-node"
       ],
@@ -4068,7 +4174,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "93d4336941297c011c07acb76d879585e23d17b6",
+    "commit": "90ca975f2091677e442c683f99440e8aba630dfb",
     "tracked": 386
   },
   "landings": [

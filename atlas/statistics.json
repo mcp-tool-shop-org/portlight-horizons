@@ -7,7 +7,7 @@
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": true,
+        "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
@@ -23,7 +23,7 @@
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": true,
+        "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
@@ -39,7 +39,7 @@
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": true,
+        "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
@@ -55,7 +55,7 @@
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": true,
+        "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
@@ -71,7 +71,7 @@
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": true,
+        "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
@@ -87,7 +87,7 @@
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": true,
+        "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
@@ -103,7 +103,7 @@
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": true,
+        "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": [
@@ -115,13 +115,13 @@
       "confidence": "low",
       "highWater": null,
       "name": "scripts",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 4,
       "rebaseline": null
     },
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": true,
+        "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
@@ -137,7 +137,7 @@
     {
       "breakage": {
         "coChangesOnly": [],
-        "collapsed": true,
+        "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
@@ -147,7 +147,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "site",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 3,
       "rebaseline": null
     }
   ],
@@ -160,8 +160,8 @@
         "path": ".github/dependabot.yml"
       },
       {
-        "commits": 1,
-        "lines": 73,
+        "commits": 3,
+        "lines": 91,
         "path": ".github/workflows/ci.yml"
       },
       {
@@ -170,8 +170,8 @@
         "path": ".github/workflows/codeql.yml"
       },
       {
-        "commits": 1,
-        "lines": 56,
+        "commits": 2,
+        "lines": 72,
         "path": ".github/workflows/pages.yml"
       },
       {
@@ -205,8 +205,8 @@
         "path": "CONTRIBUTING.md"
       },
       {
-        "commits": 1,
-        "lines": 21,
+        "commits": 2,
+        "lines": 31,
         "path": "LICENSE"
       },
       {
@@ -235,8 +235,8 @@
         "path": "README.ja.md"
       },
       {
-        "commits": 1,
-        "lines": 94,
+        "commits": 3,
+        "lines": 96,
         "path": "README.md"
       },
       {
@@ -255,8 +255,8 @@
         "path": "SCORECARD.md"
       },
       {
-        "commits": 1,
-        "lines": 37,
+        "commits": 2,
+        "lines": 41,
         "path": "SECURITY.md"
       },
       {
@@ -1355,8 +1355,8 @@
         "path": "assets/ships/ship_sloop/ship_sloop_f7.png.import"
       },
       {
-        "commits": 1,
-        "lines": 74,
+        "commits": 4,
+        "lines": 139,
         "path": "atlas/README.md"
       },
       {
@@ -1365,18 +1365,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 1,
-        "lines": 234,
+        "commits": 4,
+        "lines": 478,
         "path": "atlas/page.json"
       },
       {
-        "commits": 1,
-        "lines": 2131,
+        "commits": 4,
+        "lines": 2421,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 1,
-        "lines": 4572,
+        "commits": 4,
+        "lines": 5417,
         "path": "atlas/structure.json"
       },
       {
@@ -1390,7 +1390,7 @@
         "path": "data/world_content.json"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 58,
         "path": "docs/canon/BIBLE.md"
       },
@@ -1445,8 +1445,8 @@
         "path": "docs/canon/captains/vasco_smuggler.md"
       },
       {
-        "commits": 1,
-        "lines": 38,
+        "commits": 2,
+        "lines": 40,
         "path": "docs/canon/characters.md"
       },
       {
@@ -1835,8 +1835,8 @@
         "path": "scripts/discovery_layer.gd.uid"
       },
       {
-        "commits": 1,
-        "lines": 831,
+        "commits": 4,
+        "lines": 895,
         "path": "scripts/economy_manager.gd"
       },
       {
@@ -1845,8 +1845,8 @@
         "path": "scripts/economy_manager.gd.uid"
       },
       {
-        "commits": 1,
-        "lines": 1081,
+        "commits": 3,
+        "lines": 1087,
         "path": "scripts/harbour_desk.gd"
       },
       {
@@ -1855,8 +1855,8 @@
         "path": "scripts/harbour_desk.gd.uid"
       },
       {
-        "commits": 1,
-        "lines": 989,
+        "commits": 3,
+        "lines": 1011,
         "path": "scripts/main_sea.gd"
       },
       {
@@ -1865,8 +1865,8 @@
         "path": "scripts/main_sea.gd.uid"
       },
       {
-        "commits": 1,
-        "lines": 553,
+        "commits": 2,
+        "lines": 555,
         "path": "scripts/naval_duel.gd"
       },
       {
@@ -1885,8 +1885,8 @@
         "path": "scripts/port_marker.gd.uid"
       },
       {
-        "commits": 1,
-        "lines": 713,
+        "commits": 2,
+        "lines": 723,
         "path": "scripts/port_town.gd"
       },
       {
@@ -1895,8 +1895,8 @@
         "path": "scripts/port_town.gd.uid"
       },
       {
-        "commits": 1,
-        "lines": 201,
+        "commits": 3,
+        "lines": 231,
         "path": "scripts/save_manager.gd"
       },
       {
@@ -1915,8 +1915,8 @@
         "path": "scripts/sea_atmosphere.gd.uid"
       },
       {
-        "commits": 1,
-        "lines": 651,
+        "commits": 2,
+        "lines": 653,
         "path": "scripts/sea_hud.gd"
       },
       {
@@ -1925,7 +1925,7 @@
         "path": "scripts/sea_hud.gd.uid"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 479,
         "path": "scripts/ship_controller.gd"
       },
@@ -1945,13 +1945,13 @@
         "path": "scripts/storm_system.gd.uid"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 84,
         "path": "scripts/verify.sh"
       },
       {
-        "commits": 1,
-        "lines": 704,
+        "commits": 4,
+        "lines": 706,
         "path": "scripts/verify_suite.gd"
       },
       {
@@ -1960,7 +1960,7 @@
         "path": "scripts/verify_suite.gd.uid"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 672,
         "path": "scripts/world_map_data.gd"
       },
@@ -2000,18 +2000,18 @@
         "path": "shaders/world_sea.gdshader.uid"
       },
       {
-        "commits": 1,
-        "lines": 46,
+        "commits": 4,
+        "lines": 69,
         "path": "site/astro.config.mjs"
       },
       {
-        "commits": 1,
-        "lines": 5864,
+        "commits": 2,
+        "lines": 5912,
         "path": "site/package-lock.json"
       },
       {
-        "commits": 1,
-        "lines": 22,
+        "commits": 2,
+        "lines": 24,
         "path": "site/package.json"
       },
       {
@@ -2026,42 +2026,47 @@
       },
       {
         "commits": 1,
+        "lines": 20,
+        "path": "site/src/components/CodeCardGrid.astro"
+      },
+      {
+        "commits": 1,
         "lines": 7,
         "path": "site/src/content.config.ts"
       },
       {
-        "commits": 1,
-        "lines": 43,
+        "commits": 2,
+        "lines": 45,
         "path": "site/src/content/docs/handbook/architecture-and-security.md"
       },
       {
-        "commits": 1,
-        "lines": 41,
+        "commits": 2,
+        "lines": 49,
         "path": "site/src/content/docs/handbook/captains-and-mates.md"
       },
       {
-        "commits": 1,
-        "lines": 149,
+        "commits": 2,
+        "lines": 157,
         "path": "site/src/content/docs/handbook/discoveries-and-corsairs.md"
       },
       {
-        "commits": 1,
-        "lines": 67,
+        "commits": 2,
+        "lines": 69,
         "path": "site/src/content/docs/handbook/getting-started.md"
       },
       {
-        "commits": 1,
-        "lines": 34,
+        "commits": 2,
+        "lines": 38,
         "path": "site/src/content/docs/handbook/harbours-and-combat.md"
       },
       {
-        "commits": 1,
+        "commits": 2,
         "lines": 34,
         "path": "site/src/content/docs/handbook/index.md"
       },
       {
-        "commits": 1,
-        "lines": 37,
+        "commits": 2,
+        "lines": 47,
         "path": "site/src/content/docs/handbook/navigation-and-trade.md"
       },
       {
@@ -2075,8 +2080,8 @@
         "path": "site/src/content/docs/handbook/world-atlas.md"
       },
       {
-        "commits": 1,
-        "lines": 35,
+        "commits": 2,
+        "lines": 37,
         "path": "site/src/pages/index.astro"
       },
       {
@@ -2085,14 +2090,19 @@
         "path": "site/src/site-config.ts"
       },
       {
-        "commits": 1,
+        "commits": 3,
         "lines": 16,
         "path": "site/src/styles/global.css"
       },
       {
-        "commits": 1,
-        "lines": 11,
+        "commits": 3,
+        "lines": 17,
         "path": "site/src/styles/starlight-custom.css"
+      },
+      {
+        "commits": 1,
+        "lines": 26,
+        "path": "site/tests/focusable-scroll.test.mjs"
       },
       {
         "commits": 1,
@@ -2105,9 +2115,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2027-01-02T09:34:30.626Z",
+  "generatedAt": "2027-01-02T14:26:50.426Z",
   "generatedFrom": {
-    "commit": "93d4336941297c011c07acb76d879585e23d17b6"
+    "commit": "90ca975f2091677e442c683f99440e8aba630dfb"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -2128,16 +2138,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2027-01-02T02:46:07-05:00",
+    "headDate": "2027-01-02T04:38:00-05:00",
     "inScopeFiles": 391,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 0,
+    "qualifyingCommits": 13,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-06T07:46:07.000Z",
+    "since": "2026-07-06T09:38:00.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
