@@ -30,35 +30,85 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 77,
+      "added": 7,
       "assigned": 0,
-      "changed": 14,
+      "changed": 19,
       "moved": 0,
-      "parts": 3,
+      "parts": 5,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "CI's pull request trigger no longer names `**/*.md` and `docs/**`.",
+        "subjects": [
+          ".github/workflows/ci.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "CodeQL (.github/workflows/codeql.yml) is a new door. It starts on a pull request to main; on a push to main; on a schedule (`23 14 * * 1`), Monday at 14:23 UTC; or by hand. It runs no file this map can see.",
+        "subjects": [
+          ".github/workflows/codeql.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`23 21 * * 3`), Wednesday at 21:23 UTC; or by hand. It runs no file this map can see.",
+        "subjects": [
+          ".github/workflows/scorecard.yml"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "site/astro.config.mjs is now read by site/tests/focusable-scroll.test.mjs.",
+        "subjects": [
+          "site/astro.config.mjs",
+          "site/tests/focusable-scroll.test.mjs"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "site/src/components/CodeCardGrid.astro is now read by site/tests/focusable-scroll.test.mjs.",
+        "subjects": [
+          "site/src/components/CodeCardGrid.astro",
+          "site/tests/focusable-scroll.test.mjs"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "site/src/pages/index.astro is now read by site/tests/focusable-scroll.test.mjs.",
+        "subjects": [
+          "site/src/pages/index.astro",
+          "site/tests/focusable-scroll.test.mjs"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "And 1 more new writer or reader of a place.",
+        "subjects": []
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-06; 77 files added and 14 changed content.",
+        "sentence": "7 files added and 19 changed content, across 5 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "5c4c703dc2f926822d090d263ef736a786577267",
-      "generatedAt": "2026-12-06T02:02:08.806Z"
+      "commit": "fc35e6bf81fe17da7abbc72fc93ce3432d019744",
+      "generatedAt": "2026-12-06T02:20:50.330Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "fc35e6bf81fe17da7abbc72fc93ce3432d019744",
-  "defaultBranch": "main",
-  "derived": "9 parts, mostly GDScript (17 files), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and shell (1). Work enters through 3 doors; CI and the game each reach 2 parts, and CI is followed because a pull request goes through it. It deploys a site to GitHub Pages. People run the game.",
+  "commit": "93d4336941297c011c07acb76d879585e23d17b6",
+  "defaultBranch": "stitch/wave-ac-portlight-horizons",
+  "derived": "9 parts, mostly GDScript (17 files), Astro (2), CSS (2), JavaScript (2), TypeScript (2) and shell (1). Work enters through 5 doors; CI and the game each reach 2 parts, and CI is followed because a pull request goes through it. It deploys a site to GitHub Pages. People run the game.",
   "doors": [
     {
       "checks": [],
@@ -78,7 +128,7 @@
         {
           "boundary": "site",
           "depth": 0,
-          "files": 5
+          "files": 6
         }
       ],
       "runs": [
@@ -91,7 +141,7 @@
       "sends": [],
       "stages": [],
       "triggers": [
-        "on a pull request except when only **/*.md or docs/** change",
+        "on a pull request",
         "on a push to main except when only **/*.md or docs/** change",
         "or by hand"
       ]
@@ -109,7 +159,7 @@
         {
           "boundary": "site",
           "depth": 0,
-          "files": 5
+          "files": 6
         }
       ],
       "runs": [
@@ -124,6 +174,53 @@
       "stages": [],
       "triggers": [
         "on a push to main touching 2 paths",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/codeql.yml",
+      "id": ".github/workflows/codeql.yml",
+      "landings": [],
+      "name": "CodeQL",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "scans code with CodeQL"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a pull request to main",
+        "on a push to main",
+        "on a schedule (`23 14 * * 1`), Monday at 14:23 UTC",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`23 21 * * 3`), Wednesday at 21:23 UTC",
         "or by hand"
       ]
     },
@@ -191,9 +288,9 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-06T02:20:50.330Z",
+  "generatedAt": "2027-01-02T09:34:30.626Z",
   "limits": [
-    "5 writes and 12 reads use paths built at run time and are not named here.",
+    "6 writes and 12 reads use paths built at run time and are not named here.",
     "1 write and 1 read go to the player's data directory (user://), not to this repository.",
     "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
   ],
@@ -215,20 +312,27 @@
   "sequences": [],
   "startDoor": ".github/workflows/ci.yml",
   "startHere": [],
-  "startNote": "CI reaches scripts (1 file) and the site (5 files), but no file it runs leads on into code this map can follow, so there is no path of files to read in order.",
+  "startNote": "CI reaches scripts (1 file) and the site (6 files), but no file it runs leads on into code this map can follow, so there is no path of files to read in order.",
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 0,
+  "testFiles": 1,
   "testedBy": {
     "scripts": 0
   },
-  "unnamedWrites": 5,
+  "testedCodeParts": 1,
+  "unnamedWrites": 6,
   "unread": [],
   "unreadFiles": 0,
   "unreadNote": [],
-  "untested": [],
+  "untested": [
+    {
+      "part": "scripts",
+      "partLabel": "scripts",
+      "testedBy": 0
+    }
+  ],
   "untestedNote": [
-    "No test files were found by name."
+    "site/tests/focusable-scroll.test.mjs runs in no workflow."
   ],
   "written": 1
 }

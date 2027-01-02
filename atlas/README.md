@@ -1,20 +1,29 @@
 # portlight-horizons: how it works
 
-Mapped at 2026-12-06 from commit fc35e6b by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit 93d4336 by Atlas 1.28.0.
 
 ## What this is
 
-9 parts, mostly GDScript (17 files), CSS (2), TypeScript (2), Astro (1), JavaScript (1) and shell (1). Work enters through 3 doors; CI and the game each reach 2 parts, and CI is followed because a pull request goes through it. It deploys a site to GitHub Pages. People run the game.
+9 parts, mostly GDScript (17 files), Astro (2), CSS (2), JavaScript (2), TypeScript (2) and shell (1). Work enters through 5 doors; CI and the game each reach 2 parts, and CI is followed because a pull request goes through it. It deploys a site to GitHub Pages. People run the game.
 
-## What changed since 2026-12-06 (5c4c703)
+## What changed since 2026-12-06 (fc35e6b)
 
-Nothing structural changed since 2026-12-06; 77 files added and 14 changed content.
+- CI's pull request trigger no longer names `**/*.md` and `docs/**`.
+- CodeQL (.github/workflows/codeql.yml) is a new door. It starts on a pull request to main; on a push to main; on a schedule (`23 14 * * 1`), Monday at 14:23 UTC; or by hand. It runs no file this map can see.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`23 21 * * 3`), Wednesday at 21:23 UTC; or by hand. It runs no file this map can see.
+- site/astro.config.mjs is now read by site/tests/focusable-scroll.test.mjs.
+- site/src/components/CodeCardGrid.astro is now read by site/tests/focusable-scroll.test.mjs.
+- site/src/pages/index.astro is now read by site/tests/focusable-scroll.test.mjs.
+- And 1 more new writer or reader of a place.
+- 7 files added and 19 changed content, across 5 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request except when only **/*.md or docs/** change; on a push to main except when only **/*.md or docs/** change; or by hand. Runs scripts/verify.sh, site/astro.config.mjs and site/src/.
+1. **CI.** On a pull request; on a push to main except when only **/*.md or docs/** change; or by hand. Runs scripts/verify.sh, site/astro.config.mjs and site/src/.
 2. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-3. **the game** (what Godot runs). Starts scenes/main_sea.tscn.
+3. **CodeQL.** On a pull request to main; on a push to main; on a schedule (`23 14 * * 1`), Monday at 14:23 UTC; or by hand. Runs no file this map can see.
+4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`23 21 * * 3`), Wednesday at 21:23 UTC; or by hand. Runs no file this map can see.
+5. **the game** (what Godot runs). Starts scenes/main_sea.tscn.
 
 ## What happens through CI
 
@@ -27,6 +36,10 @@ CI writes nothing this map can see.
 ## The other doors
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
+
+**CodeQL** runs no file this map can see and scans code with CodeQL.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **the game** (what Godot runs) starts scenes/main_sea.tscn, reaches scripts, and writes to scripts/.
 
@@ -43,7 +56,9 @@ Window: 180 days; a pair counts from 3 shared commits, since the window holds fe
 
 ## What no test touches
 
-No test files were found by name.
+- **scripts** is imported by no test.
+
+site/tests/focusable-scroll.test.mjs runs in no workflow.
 
 ## Written but never read
 
@@ -59,15 +74,15 @@ No two parts export a helper that looks alike.
 
 ## Hand-authored
 
-People write .github/, assets/, docs/, the repository root, shaders/ and site/. The data in data/ is written by no code this map names; 5 writes with paths built at run time may land here.
+People write .github/, assets/, docs/, the repository root, shaders/ and site/. The data in data/ is written by no code this map names; 6 writes with paths built at run time may land here.
 
 ## Where to start
 
-CI reaches scripts (1 file) and the site (5 files), but no file it runs leads on into code this map can follow, so there is no path of files to read in order.
+CI reaches scripts (1 file) and the site (6 files), but no file it runs leads on into code this map can follow, so there is no path of files to read in order.
 
 ## What this map cannot see
 
-- 5 writes and 12 reads use paths built at run time and are not named here.
+- 6 writes and 12 reads use paths built at run time and are not named here.
 - 1 write and 1 read go to the player's data directory (user://), not to this repository.
 - Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
 

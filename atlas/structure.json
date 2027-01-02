@@ -9,12 +9,24 @@
       "externals": 0,
       "files": [
         {
-          "hash": "96bb73ffbd930d1673db06fe10c64a2c6d9c0af494b01ddf191c3ec91b954b5c",
+          "hash": "e106219a5200e9cd64dfd0ecd31c1495c30934c102ace564399660629218ec3a",
+          "path": ".github/dependabot.yml"
+        },
+        {
+          "hash": "f603ca5361e2ba3dc0c32747734d19250496f16a7da751ccdd080879a5dfbdef",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "fe1db5f18ca42c6e2363f0860db9c117b03a6bff39b375189f7c9d2f1882b4a1",
+          "hash": "d0b71aa2aa2719029dc2a22fec17bec3073910db48d5afc8f8988ba97f16260e",
+          "path": ".github/workflows/codeql.yml"
+        },
+        {
+          "hash": "2f558dbcf31ca1ca2bb90c6f3ef0fcb35a52dd853afeb8fd68b47b6d4ec6e70c",
           "path": ".github/workflows/pages.yml"
+        },
+        {
+          "hash": "743e0048befa055e8a917a280a5981fc7f5ad84ab91f649009a3f415f0b95202",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -35,6 +47,10 @@
       "entryPoints": [],
       "externals": 0,
       "files": [
+        {
+          "hash": "db63b07f98b0d70d828a94d044276f6376fa436098e509e5256672d9a53b753d",
+          "path": "assets/art/LICENSE"
+        },
         {
           "hash": "21114b6bcf0c1039d1f2e4b8d50775eaddab9c619a1324b619dc31224dd17efe",
           "path": "assets/art/interiors/customs.png"
@@ -1297,7 +1313,11 @@
           "path": "CHANGELOG.md"
         },
         {
-          "hash": "4143bbe3569718da13b589c0f6f48227c87c3c9b51ffb7255b940762e71b4b93",
+          "hash": "f0929f05f81d06222beb0b2e59c868c9092543835d1db8bcfb748122b40848ce",
+          "path": "CONTRIBUTING.md"
+        },
+        {
+          "hash": "367e5141e4f5884e5791c4021f33a9faa958840a5decf44e1b273a87aad1c459",
           "path": "LICENSE"
         },
         {
@@ -1321,7 +1341,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "4130cd9598a926e7fdd7a8e1f527ce72e8c6d4e47a1ffd6cf50280531d3a44a3",
+          "hash": "bafc2a7cc1c917eb446535e46fdbb1cc0886b5d2b3822d99ab085677ea1062b2",
           "path": "README.md"
         },
         {
@@ -1337,7 +1357,7 @@
           "path": "SCORECARD.md"
         },
         {
-          "hash": "713c84c4d80c98f0ce5c88868b646318264d266d1d4fccb342bc015fa8d55a29",
+          "hash": "fe4c91b7cffe2a3e406ba73b7d5ed0a92477340c4a65bb24cbf2ecc3a7e7a8ce",
           "path": "SECURITY.md"
         },
         {
@@ -1395,7 +1415,7 @@
       "dynamicReads": 12,
       "dynamicSpawns": 0,
       "dynamicSpawnsInTests": 0,
-      "dynamicWrites": 5,
+      "dynamicWrites": 6,
       "entryPoints": [],
       "externals": 0,
       "files": [
@@ -1506,6 +1526,7 @@
           "exports": [
             "accept_contract",
             "build_live_tavern_rumor",
+            "can_reset_refits",
             "dismiss_mate",
             "execute_buy",
             "execute_sell",
@@ -1544,9 +1565,10 @@
             "spyglass_scan",
             "tick_daily_markets",
             "to_dict",
+            "try_reset_refits",
             "turn_in_contract"
           ],
-          "hash": "193e7185d3ae526c36e8319c765b9acd5a53041721531a2ff3e88aafbf7afdb0",
+          "hash": "3c3a7f79263adc1813d73e34e1aec390a56adf33738ff05a8f435b4079aba2dd",
           "importsFiles": [
             "scripts/sea_hud.gd",
             "scripts/ship_controller.gd",
@@ -1558,7 +1580,7 @@
               "calls": [
                 {
                   "branch": "not nearest_w.is_empty()",
-                  "line": 685,
+                  "line": 715,
                   "name": "angle_to_compass",
                   "target": {
                     "file": "scripts/sea_hud.gd"
@@ -1584,7 +1606,7 @@
             "refresh",
             "setup"
           ],
-          "hash": "31d20fb855b0dcbe9ca4e53b10834d8af0b34a677b08c9c36f7dd1072248b473",
+          "hash": "1ac1fd822f8c4c9e8356f2726d1e861b0278e14fb6c832a36e179c040cad8c0e",
           "importOrder": [
             "scripts/world_map_data.gd",
             "scripts/economy_manager.gd",
@@ -1608,7 +1630,7 @@
         {
           "entry": "_ready",
           "entryRule": 1,
-          "hash": "9de4fab2885e61375334ddae0b63377c4ec48a8e659babe2c479c581c8a04829",
+          "hash": "07c8a869157522564cb0c4e6a574619d42f5d5771af185049ac94ae5c35237d5",
           "importsFiles": [
             "scripts/ai_fleet.gd",
             "scripts/captain_select.gd",
@@ -1714,7 +1736,7 @@
                   }
                 },
                 {
-                  "line": 917,
+                  "line": 916,
                   "name": "save_game",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -1722,7 +1744,7 @@
                   "via": "_run_self_verification"
                 },
                 {
-                  "line": 918,
+                  "line": 917,
                   "name": "load_raw_slot",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -1732,7 +1754,7 @@
                 {
                   "inner": [
                     {
-                      "line": 42,
+                      "line": 45,
                       "name": "new",
                       "target": {
                         "file": "scripts/economy_manager.gd"
@@ -1740,7 +1762,7 @@
                       "via": "_fresh_economy"
                     },
                     {
-                      "line": 49,
+                      "line": 52,
                       "name": "new",
                       "target": {
                         "file": "scripts/ship_controller.gd"
@@ -1748,7 +1770,7 @@
                       "via": "_stub_ship"
                     },
                     {
-                      "line": 381,
+                      "line": 455,
                       "name": "save_game",
                       "target": {
                         "file": "scripts/save_manager.gd"
@@ -1756,7 +1778,7 @@
                       "via": "_test_save_roundtrip"
                     },
                     {
-                      "line": 382,
+                      "line": 456,
                       "name": "load_raw_slot",
                       "target": {
                         "file": "scripts/save_manager.gd"
@@ -1764,7 +1786,7 @@
                       "via": "_test_save_roundtrip"
                     },
                     {
-                      "line": 392,
+                      "line": 466,
                       "name": "save_game",
                       "target": {
                         "file": "scripts/save_manager.gd"
@@ -1772,7 +1794,7 @@
                       "via": "_test_save_roundtrip"
                     },
                     {
-                      "line": 399,
+                      "line": 473,
                       "name": "load_raw_slot",
                       "target": {
                         "file": "scripts/save_manager.gd"
@@ -1780,56 +1802,56 @@
                       "via": "_test_save_roundtrip"
                     },
                     {
-                      "line": 420,
-                      "name": "arrival_count",
+                      "line": 483,
+                      "name": "is_valid_slot_name",
                       "target": {
-                        "file": "scripts/canon_flavor.gd"
+                        "file": "scripts/save_manager.gd"
                       },
-                      "via": "_test_flavor_coverage"
+                      "via": "_test_save_roundtrip"
                     },
                     {
-                      "line": 420,
-                      "name": "arrival_line",
+                      "line": 484,
+                      "name": "save_game",
                       "target": {
-                        "file": "scripts/canon_flavor.gd"
+                        "file": "scripts/save_manager.gd"
                       },
-                      "via": "_test_flavor_coverage"
+                      "via": "_test_save_roundtrip"
                     },
                     {
-                      "line": 431,
-                      "name": "rumor_count",
+                      "line": 485,
+                      "name": "load_raw_slot",
                       "target": {
-                        "file": "scripts/canon_flavor.gd"
+                        "file": "scripts/save_manager.gd"
                       },
-                      "via": "_test_flavor_coverage"
+                      "via": "_test_save_roundtrip"
                     },
                     {
-                      "line": 431,
-                      "name": "regional_rumor",
+                      "line": 486,
+                      "name": "get_slot_summary",
                       "target": {
-                        "file": "scripts/canon_flavor.gd"
+                        "file": "scripts/save_manager.gd"
                       },
-                      "via": "_test_flavor_coverage"
+                      "via": "_test_save_roundtrip"
                     },
                     {
-                      "line": 435,
-                      "name": "corsair_ids",
+                      "line": 489,
+                      "name": "save_game",
                       "target": {
-                        "file": "scripts/canon_flavor.gd"
+                        "file": "scripts/save_manager.gd"
                       },
-                      "via": "_test_flavor_coverage"
+                      "via": "_test_save_roundtrip"
                     },
                     {
-                      "line": 438,
-                      "name": "corsair_line",
+                      "line": 495,
+                      "name": "load_raw_slot",
                       "target": {
-                        "file": "scripts/canon_flavor.gd"
+                        "file": "scripts/save_manager.gd"
                       },
-                      "via": "_test_flavor_coverage"
+                      "via": "_test_save_roundtrip"
                     }
                   ],
                   "innerTruncated": true,
-                  "line": 929,
+                  "line": 928,
                   "name": "run_all",
                   "target": {
                     "file": "scripts/verify_suite.gd"
@@ -1845,7 +1867,7 @@
             {
               "calls": [
                 {
-                  "line": 471,
+                  "line": 470,
                   "name": "load_raw_slot",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -1853,7 +1875,7 @@
                   "via": "_on_load_slot"
                 },
                 {
-                  "line": 475,
+                  "line": 474,
                   "name": "apply_loaded_save",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -1869,7 +1891,7 @@
             {
               "calls": [
                 {
-                  "line": 505,
+                  "line": 504,
                   "name": "angle_to_compass",
                   "target": {
                     "file": "scripts/sea_hud.gd"
@@ -1877,7 +1899,7 @@
                   "via": "_use_spyglass"
                 },
                 {
-                  "line": 465,
+                  "line": 464,
                   "name": "save_game",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -1893,7 +1915,7 @@
             {
               "calls": [
                 {
-                  "line": 425,
+                  "line": 424,
                   "name": "save_game",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -1908,7 +1930,7 @@
             {
               "calls": [
                 {
-                  "line": 465,
+                  "line": 464,
                   "name": "save_game",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -1923,14 +1945,14 @@
             {
               "calls": [
                 {
-                  "line": 471,
+                  "line": 470,
                   "name": "load_raw_slot",
                   "target": {
                     "file": "scripts/save_manager.gd"
                   }
                 },
                 {
-                  "line": 475,
+                  "line": 474,
                   "name": "apply_loaded_save",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -1945,7 +1967,7 @@
             {
               "calls": [
                 {
-                  "line": 505,
+                  "line": 504,
                   "name": "angle_to_compass",
                   "target": {
                     "file": "scripts/sea_hud.gd"
@@ -1961,7 +1983,7 @@
               "calls": [
                 {
                   "branch": "in_title_screen",
-                  "line": 425,
+                  "line": 424,
                   "name": "save_game",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -1977,21 +1999,21 @@
             {
               "calls": [
                 {
-                  "line": 917,
+                  "line": 916,
                   "name": "save_game",
                   "target": {
                     "file": "scripts/save_manager.gd"
                   }
                 },
                 {
-                  "line": 918,
+                  "line": 917,
                   "name": "load_raw_slot",
                   "target": {
                     "file": "scripts/save_manager.gd"
                   }
                 },
                 {
-                  "line": 929,
+                  "line": 928,
                   "name": "run_all",
                   "target": {
                     "file": "scripts/verify_suite.gd"
@@ -2006,7 +2028,7 @@
             {
               "calls": [
                 {
-                  "line": 425,
+                  "line": 424,
                   "name": "save_game",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -2258,10 +2280,11 @@
           "exports": [
             "apply_loaded_save",
             "get_slot_summary",
+            "is_valid_slot_name",
             "load_raw_slot",
             "save_game"
           ],
-          "hash": "718ee8de6d296a78e661a47b782e4b069fb7905a6b55e10d3fb1cb9e19a7dd44",
+          "hash": "f77dc7e84096faedafb00c26fc1f0623c5cabee0cbc1f932ea6c7238a2621ea8",
           "importOrder": [
             "scripts/world_map_data.gd",
             "scripts/ship_controller.gd",
@@ -2371,6 +2394,7 @@
             "consume_day_resources",
             "get_current_ship",
             "repair_hull_full",
+            "reset_for_new_voyage",
             "resupply_full",
             "set_ship_class",
             "setup",
@@ -2378,7 +2402,7 @@
             "toggle_anchor",
             "toggle_rations"
           ],
-          "hash": "803c405913f4807c4e9db885d9adb435a3e14a7a534b97a7e86cbb3086ef75d6",
+          "hash": "86e95a684f88c9f17400d1b709b8591b4b6164124651f011448b676b69911d9b",
           "importOrder": [
             "scripts/world_map_data.gd",
             "scripts/economy_manager.gd"
@@ -2419,7 +2443,7 @@
           "exports": [
             "run_all"
           ],
-          "hash": "b43defdd408e79b373da29533f3e8ae0887ddf350a695a6c7b92a3a9f9731569",
+          "hash": "7fc4a06fbc32b92449d333c064caac81a9dfaea7fcbce04fd31bb06a9fdc4074",
           "importsFiles": [
             "scripts/canon_flavor.gd",
             "scripts/economy_manager.gd",
@@ -2434,7 +2458,7 @@
             {
               "calls": [
                 {
-                  "line": 42,
+                  "line": 45,
                   "name": "new",
                   "target": {
                     "file": "scripts/economy_manager.gd"
@@ -2442,7 +2466,7 @@
                   "via": "_fresh_economy"
                 },
                 {
-                  "line": 49,
+                  "line": 52,
                   "name": "new",
                   "target": {
                     "file": "scripts/ship_controller.gd"
@@ -2450,7 +2474,7 @@
                   "via": "_stub_ship"
                 },
                 {
-                  "line": 381,
+                  "line": 455,
                   "name": "save_game",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -2458,7 +2482,7 @@
                   "via": "_test_save_roundtrip"
                 },
                 {
-                  "line": 382,
+                  "line": 456,
                   "name": "load_raw_slot",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -2466,7 +2490,7 @@
                   "via": "_test_save_roundtrip"
                 },
                 {
-                  "line": 392,
+                  "line": 466,
                   "name": "save_game",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -2474,7 +2498,7 @@
                   "via": "_test_save_roundtrip"
                 },
                 {
-                  "line": 399,
+                  "line": 473,
                   "name": "load_raw_slot",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -2482,7 +2506,63 @@
                   "via": "_test_save_roundtrip"
                 },
                 {
-                  "line": 420,
+                  "line": 483,
+                  "name": "is_valid_slot_name",
+                  "target": {
+                    "file": "scripts/save_manager.gd"
+                  },
+                  "via": "_test_save_roundtrip"
+                },
+                {
+                  "line": 484,
+                  "name": "save_game",
+                  "target": {
+                    "file": "scripts/save_manager.gd"
+                  },
+                  "via": "_test_save_roundtrip"
+                },
+                {
+                  "line": 485,
+                  "name": "load_raw_slot",
+                  "target": {
+                    "file": "scripts/save_manager.gd"
+                  },
+                  "via": "_test_save_roundtrip"
+                },
+                {
+                  "line": 486,
+                  "name": "get_slot_summary",
+                  "target": {
+                    "file": "scripts/save_manager.gd"
+                  },
+                  "via": "_test_save_roundtrip"
+                },
+                {
+                  "line": 489,
+                  "name": "save_game",
+                  "target": {
+                    "file": "scripts/save_manager.gd"
+                  },
+                  "via": "_test_save_roundtrip"
+                },
+                {
+                  "line": 495,
+                  "name": "load_raw_slot",
+                  "target": {
+                    "file": "scripts/save_manager.gd"
+                  },
+                  "via": "_test_save_roundtrip"
+                },
+                {
+                  "line": 511,
+                  "name": "apply_loaded_save",
+                  "target": {
+                    "file": "scripts/save_manager.gd"
+                  },
+                  "via": "_test_save_roundtrip"
+                },
+                {
+                  "line": 531,
                   "name": "arrival_count",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
@@ -2490,7 +2570,7 @@
                   "via": "_test_flavor_coverage"
                 },
                 {
-                  "line": 420,
+                  "line": 531,
                   "name": "arrival_line",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
@@ -2498,7 +2578,7 @@
                   "via": "_test_flavor_coverage"
                 },
                 {
-                  "line": 431,
+                  "line": 542,
                   "name": "rumor_count",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
@@ -2506,7 +2586,7 @@
                   "via": "_test_flavor_coverage"
                 },
                 {
-                  "line": 431,
+                  "line": 542,
                   "name": "regional_rumor",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
@@ -2514,7 +2594,7 @@
                   "via": "_test_flavor_coverage"
                 },
                 {
-                  "line": 435,
+                  "line": 546,
                   "name": "corsair_ids",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
@@ -2522,7 +2602,7 @@
                   "via": "_test_flavor_coverage"
                 },
                 {
-                  "line": 438,
+                  "line": 549,
                   "name": "corsair_line",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
@@ -2530,7 +2610,7 @@
                   "via": "_test_flavor_coverage"
                 },
                 {
-                  "line": 442,
+                  "line": 553,
                   "name": "arrival_line",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
@@ -2538,7 +2618,7 @@
                   "via": "_test_flavor_coverage"
                 },
                 {
-                  "line": 442,
+                  "line": 553,
                   "name": "corsair_line",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
@@ -2546,7 +2626,7 @@
                   "via": "_test_flavor_coverage"
                 },
                 {
-                  "line": 442,
+                  "line": 553,
                   "name": "regional_rumor",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
@@ -2554,7 +2634,7 @@
                   "via": "_test_flavor_coverage"
                 },
                 {
-                  "line": 491,
+                  "line": 602,
                   "name": "corsair_id_for_vessel",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
@@ -2562,7 +2642,7 @@
                   "via": "_test_naval_duel"
                 },
                 {
-                  "line": 495,
+                  "line": 606,
                   "name": "corsair_line",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
@@ -2578,7 +2658,7 @@
             {
               "calls": [
                 {
-                  "line": 42,
+                  "line": 45,
                   "name": "new",
                   "target": {
                     "file": "scripts/economy_manager.gd"
@@ -2593,7 +2673,7 @@
             {
               "calls": [
                 {
-                  "line": 49,
+                  "line": 52,
                   "name": "new",
                   "target": {
                     "file": "scripts/ship_controller.gd"
@@ -2608,7 +2688,7 @@
             {
               "calls": [
                 {
-                  "line": 42,
+                  "line": 45,
                   "name": "new",
                   "target": {
                     "file": "scripts/economy_manager.gd"
@@ -2624,7 +2704,7 @@
             {
               "calls": [
                 {
-                  "line": 42,
+                  "line": 45,
                   "name": "new",
                   "target": {
                     "file": "scripts/economy_manager.gd"
@@ -2632,7 +2712,7 @@
                   "via": "_fresh_economy"
                 },
                 {
-                  "line": 49,
+                  "line": 52,
                   "name": "new",
                   "target": {
                     "file": "scripts/ship_controller.gd"
@@ -2648,7 +2728,7 @@
             {
               "calls": [
                 {
-                  "line": 42,
+                  "line": 45,
                   "name": "new",
                   "target": {
                     "file": "scripts/economy_manager.gd"
@@ -2656,7 +2736,7 @@
                   "via": "_fresh_economy"
                 },
                 {
-                  "line": 49,
+                  "line": 52,
                   "name": "new",
                   "target": {
                     "file": "scripts/ship_controller.gd"
@@ -2672,7 +2752,7 @@
             {
               "calls": [
                 {
-                  "line": 42,
+                  "line": 45,
                   "name": "new",
                   "target": {
                     "file": "scripts/economy_manager.gd"
@@ -2680,7 +2760,7 @@
                   "via": "_fresh_economy"
                 },
                 {
-                  "line": 49,
+                  "line": 52,
                   "name": "new",
                   "target": {
                     "file": "scripts/ship_controller.gd"
@@ -2696,7 +2776,31 @@
             {
               "calls": [
                 {
-                  "line": 42,
+                  "line": 52,
+                  "name": "new",
+                  "target": {
+                    "file": "scripts/ship_controller.gd"
+                  },
+                  "via": "_stub_ship"
+                },
+                {
+                  "line": 45,
+                  "name": "new",
+                  "target": {
+                    "file": "scripts/economy_manager.gd"
+                  },
+                  "via": "_fresh_economy"
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_test_fulfilled_contracts"
+            },
+            {
+              "calls": [
+                {
+                  "line": 45,
                   "name": "new",
                   "target": {
                     "file": "scripts/economy_manager.gd"
@@ -2704,7 +2808,7 @@
                   "via": "_fresh_economy"
                 },
                 {
-                  "line": 49,
+                  "line": 52,
                   "name": "new",
                   "target": {
                     "file": "scripts/ship_controller.gd"
@@ -2720,7 +2824,7 @@
             {
               "calls": [
                 {
-                  "line": 42,
+                  "line": 45,
                   "name": "new",
                   "target": {
                     "file": "scripts/economy_manager.gd"
@@ -2728,7 +2832,7 @@
                   "via": "_fresh_economy"
                 },
                 {
-                  "line": 49,
+                  "line": 52,
                   "name": "new",
                   "target": {
                     "file": "scripts/ship_controller.gd"
@@ -2744,7 +2848,7 @@
             {
               "calls": [
                 {
-                  "line": 49,
+                  "line": 52,
                   "name": "new",
                   "target": {
                     "file": "scripts/ship_controller.gd"
@@ -2760,21 +2864,21 @@
             {
               "calls": [
                 {
-                  "line": 381,
+                  "line": 455,
                   "name": "save_game",
                   "target": {
                     "file": "scripts/save_manager.gd"
                   }
                 },
                 {
-                  "line": 382,
+                  "line": 456,
                   "name": "load_raw_slot",
                   "target": {
                     "file": "scripts/save_manager.gd"
                   }
                 },
                 {
-                  "line": 42,
+                  "line": 45,
                   "name": "new",
                   "target": {
                     "file": "scripts/economy_manager.gd"
@@ -2782,15 +2886,64 @@
                   "via": "_fresh_economy"
                 },
                 {
-                  "line": 392,
+                  "line": 466,
                   "name": "save_game",
                   "target": {
                     "file": "scripts/save_manager.gd"
                   }
                 },
                 {
-                  "line": 399,
+                  "line": 473,
                   "name": "load_raw_slot",
+                  "target": {
+                    "file": "scripts/save_manager.gd"
+                  }
+                },
+                {
+                  "line": 483,
+                  "name": "is_valid_slot_name",
+                  "target": {
+                    "file": "scripts/save_manager.gd"
+                  }
+                },
+                {
+                  "line": 484,
+                  "name": "save_game",
+                  "target": {
+                    "file": "scripts/save_manager.gd"
+                  }
+                },
+                {
+                  "line": 485,
+                  "name": "load_raw_slot",
+                  "target": {
+                    "file": "scripts/save_manager.gd"
+                  }
+                },
+                {
+                  "line": 486,
+                  "name": "get_slot_summary",
+                  "target": {
+                    "file": "scripts/save_manager.gd"
+                  }
+                },
+                {
+                  "line": 489,
+                  "name": "save_game",
+                  "target": {
+                    "file": "scripts/save_manager.gd"
+                  }
+                },
+                {
+                  "line": 495,
+                  "name": "load_raw_slot",
+                  "target": {
+                    "file": "scripts/save_manager.gd"
+                  }
+                },
+                {
+                  "line": 511,
+                  "name": "apply_loaded_save",
                   "target": {
                     "file": "scripts/save_manager.gd"
                   }
@@ -2804,63 +2957,63 @@
             {
               "calls": [
                 {
-                  "line": 420,
+                  "line": 531,
                   "name": "arrival_count",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
                   }
                 },
                 {
-                  "line": 420,
+                  "line": 531,
                   "name": "arrival_line",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
                   }
                 },
                 {
-                  "line": 431,
+                  "line": 542,
                   "name": "rumor_count",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
                   }
                 },
                 {
-                  "line": 431,
+                  "line": 542,
                   "name": "regional_rumor",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
                   }
                 },
                 {
-                  "line": 435,
+                  "line": 546,
                   "name": "corsair_ids",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
                   }
                 },
                 {
-                  "line": 438,
+                  "line": 549,
                   "name": "corsair_line",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
                   }
                 },
                 {
-                  "line": 442,
+                  "line": 553,
                   "name": "arrival_line",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
                   }
                 },
                 {
-                  "line": 442,
+                  "line": 553,
                   "name": "corsair_line",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
                   }
                 },
                 {
-                  "line": 442,
+                  "line": 553,
                   "name": "regional_rumor",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
@@ -2875,14 +3028,14 @@
             {
               "calls": [
                 {
-                  "line": 491,
+                  "line": 602,
                   "name": "corsair_id_for_vessel",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
                   }
                 },
                 {
-                  "line": 495,
+                  "line": 606,
                   "name": "corsair_line",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
@@ -2911,11 +3064,12 @@
             "get_region_name_at",
             "get_wind_at",
             "is_navigable",
+            "reset_discoveries",
             "sample_elevation",
             "world_to_grid",
             "world_to_uv"
           ],
-          "hash": "e3dd5bf5e779b8ec0766ef7757b990463eb8d05b89f2614147d7f828b46414ad",
+          "hash": "87e2d1bb5ab91d733613d827b8801a96c18f5d2f26f7bf907be3aff0dbff8e0e",
           "path": "scripts/world_map_data.gd"
         },
         {
@@ -2987,7 +3141,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "f2ab4baae4f49c8f39417a6c878ed5a2814ce827c842f780f9c3181561fcc49d",
+          "hash": "e2276c8d48e0742821eb41f9458f6318260152af6d5109ac7d3d322966cd5425",
           "importNames": [
             {
               "form": "import",
@@ -3043,11 +3197,11 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "c4e01c8d7deab49a44b0669393a6111ff838a338a82e38f462080784c35c491c",
+          "hash": "8b1a4cd86c297edd22fafb3c0c83aedb1d76c2dc35113591cb2d54a0241e72f4",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "9c39e620ebae2c5718ecd8c6188bd3451409a614ec8f5308dc15d5fd886e5b91",
+          "hash": "13d05b10425732307c8d57b04cd2d141d41b0ecfb0bd06f4fc21125dbbede3e5",
           "path": "site/package.json"
         },
         {
@@ -3057,6 +3211,10 @@
         {
           "hash": "4f37fe5df888760f632371f5b0185216c960e6aa9774db5e5af0bfc8d450faa0",
           "path": "site/src/assets/logo.png"
+        },
+        {
+          "hash": "ba59b23d2c51f1142fb8feda7070fcd4a153515f7253e5b8fa91da31d962ff35",
+          "path": "site/src/components/CodeCardGrid.astro"
         },
         {
           "constantOnly": true,
@@ -3104,7 +3262,7 @@
           "path": "site/src/content/docs/handbook/captains-and-mates.md"
         },
         {
-          "hash": "e90b446ac9c556e8918b62237bf719eafe041dff8d2439ec67eb31d4f361a8f5",
+          "hash": "69c871ab80f138ecad516b637471485459f0235656598decdd748e908aa8aac4",
           "path": "site/src/content/docs/handbook/discoveries-and-corsairs.md"
         },
         {
@@ -3132,7 +3290,7 @@
           "path": "site/src/content/docs/handbook/world-atlas.md"
         },
         {
-          "hash": "4fb84a646c4d833c33f4058e1ed1775849e855c65e5adb7e45d2a633674bd603",
+          "hash": "0e299879daa2164887dbe35a7b9b198d81cfadca805968761d6f715ff4c19285",
           "importNames": [
             {
               "form": "import",
@@ -3196,18 +3354,6 @@
             },
             {
               "form": "import",
-              "line": 8,
-              "names": [
-                {
-                  "name": "default"
-                }
-              ],
-              "purl": "pkg:npm/%40mcptoolshop/site-theme",
-              "specifier": "@mcptoolshop/site-theme/components/CodeCardGrid.astro",
-              "typeOnly": false
-            },
-            {
-              "form": "import",
               "line": 9,
               "names": [
                 {
@@ -3221,9 +3367,11 @@
           ],
           "importOrder": [
             "site/src/styles/global.css",
+            "site/src/components/CodeCardGrid.astro",
             "site/src/site-config.ts"
           ],
           "importsFiles": [
+            "site/src/components/CodeCardGrid.astro",
             "site/src/site-config.ts",
             "site/src/styles/global.css"
           ],
@@ -3262,12 +3410,20 @@
           "path": "site/src/site-config.ts"
         },
         {
-          "hash": "29ee8df91833e694bdba973126b34a6177de4cf01dab6d9ef7d3126e8e2b67fb",
+          "hash": "a2f0c1bcc73e5ba58e86d9b5d8a5f616aa30f15e4d5d2604e81c8735a65f4ec8",
           "path": "site/src/styles/global.css"
         },
         {
-          "hash": "cdb0845dea4e7835ceb5c750caa9358e03cb03132cd85c17931a9fb96299b94f",
+          "hash": "ddaef31d26374b0a2bcaf25b2620a2f689996c387ce6906478f5345081cef82f",
           "path": "site/src/styles/starlight-custom.css"
+        },
+        {
+          "hash": "7e7f0aac47ab1f56c4edfb2b8e212d6798dfdbe6d4bc81cbd5ef5ef8e9a95afd",
+          "names": [
+            "site/astro.config.mjs"
+          ],
+          "path": "site/tests/focusable-scroll.test.mjs",
+          "testFramework": "node --test"
         },
         {
           "hash": "b5b0a5b04a14cddd7713c5e1c82e86c79c17c2f86b170e26e9b170b3d5e01cd9",
@@ -3294,7 +3450,9 @@
           "job": "verify-godot",
           "programs": [
             "curl",
+            "echo",
             "godot",
+            "sha256sum",
             "sudo",
             "unzip"
           ],
@@ -3404,7 +3562,7 @@
         {
           "boundary": "site",
           "depth": 0,
-          "files": 5
+          "files": 6
         }
       ],
       "readers": [],
@@ -3445,11 +3603,7 @@
       "stages": [],
       "triggers": [
         {
-          "event": "pull_request",
-          "paths-ignore": [
-            "**/*.md",
-            "docs/**"
-          ]
+          "event": "pull_request"
         },
         {
           "branches": [
@@ -3468,6 +3622,83 @@
       "uses": [
         "actions/checkout",
         "actions/setup-node"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/codeql.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analyze",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-24.04"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "CodeQL",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "pull_request"
+        },
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "push"
+        },
+        {
+          "cron": "23 14 * * 1",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "github/codeql-action/analyze",
+        "github/codeql-action/autobuild",
+        "github/codeql-action/init"
       ],
       "usesWorkflowToken": false
     },
@@ -3556,7 +3787,7 @@
         {
           "boundary": "site",
           "depth": 0,
-          "files": 5
+          "files": 6
         }
       ],
       "readers": [],
@@ -3610,6 +3841,75 @@
         "actions/deploy-pages",
         "actions/setup-node",
         "actions/upload-pages-artifact"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "23 21 * * 3",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
       ],
       "usesWorkflowToken": false
     },
@@ -3768,8 +4068,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "fc35e6bf81fe17da7abbc72fc93ce3432d019744",
-    "tracked": 379
+    "commit": "93d4336941297c011c07acb76d879585e23d17b6",
+    "tracked": 386
   },
   "landings": [
     {
@@ -4491,12 +4791,60 @@
     {
       "readers": [
         {
+          "by": "site/tests/focusable-scroll.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/astro.config.mjs",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "site/tests/focusable-scroll.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/src/components/CodeCardGrid.astro",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "site/astro.config.mjs",
           "call": "content-collection",
           "confidence": "ast"
         }
       ],
       "target": "site/src/content/docs",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "site/tests/focusable-scroll.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/src/pages/index.astro",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "site/tests/focusable-scroll.test.mjs",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "site/src/styles/starlight-custom.css",
       "writers": []
     }
   ],
@@ -4528,8 +4876,8 @@
       "manifest": "site/package.json",
       "name": "@mcptoolshop/site-theme",
       "purl": "pkg:npm/%40mcptoolshop/site-theme",
-      "range": "^2.2.0",
-      "version": "2.2.0",
+      "range": "^2.4.3",
+      "version": "2.4.3",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -4567,6 +4915,9 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 0,
+  "testFiles": 1,
+  "testsNotRun": [
+    "site/tests/focusable-scroll.test.mjs"
+  ],
   "unassigned": []
 }
