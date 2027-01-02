@@ -2,6 +2,12 @@
 @import "@mcptoolshop/site-theme/styles/theme.css";
 @source "../../node_modules/@mcptoolshop/site-theme";
 
+.grid > *,
+main {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 @layer base {
   pre {
     max-width: 100%;
