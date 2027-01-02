@@ -5,6 +5,17 @@ extends RefCounted
 
 const SAVE_DIR := "user://saves"
 const SAVE_VERSION := 1
+const MAX_SLOT_NAME_LEN := 64
+
+static func is_valid_slot_name(slot_name: String) -> bool:
+	if slot_name.is_empty() or slot_name.length() > MAX_SLOT_NAME_LEN:
+		return false
+	for i in range(slot_name.length()):
+		var c := slot_name.unicode_at(i)
+		var is_alnum := (c >= 48 and c <= 57) or (c >= 65 and c <= 90) or (c >= 97 and c <= 122)
+		if not (is_alnum or c == 95 or c == 45):
+			return false
+	return true
 
 static func _slot_path(slot_name: String) -> String:
 	return SAVE_DIR.path_join("%s.json" % slot_name)
@@ -21,6 +32,8 @@ static func save_game(
 	day_float: float,
 	location_label: String
 ) -> Dictionary:
+	if not is_valid_slot_name(slot_name):
+		return {"ok": false, "msg": "Invalid save slot name."}
 	_ensure_dir()
 	var disc_ports: Array[String] = []
 	for p in world_data.ports:
@@ -101,6 +114,8 @@ static func save_game(
 	return {"ok": true, "msg": "Voyage saved to %s." % slot_name.replace("_", " ").capitalize()}
 
 static func load_raw_slot(slot_name: String) -> Dictionary:
+	if not is_valid_slot_name(slot_name):
+		return {}
 	var primary := _slot_path(slot_name)
 	var bak := primary + ".bak"
 	for path in [primary, bak]:
@@ -113,15 +128,18 @@ static func load_raw_slot(slot_name: String) -> Dictionary:
 		if json.parse(txt) != OK:
 			continue
 		var parsed: Variant = json.data
-		if typeof(parsed) == TYPE_DICTIONARY and Dictionary(parsed).has("ship"):
-			return Dictionary(parsed)
+		if typeof(parsed) == TYPE_DICTIONARY:
+			var pdict := Dictionary(parsed)
+			if typeof(pdict.get("ship", null)) == TYPE_DICTIONARY:
+				return pdict
 	return {}
 
 static func get_slot_summary(slot_name: String) -> Dictionary:
 	var data := load_raw_slot(slot_name)
 	if data.is_empty():
 		return {"exists": false, "slot": slot_name}
-	var meta: Dictionary = data.get("meta", {})
+	var raw_meta: Variant = data.get("meta", {})
+	var meta: Dictionary = Dictionary(raw_meta) if typeof(raw_meta) == TYPE_DICTIONARY else {}
 	return {
 		"exists": true,
 		"slot": slot_name,
@@ -143,8 +161,10 @@ static func apply_loaded_save(
 	fog_img: Image,
 	fog_tex: ImageTexture
 ) -> float:
-	economy.from_dict(data.get("economy", {}))
-	var sdata: Dictionary = data.get("ship", {})
+	var raw_econ: Variant = data.get("economy", {})
+	economy.from_dict(Dictionary(raw_econ) if typeof(raw_econ) == TYPE_DICTIONARY else {})
+	var raw_ship: Variant = data.get("ship", {})
+	var sdata: Dictionary = Dictionary(raw_ship) if typeof(raw_ship) == TYPE_DICTIONARY else {}
 	ship.set_ship_class(int(sdata.get("ship_idx", 2)))
 	ship.apply_refits(economy)
 	ship.position = Vector2(float(sdata.get("pos_x", ship.position.x)), float(sdata.get("pos_y", ship.position.y)))
@@ -160,18 +180,22 @@ static func apply_loaded_save(
 	ship.silver = int(sdata.get("silver", 650))
 	ship.half_rations = bool(sdata.get("half_rations", false))
 
-	var dports: Array = data.get("discovered_ports", ["porto_novo"])
+	var raw_dports: Variant = data.get("discovered_ports", ["porto_novo"])
+	var dports: Array = Array(raw_dports) if typeof(raw_dports) == TYPE_ARRAY else ["porto_novo"]
 	for p in world_data.ports:
 		p["discovered"] = dports.has(String(p["id"]))
 
-	var fog_b64: String = String(data.get("fog_deflate_b64", ""))
-	var fog_len := int(data.get("fog_raw_len", WorldMapData.GRID_W * WorldMapData.GRID_H))
-	if not fog_b64.is_empty():
+	var expected_fog_len := WorldMapData.GRID_W * WorldMapData.GRID_H
+	var raw_fog: Variant = data.get("fog_deflate_b64", "")
+	var fog_b64: String = String(raw_fog) if typeof(raw_fog) == TYPE_STRING else ""
+	var fog_len := int(data.get("fog_raw_len", expected_fog_len))
+	if not fog_b64.is_empty() and fog_len == expected_fog_len and fog_b64.length() <= expected_fog_len * 2:
 		var comp := Marshalls.base64_to_raw(fog_b64)
-		var raw := comp.decompress(fog_len, FileAccess.COMPRESSION_DEFLATE)
-		if raw.size() == WorldMapData.GRID_W * WorldMapData.GRID_H:
-			var loaded_img := Image.create_from_data(WorldMapData.GRID_W, WorldMapData.GRID_H, false, Image.FORMAT_R8, raw)
-			fog_img.copy_from(loaded_img)
-			fog_tex.update(fog_img)
+		if comp.size() > 0 and comp.size() <= expected_fog_len + 1024:
+			var raw := comp.decompress(expected_fog_len, FileAccess.COMPRESSION_DEFLATE)
+			if raw.size() == expected_fog_len:
+				var loaded_img := Image.create_from_data(WorldMapData.GRID_W, WorldMapData.GRID_H, false, Image.FORMAT_R8, raw)
+				fog_img.copy_from(loaded_img)
+				fog_tex.update(fog_img)
 
 	return float(data.get("day_float", 1.42))

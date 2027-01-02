@@ -105,7 +105,7 @@ Victory also restores `+4` days of supplies and `+12` morale, and the loot (rum,
 
 ### Scarlet Ana — *Crimson Tide* · Mediterranean · Threat II
 
-| | |
+| Detail | Notes |
 |---|---|
 | **Flagship** | Swift cutter — among the fastest black sails afloat |
 | **Hunting lane** | The Shadow Lane waters: Corsair's Rest ↔ Al-Manar |
@@ -115,7 +115,7 @@ The first named flag most captains meet. Her cutter points high into the gentle 
 
 ### Sergeant Kruze — *Iron Wolves* · North Atlantic · Threat II
 
-| | |
+| Detail | Notes |
 |---|---|
 | **Flagship** | Brigantine — the slowest named hull on the board |
 | **Hunting lane** | The Tea and Tobacco Road: Stormwall ↔ Thornport |
@@ -125,7 +125,7 @@ Kruze himself is outsailed by any cutter and out-gunned by a disciplined brigant
 
 ### Typhoon Mei — *Monsoon Syndicate* · East Indies · Threat III
 
-| | |
+| Detail | Notes |
 |---|---|
 | **Flagship** | Swift cutter — the fastest named corsair afloat |
 | **Hunting lane** | The spice funnels: Spice Narrows ↔ Monsoon Reach |
@@ -135,7 +135,7 @@ The deadliest pursuit in the game: a Threat III broadside (`4` balls × `12.1`) 
 
 ### Old Coral — *Deep Reef* · South Seas · Threat III
 
-| | |
+| Detail | Notes |
 |---|---|
 | **Flagship** | Brigantine, weathered as the reefs he's named for |
 | **Hunting lane** | Ember Isle ↔ Coral Throne |

@@ -169,6 +169,16 @@ func reset_refits() -> void:
 	refit_cabins_steps = 0
 	refit_guns_steps = 0
 
+func can_reset_refits(ship_def: Dictionary) -> bool:
+	var base_cap := maxf(16.0, float(ship_def.get("cargo_cap", 80)))
+	return get_cargo_used_tons() <= base_cap + 0.001
+
+func try_reset_refits(ship_def: Dictionary) -> bool:
+	if not can_reset_refits(ship_def):
+		return false
+	reset_refits()
+	return true
+
 func get_cargo_used_tons() -> float:
 	var tons := 0.0
 	for lot in cargo_lots:
@@ -764,16 +774,25 @@ func to_dict() -> Dictionary:
 func from_dict(d: Dictionary) -> void:
 	active_captain_id = String(d.get("captain_id", "lorenzo_merchant"))
 	cargo_lots.clear()
-	for lot in d.get("cargo_lots", []):
-		cargo_lots.append(lot)
+	var raw_lots: Variant = d.get("cargo_lots", [])
+	if typeof(raw_lots) == TYPE_ARRAY:
+		for lot in raw_lots:
+			if typeof(lot) == TYPE_DICTIONARY and Dictionary(lot).has("good_id") and Dictionary(lot).has("qty"):
+				cargo_lots.append(Dictionary(lot))
 	active_contracts.clear()
-	for c in d.get("active_contracts", []):
-		active_contracts.append(c)
+	var raw_contracts: Variant = d.get("active_contracts", [])
+	if typeof(raw_contracts) == TYPE_ARRAY:
+		for c in raw_contracts:
+			if typeof(c) == TYPE_DICTIONARY:
+				active_contracts.append(Dictionary(c))
 	completed_contracts = int(d.get("completed_contracts", 0))
-	_fulfilled_boards = d.get("fulfilled_boards", {}).duplicate(true)
+	var raw_fulfilled: Variant = d.get("fulfilled_boards", {})
+	_fulfilled_boards = Dictionary(raw_fulfilled).duplicate(true) if typeof(raw_fulfilled) == TYPE_DICTIONARY else {}
 	recruited_mates.clear()
-	for mid in d.get("recruited_mates", []):
-		recruited_mates.append(String(mid))
+	var raw_mates: Variant = d.get("recruited_mates", [])
+	if typeof(raw_mates) == TYPE_ARRAY:
+		for mid in raw_mates:
+			recruited_mates.append(String(mid))
 	trade_fame = int(d.get("trade_fame", 0))
 	discovery_fame = int(d.get("discovery_fame", 0))
 	naval_fame = int(d.get("naval_fame", 0))
@@ -782,19 +801,28 @@ func from_dict(d: Dictionary) -> void:
 	refit_guns_steps = int(d.get("refit_guns_steps", 0))
 	_next_contract_uid = int(d.get("next_contract_uid", 100))
 
-	var m_in: Dictionary = d.get("markets", {})
+	var raw_markets: Variant = d.get("markets", {})
+	var m_in: Dictionary = Dictionary(raw_markets) if typeof(raw_markets) == TYPE_DICTIONARY else {}
 	for pid in m_in.keys():
 		if not markets.has(pid):
 			continue
+		var raw_slots: Variant = m_in[pid]
+		if typeof(raw_slots) != TYPE_ARRAY:
+			continue
 		var pmap: Dictionary = markets[pid]
-		for s in m_in[pid]:
-			var gid: String = String(s["good_id"])
+		for s in raw_slots:
+			if typeof(s) != TYPE_DICTIONARY or not Dictionary(s).has("good_id"):
+				continue
+			var sdict: Dictionary = Dictionary(s)
+			var gid: String = String(sdict["good_id"])
 			if pmap.has(gid):
-				pmap[gid]["stock_current"] = int(s["stock_current"])
-				pmap[gid]["flood_penalty"] = float(s.get("flood_penalty", 0.0))
+				pmap[gid]["stock_current"] = int(sdict.get("stock_current", pmap[gid]["stock_current"]))
+				pmap[gid]["flood_penalty"] = float(sdict.get("flood_penalty", 0.0))
 
-	var disc_set: Array = d.get("discovered_wonders", [])
-	var rep_set: Array = d.get("reported_wonders", [])
+	var raw_disc: Variant = d.get("discovered_wonders", [])
+	var disc_set: Array = Array(raw_disc) if typeof(raw_disc) == TYPE_ARRAY else []
+	var raw_rep: Variant = d.get("reported_wonders", [])
+	var rep_set: Array = Array(raw_rep) if typeof(raw_rep) == TYPE_ARRAY else []
 	for w in world_data.discoveries:
 		var wid: String = String(w["id"])
 		w["discovered"] = disc_set.has(wid)

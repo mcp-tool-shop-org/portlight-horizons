@@ -701,7 +701,9 @@ func _build_shipyard_tab() -> void:
 		rb.disabled = not bool(rs[2]) or (kind != "reset" and ship.silver < 25)
 		rb.pressed.connect(func():
 			if kind == "reset":
-				economy.reset_refits()
+				if not economy.try_reset_refits(cur_ship):
+					toast_requested.emit("Unload cargo first — hold would shrink below current cargo!")
+					return
 				ship.apply_refits(economy)
 				toast_requested.emit("Restored standard shipyard blueprint.")
 				refresh()

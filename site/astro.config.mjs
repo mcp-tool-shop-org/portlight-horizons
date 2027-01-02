@@ -14,7 +14,7 @@ export default defineConfig({
       disable404Route: true,
       logo: {
         src: './src/assets/logo.png',
-        alt: 'Portlight Horizons',
+        alt: '',
         href: '/portlight-horizons/',
         replacesTitle: false,
       },

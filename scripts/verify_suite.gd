@@ -161,9 +161,22 @@ static func _test_cargo_weight(world: WorldMapData) -> void:
 	var deny_heavy := not bool(e.execute_buy("corsairs_rest", "black_powder", 1, ship, 1)["ok"])
 	# ...but 2 x 0.5t pelts fit exactly
 	var allow_fit := bool(e.execute_buy("corsairs_rest", "pelts", 2, ship, 1)["ok"])
+
+	# Refit reset must be rejected when current cargo exceeds base ship cargo_cap
+	var sdef := ship.get_current_ship()
+	var base_cap := int(sdef.get("cargo_cap", 80))
+	e.cargo_lots.clear()
+	e.refit_cargo_steps = 2
+	e.cargo_lots.append({"good_id": "grain", "qty": base_cap + 10, "acquired_port": "__test__", "acquired_day": 0, "unit_cost": 1.0})
+	var reset_blocked := (not e.try_reset_refits(sdef)) and e.refit_cargo_steps == 2
+	e.cargo_lots.clear()
+	e.cargo_lots.append({"good_id": "grain", "qty": base_cap, "acquired_port": "__test__", "acquired_day": 0, "unit_cost": 1.0})
+	var reset_allowed := e.try_reset_refits(sdef) and e.refit_cargo_steps == 0
 	ship.free()
 	_check("cargo_weight_enforcement", full_exact and deny_full and deny_heavy and allow_fit,
 		"cap=%.0f denyFull=%s denyHeavy=%s allowHalfTon=%s" % [cap, str(deny_full), str(deny_heavy), str(allow_fit)])
+	_check("refit_reset_cargo_guard", reset_blocked and reset_allowed,
+		"blocked=%s allowed=%s" % [str(reset_blocked), str(reset_allowed)])
 
 # --- 3. Contracts: generation, accept cap, delivery, expiry, no post-load dupes ---
 static func _test_contracts(world: WorldMapData) -> void:
@@ -465,6 +478,43 @@ static func _test_save_roundtrip(world: WorldMapData, economy: EconomyManager, s
 		bf.close()
 	var ld3 := SaveManager.load_raw_slot(slot)
 	_check("save_corrupt_recovery", recovered and ld3.is_empty(), "bak_recovered=%s" % str(recovered))
+
+	# Slot name validation + crafted fog_raw_len / malformed nested JSON type hardening
+	var bad_slots_rejected := (not SaveManager.is_valid_slot_name("../escape")) and (not SaveManager.is_valid_slot_name("a/b")) and (not SaveManager.is_valid_slot_name(""))
+	bad_slots_rejected = bad_slots_rejected and (not bool(SaveManager.save_game("../escape", world, ship, economy, fog_img, 1.0, "Bad")["ok"]))
+	bad_slots_rejected = bad_slots_rejected and SaveManager.load_raw_slot("../escape").is_empty()
+	bad_slots_rejected = bad_slots_rejected and (not bool(SaveManager.get_slot_summary("../escape")["exists"]))
+
+	# Non-dictionary "ship" in primary must fall back to .bak cleanly
+	var sv_good := SaveManager.save_game(slot, world, ship, economy, fog_img, 9.0, "Verify Harbour")
+	var sv_rot := SaveManager.save_game(slot, world, ship, economy, fog_img, 9.5, "Verify Harbour")
+	var bad_type_f := FileAccess.open(primary, FileAccess.WRITE)
+	if bad_type_f != null:
+		bad_type_f.store_string('{"ship":"not_a_dict","meta":123}')
+		bad_type_f.close()
+	var ld_type_bak := SaveManager.load_raw_slot(slot)
+	var type_fallback_ok := bool(sv_good["ok"]) and bool(sv_rot["ok"]) and (not ld_type_bak.is_empty()) and typeof(ld_type_bak.get("ship")) == TYPE_DICTIONARY
+
+	# Crafted decompression bomb length & wrong nested types must not crash or corrupt fog_img
+	var fog_copy := Image.create(WorldMapData.GRID_W, WorldMapData.GRID_H, false, Image.FORMAT_R8)
+	fog_copy.copy_from(fog_img)
+	var fog_copy_tex := ImageTexture.create_from_image(fog_copy)
+	var fog_bytes_before := fog_copy.get_data()
+	var crafted := {
+		"economy": "invalid_economy",
+		"ship": 42,
+		"discovered_ports": "invalid_ports",
+		"fog_raw_len": 999999999,
+		"fog_deflate_b64": Marshalls.raw_to_base64(PackedByteArray([120, 156, 3, 0, 0, 0, 0, 1])),
+		"day_float": 2.5,
+	}
+	var loaded_day := SaveManager.apply_loaded_save(crafted, world, ship, economy, fog_copy, fog_copy_tex)
+	var fog_unchanged := fog_copy.get_data() == fog_bytes_before and absf(loaded_day - 2.5) < 0.001
+	# Restore live ship & economy from the clean ld1 snapshot
+	SaveManager.apply_loaded_save(ld1, world, ship, economy, fog_copy, fog_copy_tex)
+	_check("save_hardening_guards", bad_slots_rejected and type_fallback_ok and fog_unchanged,
+		"slots=%s typeBak=%s fogSafe=%s" % [str(bad_slots_rejected), str(type_fallback_ok), str(fog_unchanged)])
+
 	for pth in [primary, primary + ".bak", primary + ".tmp"]:
 		if FileAccess.file_exists(String(pth)):
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(String(pth)))
