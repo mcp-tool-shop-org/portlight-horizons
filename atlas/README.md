@@ -1,15 +1,18 @@
 # portlight-horizons: how it works
 
-Mapped at 2027-01-02 from commit 1f71104 by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit eda343d by Atlas 1.28.0.
 
 ## What this is
 
 9 parts, mostly GDScript (17 files), Astro (2), CSS (2), JavaScript (2), TypeScript (2) and shell (1). Work enters through 5 doors; CI and the game each reach 2 parts, and CI is followed because a pull request goes through it. It deploys a site to GitHub Pages. People run the game.
 
-## What changed since 2027-01-02 (90ca975)
+## What changed since 2027-01-02 (1f71104)
 
-- CI no longer runs scenes/main_sea.tscn.
-- 1 file changed content, across 1 part.
+- scripts/ai_fleet.gd is now also read by scripts/verify_suite.gd.
+- scripts/port_marker.gd is now also read by scripts/verify_suite.gd.
+- scripts/sea_hud.gd is now also read by scripts/verify_suite.gd.
+- And 1 more new writer or reader of a place.
+- 7 files changed content, across 1 part.
 
 ## What comes in
 

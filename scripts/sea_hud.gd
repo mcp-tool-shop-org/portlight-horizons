@@ -26,6 +26,11 @@ var _hud_draw: Control
 var _mini_btn: Button
 var _minimap_tex: ImageTexture
 var _minimap_img: Image
+var _minimap_bytes: PackedByteArray
+var _minimap_terrain_bytes: PackedByteArray
+var _minimap_showing_full_terrain: bool = false
+var _hud_telemetry_sig: String = ""
+var _chart_dirty: bool = false
 var _full_chart_panel: Control
 var _sea_hud_visible: bool = true
 
@@ -82,7 +87,13 @@ func setup(p_world: WorldMapData, p_storms: StormSystem, p_economy: EconomyManag
 	economy = p_economy
 	total_ports = p_world.ports.size()
 	total_wonders = p_world.discoveries.size()
-	_minimap_img = Image.create_empty(WorldMapData.GRID_W / 2, WorldMapData.GRID_H / 2, false, Image.FORMAT_RGBA8)
+	var mw := WorldMapData.GRID_W / 2
+	var mh := WorldMapData.GRID_H / 2
+	_precompute_minimap_terrain(mw, mh)
+	_minimap_bytes = PackedByteArray()
+	_minimap_bytes.resize(mw * mh * 4)
+	_fill_minimap_parchment(_minimap_bytes)
+	_minimap_img = Image.create_from_data(mw, mh, false, Image.FORMAT_RGBA8, _minimap_bytes)
 	_minimap_tex = ImageTexture.create_from_image(_minimap_img)
 
 	_hud_draw = _HudCanvas.new(self)
@@ -254,6 +265,7 @@ func set_chart_open(open: bool) -> void:
 	chart_open = open
 	_full_chart_panel.visible = open
 	if open:
+		_chart_dirty = false
 		_full_chart_panel.queue_redraw()
 
 func set_sea_hud_visible(vis: bool) -> void:
@@ -303,47 +315,153 @@ func close_encounter() -> void:
 	encounter_open = false
 	_encounter_panel.visible = false
 
-func refresh_minimap(fog_img: Image) -> void:
+func _precompute_minimap_terrain(mw: int, mh: int) -> void:
 	var gw := WorldMapData.GRID_W
-	var gh := WorldMapData.GRID_H
-	var mw := gw / 2
-	var mh := gh / 2
-	var bytes := PackedByteArray()
-	bytes.resize(mw * mh * 4)
+	_minimap_terrain_bytes = PackedByteArray()
+	_minimap_terrain_bytes.resize(mw * mh * 4)
 	for my in range(mh):
 		var gy := my * 2
 		for mx in range(mw):
 			var gx := mx * 2
 			var o := (my * mw + mx) * 4
-			var exp_val := 1.0 if not fog_enabled else fog_img.get_pixel(gx, gy).r
+			var idx := gy * gw + gx
+			var e := world_data.elev_grid[idx]
+			var b := world_data.biome_grid[idx]
 			var c: Color
-			if exp_val < 0.22:
-				c = Color(0.79, 0.72, 0.59, 1.0)
+			if e < WorldMapData.SEA_LEVEL:
+				var depth := clampf((WorldMapData.SEA_LEVEL - e) * 2.6, 0.0, 1.0)
+				c = Color(0.24, 0.56, 0.61).lerp(Color(0.09, 0.22, 0.34), depth)
 			else:
-				var idx := gy * gw + gx
-				var e := world_data.elev_grid[idx]
-				var b := world_data.biome_grid[idx]
-				if e < WorldMapData.SEA_LEVEL:
-					var depth := clampf((WorldMapData.SEA_LEVEL - e) * 2.6, 0.0, 1.0)
-					c = Color(0.24, 0.56, 0.61).lerp(Color(0.09, 0.22, 0.34), depth)
-				else:
-					var elev_a := clampf((e - WorldMapData.SEA_LEVEL) * 2.2, 0.0, 1.0)
-					var low := Color(0.44, 0.54, 0.36).lerp(Color(0.72, 0.60, 0.39), smoothstep(0.2, 0.55, b))
-					if b > 0.62:
-						low = Color(0.32, 0.53, 0.34)
-					c = low.lerp(Color(0.56, 0.50, 0.40), elev_a)
-			bytes[o] = clampi(int(c.r * 255.0), 0, 255)
-			bytes[o + 1] = clampi(int(c.g * 255.0), 0, 255)
-			bytes[o + 2] = clampi(int(c.b * 255.0), 0, 255)
-			bytes[o + 3] = 255
-	_minimap_img = Image.create_from_data(mw, mh, false, Image.FORMAT_RGBA8, bytes)
+				var elev_a := clampf((e - WorldMapData.SEA_LEVEL) * 2.2, 0.0, 1.0)
+				var low := Color(0.44, 0.54, 0.36).lerp(Color(0.72, 0.60, 0.39), smoothstep(0.2, 0.55, b))
+				if b > 0.62:
+					low = Color(0.32, 0.53, 0.34)
+				c = low.lerp(Color(0.56, 0.50, 0.40), elev_a)
+			_minimap_terrain_bytes[o] = clampi(int(c.r * 255.0), 0, 255)
+			_minimap_terrain_bytes[o + 1] = clampi(int(c.g * 255.0), 0, 255)
+			_minimap_terrain_bytes[o + 2] = clampi(int(c.b * 255.0), 0, 255)
+			_minimap_terrain_bytes[o + 3] = 255
+
+static func _fill_minimap_parchment(bytes: PackedByteArray) -> void:
+	# Matches Color(0.79, 0.72, 0.59, 1.0) quantized via int(c * 255.0)
+	var i := 0
+	var n := bytes.size()
+	while i < n:
+		bytes[i] = 201
+		bytes[i + 1] = 183
+		bytes[i + 2] = 150
+		bytes[i + 3] = 255
+		i += 4
+
+func refresh_minimap(fog_img: Image) -> void:
+	var gw := WorldMapData.GRID_W
+	var gh := WorldMapData.GRID_H
+	var mw := gw / 2
+	var mh := gh / 2
+	if not fog_enabled:
+		if not _minimap_showing_full_terrain:
+			_minimap_img.set_data(mw, mh, false, Image.FORMAT_RGBA8, _minimap_terrain_bytes)
+			_minimap_tex.update(_minimap_img)
+			_minimap_showing_full_terrain = true
+			_chart_dirty = true
+		return
+	_minimap_showing_full_terrain = false
+	var use_raw := fog_img.get_format() == Image.FORMAT_R8
+	var fog_bytes := fog_img.get_data() if use_raw else PackedByteArray()
+	for my in range(mh):
+		var gy := my * 2
+		var row_fog := gy * gw
+		var row_o := my * mw * 4
+		for mx in range(mw):
+			var gx := mx * 2
+			var o := row_o + mx * 4
+			var revealed := (fog_bytes[row_fog + gx] >= 57) if use_raw else (fog_img.get_pixel(gx, gy).r >= 0.22)
+			if not revealed:
+				_minimap_bytes[o] = 201
+				_minimap_bytes[o + 1] = 183
+				_minimap_bytes[o + 2] = 150
+				_minimap_bytes[o + 3] = 255
+			else:
+				_minimap_bytes[o] = _minimap_terrain_bytes[o]
+				_minimap_bytes[o + 1] = _minimap_terrain_bytes[o + 1]
+				_minimap_bytes[o + 2] = _minimap_terrain_bytes[o + 2]
+				_minimap_bytes[o + 3] = 255
+	_minimap_img.set_data(mw, mh, false, Image.FORMAT_RGBA8, _minimap_bytes)
 	_minimap_tex.update(_minimap_img)
+	_chart_dirty = true
+
+func refresh_minimap_rect(fog_img: Image, dirty_grid_rect: Rect2i) -> void:
+	if not fog_enabled:
+		refresh_minimap(fog_img)
+		return
+	if not dirty_grid_rect.has_area() or _minimap_showing_full_terrain:
+		refresh_minimap(fog_img)
+		return
+	var gw := WorldMapData.GRID_W
+	var gh := WorldMapData.GRID_H
+	var mw := gw / 2
+	var mh := gh / 2
+	var x0 := clampi(dirty_grid_rect.position.x / 2, 0, mw - 1)
+	var y0 := clampi(dirty_grid_rect.position.y / 2, 0, mh - 1)
+	var x1 := clampi((dirty_grid_rect.end.x + 1) / 2, 0, mw)
+	var y1 := clampi((dirty_grid_rect.end.y + 1) / 2, 0, mh)
+	var use_raw := fog_img.get_format() == Image.FORMAT_R8
+	var fog_bytes := fog_img.get_data() if use_raw else PackedByteArray()
+	var changed := false
+	for my in range(y0, y1):
+		var gy := my * 2
+		var row_fog := gy * gw
+		var row_o := my * mw * 4
+		for mx in range(x0, x1):
+			var gx := mx * 2
+			var o := row_o + mx * 4
+			var revealed := (fog_bytes[row_fog + gx] >= 57) if use_raw else (fog_img.get_pixel(gx, gy).r >= 0.22)
+			var nr: int = _minimap_terrain_bytes[o] if revealed else 201
+			var ng: int = _minimap_terrain_bytes[o + 1] if revealed else 183
+			var nb: int = _minimap_terrain_bytes[o + 2] if revealed else 150
+			if _minimap_bytes[o] != nr or _minimap_bytes[o + 1] != ng or _minimap_bytes[o + 2] != nb:
+				_minimap_bytes[o] = nr
+				_minimap_bytes[o + 1] = ng
+				_minimap_bytes[o + 2] = nb
+				_minimap_bytes[o + 3] = 255
+				changed = true
+	if changed:
+		_minimap_img.set_data(mw, mh, false, Image.FORMAT_RGBA8, _minimap_bytes)
+		_minimap_tex.update(_minimap_img)
+		_chart_dirty = true
 
 func update_hud(dt: float) -> void:
+	var toast_changed := false
 	if toast_timer > 0.0:
 		toast_timer = maxf(0.0, toast_timer - dt)
-	_hud_draw.queue_redraw()
-	if chart_open:
+		toast_changed = true
+	if _sea_hud_visible and not chart_open:
+		var sig := "%d|%d|%d|%d|%d|%d|%d|%d|%d|%d|%s|%s|%s|%s|%d|%d|%d|%d|%s" % [
+			int(round(ship_heading * 100.0)),
+			int(round(ship_knots * 10.0)),
+			int(round(wind_angle * 100.0)),
+			int(round(wind_knots)),
+			int(round(current_angle * 100.0)),
+			int(round(current_knots * 10.0)),
+			day_num,
+			int(round(hull_hp)),
+			int(round(morale)),
+			silver,
+			point_of_sail,
+			region_name,
+			alert_banner,
+			String(approaching_port.get("id", "")),
+			int(round(ship_uv.x * 1000.0)),
+			int(round(ship_uv.y * 1000.0)),
+			discovered_count,
+			wonders_count,
+			time_label,
+		]
+		if toast_changed or sig != _hud_telemetry_sig:
+			_hud_telemetry_sig = sig
+			_hud_draw.queue_redraw()
+	if chart_open and _chart_dirty:
+		_chart_dirty = false
 		_full_chart_panel.queue_redraw()
 
 static func angle_to_compass(rad: float) -> String:

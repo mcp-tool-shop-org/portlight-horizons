@@ -32,7 +32,7 @@
     "fileCounts": {
       "added": 0,
       "assigned": 0,
-      "changed": 1,
+      "changed": 7,
       "moved": 0,
       "parts": 1,
       "removed": 0,
@@ -40,22 +40,43 @@
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "CI no longer runs scenes/main_sea.tscn.",
+        "kind": "landing",
+        "sentence": "scripts/ai_fleet.gd is now also read by scripts/verify_suite.gd.",
         "subjects": [
-          ".github/workflows/ci.yml",
-          "scenes/main_sea.tscn"
+          "scripts/ai_fleet.gd",
+          "scripts/verify_suite.gd"
         ]
       },
       {
+        "kind": "landing",
+        "sentence": "scripts/port_marker.gd is now also read by scripts/verify_suite.gd.",
+        "subjects": [
+          "scripts/port_marker.gd",
+          "scripts/verify_suite.gd"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "scripts/sea_hud.gd is now also read by scripts/verify_suite.gd.",
+        "subjects": [
+          "scripts/sea_hud.gd",
+          "scripts/verify_suite.gd"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "And 1 more new writer or reader of a place.",
+        "subjects": []
+      },
+      {
         "kind": "counts",
-        "sentence": "1 file changed content, across 1 part.",
+        "sentence": "7 files changed content, across 1 part.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "90ca975f2091677e442c683f99440e8aba630dfb",
-      "generatedAt": "2027-01-02T14:26:50.426Z"
+      "commit": "1f711041b80bde15576c57593f4577a829fe030e",
+      "generatedAt": "2027-01-02T14:38:38.283Z"
     },
     "unchanged": false
   },
@@ -64,7 +85,7 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "1f711041b80bde15576c57593f4577a829fe030e",
+  "commit": "eda343d05537b25a44bda122fed2bdb4041aaf84",
   "defaultBranch": "main",
   "derived": "9 parts, mostly GDScript (17 files), Astro (2), CSS (2), JavaScript (2), TypeScript (2) and shell (1). Work enters through 5 doors; CI and the game each reach 2 parts, and CI is followed because a pull request goes through it. It deploys a site to GitHub Pages. People run the game.",
   "doors": [
@@ -246,7 +267,7 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-02T14:38:38.283Z",
+  "generatedAt": "2027-01-02T16:28:56.140Z",
   "limits": [
     "6 writes and 12 reads use paths built at run time and are not named here.",
     "1 write and 1 read go to the player's data directory (user://), not to this repository.",

@@ -40,7 +40,10 @@ var _day_float: float = 1.42 # Bright sunlit Morning!
 var _last_day_int: int = 1
 var _target_zoom: float = 0.92
 var _minimap_dirty: bool = true
+var _minimap_dirty_rect: Rect2i = Rect2i()
 var _minimap_timer: float = 0.0
+var _fog_tex_dirty: bool = false
+var _fog_upload_timer: float = 0.0
 var _last_reveal_cell: Vector2i = Vector2i(-999, -999)
 var _fog_enabled: bool = true
 var _rng := RandomNumberGenerator.new()
@@ -217,7 +220,10 @@ func _ready() -> void:
 	# Reveal generous starting home-sea horizon around Captain's home port
 	_reveal_fog_around(start_pos, 22.0 * economy.get_lookout_mult())
 	_reveal_fog_around(start_port["town_pos"], 18.0)
+	_flush_fog_texture()
 	hud.refresh_minimap(fog_img)
+	_minimap_dirty = false
+	_minimap_dirty_rect = Rect2i()
 
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--preview-capture="):
@@ -287,8 +293,10 @@ func _on_start_new_voyage(captain_id: String) -> void:
 	fog_img.fill(Color(0.0, 0.0, 0.0, 1.0))
 	_reveal_fog_around(spos, 22.0 * economy.get_lookout_mult())
 	_reveal_fog_around(hp["town_pos"], 18.0)
-	fog_tex.update(fog_img)
+	_flush_fog_texture()
 	hud.refresh_minimap(fog_img)
+	_minimap_dirty = false
+	_minimap_dirty_rect = Rect2i()
 
 	if _capture_dir.is_empty():
 		if not _verify_mode:
@@ -484,6 +492,9 @@ func _on_load_slot(slot_name: String) -> void:
 		hud.set_sea_hud_visible(true)
 	camera.reset_smoothing()
 	hud.close_harbour()
+	_fog_tex_dirty = false
+	_minimap_dirty = false
+	_minimap_dirty_rect = Rect2i()
 	hud.refresh_minimap(fog_img)
 	if _capture_dir.is_empty():
 		sfx_newgame.play()
@@ -698,6 +709,10 @@ func _process(dt: float) -> void:
 	var light_state := _compute_daylight(tod)
 	var night_factor: float = light_state["night"]
 
+	var cam_center := camera.get_screen_center_position()
+	var view_half := (get_viewport_rect().size / maxf(camera.zoom.x, 0.25)) * 0.5 + Vector2(220.0, 220.0)
+	var view_rect := Rect2(cam_center - view_half, view_half * 2.0)
+
 	# Check harbour proximity & pirate sanctuary zone (< 360px from any port!)
 	var nearest_port: Dictionary = {}
 	var nearest_dist := 145.0
@@ -724,7 +739,8 @@ func _process(dt: float) -> void:
 		if approaching:
 			nearest_dist = d_dock
 			nearest_port = p
-		pm.update_visual(dt, eff_wind_dir, night_factor, approaching)
+		var port_in_view := view_rect.has_point(p["town_pos"])
+		pm.update_visual(dt, eff_wind_dir, night_factor, approaching, port_in_view)
 
 	# Passive close-range sighting of uncharted World Discoveries (< 270px)
 	for d in world_data.discoveries:
@@ -738,9 +754,9 @@ func _process(dt: float) -> void:
 			hud.show_toast("WONDER DISCOVERED: %s! Report at any Port Guild for %ds!" % [String(d["name"]), int(d["reward_silver"])], 4.6)
 
 	if not paused:
-		storm_system.step_storms(dt, player_ship.speed_multiplier, player_ship.position, fog_img)
+		storm_system.step_storms(dt, player_ship.speed_multiplier, player_ship.position, fog_img, view_rect)
 		player_ship.step_sailing(dt, wind, cur_info["vec"], storm_info, night_factor, false, economy.get_speed_bonus(), economy.get_storm_resist_bonus())
-		ai_fleet.step_fleet(dt, player_ship.speed_multiplier, night_factor, fog_img, player_ship.position, in_sanctuary, eff_wind, economy.get_pirate_spot_mult())
+		ai_fleet.step_fleet(dt, player_ship.speed_multiplier, night_factor, fog_img, player_ship.position, in_sanctuary, eff_wind, economy.get_pirate_spot_mult(), view_rect)
 
 	# Update fog-of-war lookout reveal around the ship (scaled for 48px/cell + captain/mate lookout!)
 	var ship_cell := world_data.world_to_grid(player_ship.position)
@@ -765,14 +781,23 @@ func _process(dt: float) -> void:
 	fog_mat.set_shader_parameter("time_sec", _elapsed)
 	fog_mat.set_shader_parameter("night_factor", night_factor)
 
-	atmosphere.update_atmosphere(dt, camera.get_screen_center_position(), eff_wind, night_factor, storm_int)
-	discovery_layer.update_layer(dt, player_ship.position)
+	atmosphere.update_atmosphere(dt, cam_center, eff_wind, night_factor, storm_int)
+	discovery_layer.update_layer(dt, player_ship.position, view_rect)
+
+	_fog_upload_timer += dt
+	if _fog_tex_dirty and _fog_upload_timer >= 0.15:
+		_fog_upload_timer = 0.0
+		_flush_fog_texture()
 
 	_minimap_timer += dt
 	if _minimap_dirty and _minimap_timer >= 0.35:
 		_minimap_dirty = false
 		_minimap_timer = 0.0
-		hud.refresh_minimap(fog_img)
+		if _minimap_dirty_rect.has_area():
+			hud.refresh_minimap_rect(fog_img, _minimap_dirty_rect)
+			_minimap_dirty_rect = Rect2i()
+		else:
+			hud.refresh_minimap(fog_img)
 
 	# Update danger banner priority (Storm > Pirate Chase)
 	if not player_ship.storm_warning.is_empty():
@@ -862,27 +887,57 @@ func _compute_daylight(tod: float) -> Dictionary:
 		"label": lbl,
 	}
 
+func _flush_fog_texture() -> void:
+	if _fog_tex_dirty:
+		_fog_tex_dirty = false
+		fog_tex.update(fog_img)
+
 func _reveal_fog_around(world_pos: Vector2, radius_cells: float) -> void:
 	var c := world_data.world_to_grid(world_pos)
 	var r_int := int(ceil(radius_cells))
+	var gw := WorldMapData.GRID_W
+	var gh := WorldMapData.GRID_H
+	var y_start := maxi(0, c.y - r_int)
+	var y_end := mini(gh - 1, c.y + r_int)
+	var x_start := maxi(0, c.x - r_int)
+	var x_end := mini(gw - 1, c.x + r_int)
+	if x_start > x_end or y_start > y_end:
+		return
+	var r2 := radius_cells * radius_cells
+	var inner_r := radius_cells * 0.55
+	var bytes := fog_img.get_data()
 	var changed := false
-	for dy in range(-r_int, r_int + 1):
-		var yy := c.y + dy
-		if yy < 0 or yy >= WorldMapData.GRID_H:
-			continue
-		for dx in range(-r_int, r_int + 1):
-			var xx := c.x + dx
-			if xx < 0 or xx >= WorldMapData.GRID_W:
-				continue
-			var d := sqrt(float(dx * dx + dy * dy))
-			if d <= radius_cells:
-				var v := clampf(1.0 - smoothstep(radius_cells * 0.55, radius_cells, d), 0.0, 1.0)
-				var old := fog_img.get_pixel(xx, yy).r
-				if v > old:
-					fog_img.set_pixel(xx, yy, Color(v, 0.0, 0.0, 1.0))
+	var min_x := x_end
+	var max_x := x_start
+	var min_y := y_end
+	var max_y := y_start
+	for yy in range(y_start, y_end + 1):
+		var dy := yy - c.y
+		var dy2 := float(dy * dy)
+		var row_off := yy * gw
+		for xx in range(x_start, x_end + 1):
+			var dx := xx - c.x
+			var d2 := float(dx * dx) + dy2
+			if d2 <= r2:
+				var d := sqrt(d2)
+				var v := clampf(1.0 - smoothstep(inner_r, radius_cells, d), 0.0, 1.0)
+				var new_b := clampi(int(round(v * 255.0)), 0, 255)
+				var idx := row_off + xx
+				if new_b > bytes[idx]:
+					bytes[idx] = new_b
 					changed = true
+					if xx < min_x: min_x = xx
+					if xx > max_x: max_x = xx
+					if yy < min_y: min_y = yy
+					if yy > max_y: max_y = yy
 	if changed:
-		fog_tex.update(fog_img)
+		fog_img.set_data(gw, gh, false, Image.FORMAT_R8, bytes)
+		_fog_tex_dirty = true
+		var dirty := Rect2i(min_x, min_y, max_x - min_x + 1, max_y - min_y + 1)
+		if _minimap_dirty_rect.has_area():
+			_minimap_dirty_rect = _minimap_dirty_rect.merge(dirty)
+		else:
+			_minimap_dirty_rect = dirty
 
 func _run_self_verification() -> bool:
 	var ok := true

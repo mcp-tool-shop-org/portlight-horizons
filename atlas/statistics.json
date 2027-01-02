@@ -161,7 +161,7 @@
       },
       {
         "commits": 4,
-        "lines": 118,
+        "lines": 114,
         "path": ".github/workflows/ci.yml"
       },
       {
@@ -1356,7 +1356,7 @@
       },
       {
         "commits": 5,
-        "lines": 181,
+        "lines": 153,
         "path": "atlas/README.md"
       },
       {
@@ -1366,17 +1366,17 @@
       },
       {
         "commits": 5,
-        "lines": 728,
+        "lines": 544,
         "path": "atlas/page.json"
       },
       {
         "commits": 5,
-        "lines": 2591,
+        "lines": 2636,
         "path": "atlas/statistics.json"
       },
       {
         "commits": 5,
-        "lines": 5537,
+        "lines": 5426,
         "path": "atlas/structure.json"
       },
       {
@@ -2115,9 +2115,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2027-01-02T14:38:38.283Z",
+  "generatedAt": "2027-01-02T16:28:56.140Z",
   "generatedFrom": {
-    "commit": "1f711041b80bde15576c57593f4577a829fe030e"
+    "commit": "eda343d05537b25a44bda122fed2bdb4041aaf84"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -2181,7 +2181,7 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2027-01-02T09:27:18-05:00",
+    "headDate": "2027-01-02T09:41:41-05:00",
     "inScopeFiles": 391,
     "pinnedStart": null,
     "priorFloor": "fallen",
@@ -2190,7 +2190,7 @@
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-06T14:27:18.000Z",
+    "since": "2026-07-06T14:41:41.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

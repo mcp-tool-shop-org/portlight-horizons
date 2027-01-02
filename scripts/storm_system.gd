@@ -7,6 +7,8 @@ var lightning_flash: float = 0.0
 var _time: float = 0.0
 var _lightning_cd: float = 4.0
 var _rng := RandomNumberGenerator.new()
+var _view_rect: Rect2 = Rect2()
+var _had_visible_draw: bool = false
 
 func setup(p_world: WorldMapData) -> void:
 	world_data = p_world
@@ -41,9 +43,12 @@ func setup(p_world: WorldMapData) -> void:
 			"visible_to_player": false,
 		})
 
-func step_storms(dt: float, speed_mult: float, player_pos: Vector2, fog_img: Image) -> void:
+func step_storms(dt: float, speed_mult: float, player_pos: Vector2, fog_img: Image, view_rect: Rect2 = Rect2()) -> void:
 	_time += dt
+	_view_rect = view_rect
 	var eff_dt := dt * speed_mult
+	var any_in_view := false
+	var use_cull := _view_rect.has_area()
 
 	for st in storms:
 		var pos: Vector2 = st["pos"] + st["vel"] * eff_dt
@@ -69,7 +74,16 @@ func step_storms(dt: float, speed_mult: float, player_pos: Vector2, fog_img: Ima
 
 		var g := world_data.world_to_grid(pos)
 		var exp_v := fog_img.get_pixel(g.x, g.y).r
-		st["visible_to_player"] = (exp_v > 0.30) or (pos.distance_to(player_pos) < float(st["radius"]) + 420.0)
+		var rad: float = float(st["radius"])
+		var is_vis := (exp_v > 0.30) or (pos.distance_to(player_pos) < rad + 420.0)
+		st["visible_to_player"] = is_vis
+		if is_vis:
+			var in_view := (not use_cull) or _view_rect.intersects(Rect2(pos - Vector2(rad, rad), Vector2(rad * 2.0, rad * 2.0)))
+			st["in_view"] = in_view
+			if in_view:
+				any_in_view = true
+		else:
+			st["in_view"] = false
 
 	# Lightning flash decays rapidly & triggers periodically when player is inside a strong storm
 	lightning_flash = maxf(0.0, lightning_flash - dt * 3.8)
@@ -80,7 +94,9 @@ func step_storms(dt: float, speed_mult: float, player_pos: Vector2, fog_img: Ima
 			lightning_flash = 0.85
 			_lightning_cd = _rng.randf_range(3.5, 8.5)
 
-	queue_redraw()
+	if any_in_view or _had_visible_draw:
+		_had_visible_draw = any_in_view
+		queue_redraw()
 
 func sample_storm_at(pos: Vector2) -> Dictionary:
 	var best_intensity := 0.0
@@ -112,7 +128,7 @@ func sample_storm_at(pos: Vector2) -> Dictionary:
 func _draw() -> void:
 	# Render brooding swirling cyclonic cloud banks and rain rings over the sea
 	for st in storms:
-		if not bool(st["visible_to_player"]):
+		if not bool(st["visible_to_player"]) or not bool(st.get("in_view", true)):
 			continue
 		var center: Vector2 = st["pos"]
 		var rad: float = st["radius"]
