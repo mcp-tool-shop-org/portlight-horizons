@@ -11,6 +11,8 @@ var _spyglass_timer: float = 0.0
 var _spyglass_origin: Vector2 = Vector2.ZERO
 var _spyglass_bearing: float = 0.0
 var _spyglass_has_hint: bool = false
+var _view_rect: Rect2 = Rect2()
+var _had_visible_draw: bool = false
 
 func setup(p_world: WorldMapData) -> void:
 	world_data = p_world
@@ -21,12 +23,26 @@ func trigger_spyglass_fx(origin: Vector2, has_hint: bool, bearing: float) -> voi
 	_spyglass_bearing = bearing
 	_spyglass_timer = 2.8
 
-func update_layer(dt: float, ship_pos: Vector2) -> void:
+func update_layer(dt: float, ship_pos: Vector2, view_rect: Rect2 = Rect2()) -> void:
 	_t += dt
 	_ship_pos = ship_pos
+	_view_rect = view_rect
 	if _spyglass_timer > 0.0:
 		_spyglass_timer = maxf(0.0, _spyglass_timer - dt)
-	queue_redraw()
+	var has_content := _spyglass_timer > 0.0
+	if not has_content and world_data != null:
+		var use_cull := _view_rect.has_area()
+		for d in world_data.discoveries:
+			var wp: Vector2 = d["world_pos"]
+			var d2 := _ship_pos.distance_squared_to(wp)
+			var is_disc := bool(d.get("discovered", false))
+			var max_d2 := (2200.0 * 2200.0) if is_disc else (1100.0 * 1100.0)
+			if d2 <= max_d2 and ((not use_cull) or _view_rect.has_point(wp)):
+				has_content = true
+				break
+	if has_content or _had_visible_draw:
+		_had_visible_draw = has_content
+		queue_redraw()
 
 func _draw() -> void:
 	if world_data == null:
@@ -34,10 +50,11 @@ func _draw() -> void:
 	var font := ThemeDB.fallback_font
 
 	# 1. Charted & nearby coastal World Discoveries
+	var use_cull := _view_rect.has_area()
 	for d in world_data.discoveries:
 		var wp: Vector2 = d["world_pos"]
 		var dist := _ship_pos.distance_to(wp)
-		if dist > 2200.0:
+		if dist > 2200.0 or (use_cull and not _view_rect.has_point(wp)):
 			continue
 		var is_disc := bool(d.get("discovered", false))
 		var pulse := 0.5 + 0.5 * sin(_t * 3.2 + wp.x * 0.01)

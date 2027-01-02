@@ -29,6 +29,7 @@ static func run_all(world: WorldMapData, live_economy: EconomyManager, live_ship
 	_test_naval_duel(duel, live_ship, live_economy)
 	if main_sea != null:
 		_test_new_voyage_reset(main_sea, world, live_economy, live_ship)
+		_test_minimap_and_culling(main_sea, world, fog_img)
 	return {"ok": _fails == 0, "checks": _checks, "fails": _fails}
 
 static func _check(check_name: String, cond: bool, detail: String = "") -> bool:
@@ -702,3 +703,50 @@ static func _test_new_voyage_reset(main_sea: Node2D, world: WorldMapData, econom
 	_check("new_voyage_resets_discoveries_and_ship",
 		pre_dirty and all_clear and ship_reset and can_reclaim and clean_after,
 		"pre=%s clear=%s ship=%s reclaim=%s" % [str(pre_dirty), str(all_clear), str(ship_reset), str(can_reclaim)])
+
+# --- 11. Incremental minimap rect parity, cached terrain & viewport culling ---
+static func _test_minimap_and_culling(main_sea: Node2D, world: WorldMapData, fog_img: Image) -> void:
+	var hud: SeaHud = main_sea.get("hud")
+	var terrain_precomputed := hud._minimap_terrain_bytes.size() == (WorldMapData.GRID_W / 2) * (WorldMapData.GRID_H / 2) * 4
+
+	# Reveal a new fog patch and verify refresh_minimap_rect matches full refresh_minimap byte-for-byte
+	var probe_pos := Vector2(WorldMapData.WORLD_W * 0.55, WorldMapData.WORLD_H * 0.55)
+	main_sea.set("_minimap_dirty_rect", Rect2i())
+	main_sea.call("_reveal_fog_around", probe_pos, 12.0)
+	var dirty_rect: Rect2i = main_sea.get("_minimap_dirty_rect")
+	var dirty_bounded := dirty_rect.has_area() and dirty_rect.size.x < 40 and dirty_rect.size.y < 40
+	hud.refresh_minimap_rect(fog_img, dirty_rect)
+	var rect_bytes := hud._minimap_img.get_data()
+	hud.refresh_minimap(fog_img)
+	var full_bytes := hud._minimap_img.get_data()
+	var rect_parity := rect_bytes == full_bytes
+
+	# Viewport culling on PortMarker hides discovered offscreen ports and shows onscreen ones
+	var markers: Array = main_sea.get("port_markers")
+	var pm0: PortMarker = markers[0]
+	var was_disc := pm0.discovered
+	pm0.discovered = true
+	pm0.update_visual(0.016, Vector2.RIGHT, 0.0, false, false)
+	var culled_offscreen := not pm0.visible
+	pm0.update_visual(0.016, Vector2.RIGHT, 0.0, false, true)
+	var shown_onscreen := pm0.visible
+	pm0.discovered = was_disc
+
+	# StormSystem & AiFleet accept view_rect culling cleanly
+	var far_rect := Rect2(Vector2(-50000.0, -50000.0), Vector2(100.0, 100.0))
+	var storms: StormSystem = main_sea.get("storm_system")
+	storms.step_storms(0.016, 1.0, Vector2.ZERO, fog_img, far_rect)
+	var storms_culled := not storms._had_visible_draw
+	var fleet: AiFleet = main_sea.get("ai_fleet")
+	fleet.step_fleet(0.016, 1.0, 0.0, fog_img, Vector2.ZERO, true, {"dir": Vector2.RIGHT}, 1.0, far_rect)
+	var fleet_culled := not fleet._had_visible_draw
+
+	# Reset back to clean voyage fog state
+	main_sea.call("_on_start_new_voyage", "lorenzo_merchant")
+
+	_check("minimap_incremental_and_culling",
+		terrain_precomputed and dirty_bounded and rect_parity and culled_offscreen and shown_onscreen and storms_culled and fleet_culled,
+		"terrain=%s dirty=%s parity=%s portCull=%s stormCull=%s fleetCull=%s" % [
+			str(terrain_precomputed), str(dirty_bounded), str(rect_parity),
+			str(culled_offscreen and shown_onscreen), str(storms_culled), str(fleet_culled)
+		])

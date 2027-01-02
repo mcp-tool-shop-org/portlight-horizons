@@ -46,12 +46,12 @@ func setup(data: Dictionary) -> void:
 
 	queue_redraw()
 
-func update_visual(dt: float, p_wind_dir: Vector2, p_night: float, approaching: bool) -> void:
+func update_visual(dt: float, p_wind_dir: Vector2, p_night: float, approaching: bool, in_view: bool = true) -> void:
 	_time += dt
 	wind_dir = p_wind_dir
 	night_factor = p_night
 	is_approaching = approaching
-	visible = discovered
+	visible = discovered and in_view
 	if visible:
 		queue_redraw()
 

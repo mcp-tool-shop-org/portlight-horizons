@@ -10,6 +10,7 @@ var _vessels: Array[Dictionary] = []
 var _time: float = 0.0
 var chase_alert_active: bool = false
 var chasing_name: String = ""
+var _had_visible_draw: bool = false
 
 func setup(p_world: WorldMapData) -> void:
 	world_data = p_world
@@ -85,11 +86,13 @@ func set_vessel_cooldown(vessel: Dictionary, seconds: float) -> void:
 	vessel["cooldown"] = seconds
 	vessel["chasing"] = false
 
-func step_fleet(dt: float, speed_mult: float, night_factor: float, fog_img: Image, player_pos: Vector2, player_in_sanctuary: bool, wind: Dictionary, pirate_spot_mult: float = 1.0) -> void:
+func step_fleet(dt: float, speed_mult: float, night_factor: float, fog_img: Image, player_pos: Vector2, player_in_sanctuary: bool, wind: Dictionary, pirate_spot_mult: float = 1.0, view_rect: Rect2 = Rect2()) -> void:
 	_time += dt
 	var eff_dt := dt * speed_mult
 	chase_alert_active = false
 	chasing_name = ""
+	var use_cull := view_rect.has_area()
+	var any_visible := false
 
 	var wind_dir: Vector2 = wind["dir"]
 
@@ -160,9 +163,11 @@ func step_fleet(dt: float, speed_mult: float, night_factor: float, fog_img: Imag
 
 		var g := world_data.world_to_grid(spr.position)
 		var explored := fog_img.get_pixel(g.x, g.y).r
-		spr.visible = (explored > 0.38) or (dist_player < 560.0)
+		var in_view := (not use_cull) or view_rect.has_point(spr.position)
+		spr.visible = ((explored > 0.38) or (dist_player < 560.0)) and in_view
 		if not spr.visible:
 			continue
+		any_visible = true
 
 		var sector := posmod(int(round(float(v["heading"]) / (PI * 0.25))), 8)
 		var facing_idx := posmod(sector - 1, 8)
@@ -172,7 +177,9 @@ func step_fleet(dt: float, speed_mult: float, night_factor: float, fog_img: Imag
 		var base_tint := Color(1.02, 0.72, 0.68) if is_corsair else Color(1.04, 1.02, 0.96)
 		spr.modulate = base_tint.lerp(Color(0.50, 0.56, 0.70), night_factor * 0.65)
 
-	queue_redraw()
+	if any_visible or _had_visible_draw:
+		_had_visible_draw = any_visible
+		queue_redraw()
 
 func _draw() -> void:
 	var font := ThemeDB.fallback_font

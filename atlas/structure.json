@@ -1425,7 +1425,7 @@
             "setup",
             "step_fleet"
           ],
-          "hash": "30d409f1acbcb5957a8744c2636cfd09572992ba8cfca9c802fbb56dcc04fb1f",
+          "hash": "9db43761da16ec8949d83b5d4ab82edba54c99a594d1b66d8fb20e20bfcb95ff",
           "importsFiles": [
             "scripts/world_map_data.gd"
           ],
@@ -1510,7 +1510,7 @@
             "trigger_spyglass_fx",
             "update_layer"
           ],
-          "hash": "e38fa739970925cc8cdbda4fd75573d0830ea9d9176a7aebcaea35135e01549e",
+          "hash": "96784573a3e48dae787eba2f86a8851a20d689a5fa9a7675f02380d7755a5a6a",
           "importsFiles": [
             "scripts/world_map_data.gd"
           ],
@@ -1630,7 +1630,7 @@
         {
           "entry": "_ready",
           "entryRule": 1,
-          "hash": "07c8a869157522564cb0c4e6a574619d42f5d5771af185049ac94ae5c35237d5",
+          "hash": "47af80871e11a1ce4951d1be714133f37cb0be87ae9fe1b1590d73380636d584",
           "importsFiles": [
             "scripts/ai_fleet.gd",
             "scripts/captain_select.gd",
@@ -1652,91 +1652,91 @@
             {
               "calls": [
                 {
-                  "line": 55,
+                  "line": 58,
                   "name": "new",
                   "target": {
                     "file": "scripts/world_map_data.gd"
                   }
                 },
                 {
-                  "line": 58,
+                  "line": 61,
                   "name": "new",
                   "target": {
                     "file": "scripts/economy_manager.gd"
                   }
                 },
                 {
-                  "line": 95,
+                  "line": 98,
                   "name": "new",
                   "target": {
                     "file": "scripts/port_marker.gd"
                   }
                 },
                 {
-                  "line": 111,
+                  "line": 114,
                   "name": "new",
                   "target": {
                     "file": "scripts/ship_controller.gd"
                   }
                 },
                 {
-                  "line": 137,
+                  "line": 140,
                   "name": "new",
                   "target": {
                     "file": "scripts/storm_system.gd"
                   }
                 },
                 {
-                  "line": 143,
+                  "line": 146,
                   "name": "new",
                   "target": {
                     "file": "scripts/ai_fleet.gd"
                   }
                 },
                 {
-                  "line": 153,
+                  "line": 156,
                   "name": "new",
                   "target": {
                     "file": "scripts/sea_atmosphere.gd"
                   }
                 },
                 {
-                  "line": 158,
+                  "line": 161,
                   "name": "new",
                   "target": {
                     "file": "scripts/discovery_layer.gd"
                   }
                 },
                 {
-                  "line": 164,
+                  "line": 167,
                   "name": "new",
                   "target": {
                     "file": "scripts/port_town.gd"
                   }
                 },
                 {
-                  "line": 171,
+                  "line": 174,
                   "name": "new",
                   "target": {
                     "file": "scripts/naval_duel.gd"
                   }
                 },
                 {
-                  "line": 186,
+                  "line": 189,
                   "name": "new",
                   "target": {
                     "file": "scripts/sea_hud.gd"
                   }
                 },
                 {
-                  "line": 211,
+                  "line": 214,
                   "name": "new",
                   "target": {
                     "file": "scripts/captain_select.gd"
                   }
                 },
                 {
-                  "line": 916,
+                  "line": 971,
                   "name": "save_game",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -1744,7 +1744,7 @@
                   "via": "_run_self_verification"
                 },
                 {
-                  "line": 917,
+                  "line": 972,
                   "name": "load_raw_slot",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -1754,7 +1754,7 @@
                 {
                   "inner": [
                     {
-                      "line": 45,
+                      "line": 46,
                       "name": "new",
                       "target": {
                         "file": "scripts/economy_manager.gd"
@@ -1762,7 +1762,7 @@
                       "via": "_fresh_economy"
                     },
                     {
-                      "line": 52,
+                      "line": 53,
                       "name": "new",
                       "target": {
                         "file": "scripts/ship_controller.gd"
@@ -1770,23 +1770,7 @@
                       "via": "_stub_ship"
                     },
                     {
-                      "line": 455,
-                      "name": "save_game",
-                      "target": {
-                        "file": "scripts/save_manager.gd"
-                      },
-                      "via": "_test_save_roundtrip"
-                    },
-                    {
                       "line": 456,
-                      "name": "load_raw_slot",
-                      "target": {
-                        "file": "scripts/save_manager.gd"
-                      },
-                      "via": "_test_save_roundtrip"
-                    },
-                    {
-                      "line": 466,
                       "name": "save_game",
                       "target": {
                         "file": "scripts/save_manager.gd"
@@ -1794,7 +1778,7 @@
                       "via": "_test_save_roundtrip"
                     },
                     {
-                      "line": 473,
+                      "line": 457,
                       "name": "load_raw_slot",
                       "target": {
                         "file": "scripts/save_manager.gd"
@@ -1802,8 +1786,16 @@
                       "via": "_test_save_roundtrip"
                     },
                     {
-                      "line": 483,
-                      "name": "is_valid_slot_name",
+                      "line": 467,
+                      "name": "save_game",
+                      "target": {
+                        "file": "scripts/save_manager.gd"
+                      },
+                      "via": "_test_save_roundtrip"
+                    },
+                    {
+                      "line": 474,
+                      "name": "load_raw_slot",
                       "target": {
                         "file": "scripts/save_manager.gd"
                       },
@@ -1811,7 +1803,7 @@
                     },
                     {
                       "line": 484,
-                      "name": "save_game",
+                      "name": "is_valid_slot_name",
                       "target": {
                         "file": "scripts/save_manager.gd"
                       },
@@ -1819,22 +1811,6 @@
                     },
                     {
                       "line": 485,
-                      "name": "load_raw_slot",
-                      "target": {
-                        "file": "scripts/save_manager.gd"
-                      },
-                      "via": "_test_save_roundtrip"
-                    },
-                    {
-                      "line": 486,
-                      "name": "get_slot_summary",
-                      "target": {
-                        "file": "scripts/save_manager.gd"
-                      },
-                      "via": "_test_save_roundtrip"
-                    },
-                    {
-                      "line": 489,
                       "name": "save_game",
                       "target": {
                         "file": "scripts/save_manager.gd"
@@ -1842,7 +1818,31 @@
                       "via": "_test_save_roundtrip"
                     },
                     {
-                      "line": 495,
+                      "line": 486,
+                      "name": "load_raw_slot",
+                      "target": {
+                        "file": "scripts/save_manager.gd"
+                      },
+                      "via": "_test_save_roundtrip"
+                    },
+                    {
+                      "line": 487,
+                      "name": "get_slot_summary",
+                      "target": {
+                        "file": "scripts/save_manager.gd"
+                      },
+                      "via": "_test_save_roundtrip"
+                    },
+                    {
+                      "line": 490,
+                      "name": "save_game",
+                      "target": {
+                        "file": "scripts/save_manager.gd"
+                      },
+                      "via": "_test_save_roundtrip"
+                    },
+                    {
+                      "line": 496,
                       "name": "load_raw_slot",
                       "target": {
                         "file": "scripts/save_manager.gd"
@@ -1851,7 +1851,7 @@
                     }
                   ],
                   "innerTruncated": true,
-                  "line": 928,
+                  "line": 983,
                   "name": "run_all",
                   "target": {
                     "file": "scripts/verify_suite.gd"
@@ -1867,7 +1867,7 @@
             {
               "calls": [
                 {
-                  "line": 470,
+                  "line": 478,
                   "name": "load_raw_slot",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -1875,7 +1875,7 @@
                   "via": "_on_load_slot"
                 },
                 {
-                  "line": 474,
+                  "line": 482,
                   "name": "apply_loaded_save",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -1891,7 +1891,7 @@
             {
               "calls": [
                 {
-                  "line": 504,
+                  "line": 515,
                   "name": "angle_to_compass",
                   "target": {
                     "file": "scripts/sea_hud.gd"
@@ -1899,7 +1899,7 @@
                   "via": "_use_spyglass"
                 },
                 {
-                  "line": 464,
+                  "line": 472,
                   "name": "save_game",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -1915,7 +1915,7 @@
             {
               "calls": [
                 {
-                  "line": 424,
+                  "line": 432,
                   "name": "save_game",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -1930,7 +1930,7 @@
             {
               "calls": [
                 {
-                  "line": 464,
+                  "line": 472,
                   "name": "save_game",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -1945,14 +1945,14 @@
             {
               "calls": [
                 {
-                  "line": 470,
+                  "line": 478,
                   "name": "load_raw_slot",
                   "target": {
                     "file": "scripts/save_manager.gd"
                   }
                 },
                 {
-                  "line": 474,
+                  "line": 482,
                   "name": "apply_loaded_save",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -1967,7 +1967,7 @@
             {
               "calls": [
                 {
-                  "line": 504,
+                  "line": 515,
                   "name": "angle_to_compass",
                   "target": {
                     "file": "scripts/sea_hud.gd"
@@ -1983,7 +1983,7 @@
               "calls": [
                 {
                   "branch": "in_title_screen",
-                  "line": 424,
+                  "line": 432,
                   "name": "save_game",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -1999,21 +1999,21 @@
             {
               "calls": [
                 {
-                  "line": 916,
+                  "line": 971,
                   "name": "save_game",
                   "target": {
                     "file": "scripts/save_manager.gd"
                   }
                 },
                 {
-                  "line": 917,
+                  "line": 972,
                   "name": "load_raw_slot",
                   "target": {
                     "file": "scripts/save_manager.gd"
                   }
                 },
                 {
-                  "line": 928,
+                  "line": 983,
                   "name": "run_all",
                   "target": {
                     "file": "scripts/verify_suite.gd"
@@ -2028,7 +2028,7 @@
             {
               "calls": [
                 {
-                  "line": 424,
+                  "line": 432,
                   "name": "save_game",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -2230,7 +2230,7 @@
             "setup",
             "update_visual"
           ],
-          "hash": "8c2c17eedcc8bc4c75edc2cd79f420e358d6dc6db6022c8d83ad50964e3a916c",
+          "hash": "3ba8d34746c46356c6ced8bcb13fcbd4eac08a6374002af58f02c8e3119ba87f",
           "path": "scripts/port_marker.gd"
         },
         {
@@ -2327,13 +2327,14 @@
             "open_harbour",
             "open_sea_save_menu",
             "refresh_minimap",
+            "refresh_minimap_rect",
             "set_chart_open",
             "set_sea_hud_visible",
             "setup",
             "show_toast",
             "update_hud"
           ],
-          "hash": "1cd9b711b2a9a1f182ec3809a9a82473cf19cc6d8c9b0d544d710f8788cd7206",
+          "hash": "e1e12961fc14c827ffbabf9fba978d4e14df87fdcc142c42321b0dc93ca9a350",
           "importsFiles": [
             "scripts/canon_flavor.gd",
             "scripts/economy_manager.gd",
@@ -2347,7 +2348,7 @@
             {
               "calls": [
                 {
-                  "line": 127,
+                  "line": 138,
                   "name": "new",
                   "target": {
                     "file": "scripts/harbour_desk.gd"
@@ -2362,14 +2363,14 @@
             {
               "calls": [
                 {
-                  "line": 295,
+                  "line": 307,
                   "name": "corsair_id_for_vessel",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
                   }
                 },
                 {
-                  "line": 295,
+                  "line": 307,
                   "name": "corsair_line",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
@@ -2423,7 +2424,7 @@
             "setup",
             "step_storms"
           ],
-          "hash": "de7efe672bad26bfc4c3aa28fd172b2ca83572798422ca9b857ced8f9e1d843b",
+          "hash": "d95575cdde953f6eec81e1ad203f967df79f482450b8a05a5baae2d530f07ab5",
           "importsFiles": [
             "scripts/world_map_data.gd"
           ],
@@ -2443,14 +2444,18 @@
           "exports": [
             "run_all"
           ],
-          "hash": "7fc4a06fbc32b92449d333c064caac81a9dfaea7fcbce04fd31bb06a9fdc4074",
+          "hash": "afc072317e356c63e79dc2403ef06085f1a17a42fc67e8c6fa2e4da02f078987",
           "importsFiles": [
+            "scripts/ai_fleet.gd",
             "scripts/canon_flavor.gd",
             "scripts/economy_manager.gd",
             "scripts/naval_duel.gd",
+            "scripts/port_marker.gd",
             "scripts/port_town.gd",
             "scripts/save_manager.gd",
+            "scripts/sea_hud.gd",
             "scripts/ship_controller.gd",
+            "scripts/storm_system.gd",
             "scripts/world_map_data.gd"
           ],
           "path": "scripts/verify_suite.gd",
@@ -2458,7 +2463,7 @@
             {
               "calls": [
                 {
-                  "line": 45,
+                  "line": 46,
                   "name": "new",
                   "target": {
                     "file": "scripts/economy_manager.gd"
@@ -2466,7 +2471,7 @@
                   "via": "_fresh_economy"
                 },
                 {
-                  "line": 52,
+                  "line": 53,
                   "name": "new",
                   "target": {
                     "file": "scripts/ship_controller.gd"
@@ -2474,23 +2479,7 @@
                   "via": "_stub_ship"
                 },
                 {
-                  "line": 455,
-                  "name": "save_game",
-                  "target": {
-                    "file": "scripts/save_manager.gd"
-                  },
-                  "via": "_test_save_roundtrip"
-                },
-                {
                   "line": 456,
-                  "name": "load_raw_slot",
-                  "target": {
-                    "file": "scripts/save_manager.gd"
-                  },
-                  "via": "_test_save_roundtrip"
-                },
-                {
-                  "line": 466,
                   "name": "save_game",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -2498,7 +2487,7 @@
                   "via": "_test_save_roundtrip"
                 },
                 {
-                  "line": 473,
+                  "line": 457,
                   "name": "load_raw_slot",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -2506,8 +2495,16 @@
                   "via": "_test_save_roundtrip"
                 },
                 {
-                  "line": 483,
-                  "name": "is_valid_slot_name",
+                  "line": 467,
+                  "name": "save_game",
+                  "target": {
+                    "file": "scripts/save_manager.gd"
+                  },
+                  "via": "_test_save_roundtrip"
+                },
+                {
+                  "line": 474,
+                  "name": "load_raw_slot",
                   "target": {
                     "file": "scripts/save_manager.gd"
                   },
@@ -2515,7 +2512,7 @@
                 },
                 {
                   "line": 484,
-                  "name": "save_game",
+                  "name": "is_valid_slot_name",
                   "target": {
                     "file": "scripts/save_manager.gd"
                   },
@@ -2523,22 +2520,6 @@
                 },
                 {
                   "line": 485,
-                  "name": "load_raw_slot",
-                  "target": {
-                    "file": "scripts/save_manager.gd"
-                  },
-                  "via": "_test_save_roundtrip"
-                },
-                {
-                  "line": 486,
-                  "name": "get_slot_summary",
-                  "target": {
-                    "file": "scripts/save_manager.gd"
-                  },
-                  "via": "_test_save_roundtrip"
-                },
-                {
-                  "line": 489,
                   "name": "save_game",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -2546,7 +2527,7 @@
                   "via": "_test_save_roundtrip"
                 },
                 {
-                  "line": 495,
+                  "line": 486,
                   "name": "load_raw_slot",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -2554,7 +2535,31 @@
                   "via": "_test_save_roundtrip"
                 },
                 {
-                  "line": 511,
+                  "line": 487,
+                  "name": "get_slot_summary",
+                  "target": {
+                    "file": "scripts/save_manager.gd"
+                  },
+                  "via": "_test_save_roundtrip"
+                },
+                {
+                  "line": 490,
+                  "name": "save_game",
+                  "target": {
+                    "file": "scripts/save_manager.gd"
+                  },
+                  "via": "_test_save_roundtrip"
+                },
+                {
+                  "line": 496,
+                  "name": "load_raw_slot",
+                  "target": {
+                    "file": "scripts/save_manager.gd"
+                  },
+                  "via": "_test_save_roundtrip"
+                },
+                {
+                  "line": 512,
                   "name": "apply_loaded_save",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -2562,7 +2567,7 @@
                   "via": "_test_save_roundtrip"
                 },
                 {
-                  "line": 531,
+                  "line": 532,
                   "name": "arrival_count",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
@@ -2570,7 +2575,7 @@
                   "via": "_test_flavor_coverage"
                 },
                 {
-                  "line": 531,
+                  "line": 532,
                   "name": "arrival_line",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
@@ -2578,7 +2583,7 @@
                   "via": "_test_flavor_coverage"
                 },
                 {
-                  "line": 542,
+                  "line": 543,
                   "name": "rumor_count",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
@@ -2586,7 +2591,7 @@
                   "via": "_test_flavor_coverage"
                 },
                 {
-                  "line": 542,
+                  "line": 543,
                   "name": "regional_rumor",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
@@ -2594,7 +2599,7 @@
                   "via": "_test_flavor_coverage"
                 },
                 {
-                  "line": 546,
+                  "line": 547,
                   "name": "corsair_ids",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
@@ -2602,7 +2607,7 @@
                   "via": "_test_flavor_coverage"
                 },
                 {
-                  "line": 549,
+                  "line": 550,
                   "name": "corsair_line",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
@@ -2610,7 +2615,7 @@
                   "via": "_test_flavor_coverage"
                 },
                 {
-                  "line": 553,
+                  "line": 554,
                   "name": "arrival_line",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
@@ -2618,7 +2623,7 @@
                   "via": "_test_flavor_coverage"
                 },
                 {
-                  "line": 553,
+                  "line": 554,
                   "name": "corsair_line",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
@@ -2626,7 +2631,7 @@
                   "via": "_test_flavor_coverage"
                 },
                 {
-                  "line": 553,
+                  "line": 554,
                   "name": "regional_rumor",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
@@ -2634,7 +2639,7 @@
                   "via": "_test_flavor_coverage"
                 },
                 {
-                  "line": 602,
+                  "line": 603,
                   "name": "corsair_id_for_vessel",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
@@ -2642,7 +2647,7 @@
                   "via": "_test_naval_duel"
                 },
                 {
-                  "line": 606,
+                  "line": 607,
                   "name": "corsair_line",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
@@ -2658,7 +2663,7 @@
             {
               "calls": [
                 {
-                  "line": 45,
+                  "line": 46,
                   "name": "new",
                   "target": {
                     "file": "scripts/economy_manager.gd"
@@ -2673,7 +2678,7 @@
             {
               "calls": [
                 {
-                  "line": 52,
+                  "line": 53,
                   "name": "new",
                   "target": {
                     "file": "scripts/ship_controller.gd"
@@ -2688,7 +2693,7 @@
             {
               "calls": [
                 {
-                  "line": 45,
+                  "line": 46,
                   "name": "new",
                   "target": {
                     "file": "scripts/economy_manager.gd"
@@ -2704,7 +2709,7 @@
             {
               "calls": [
                 {
-                  "line": 45,
+                  "line": 46,
                   "name": "new",
                   "target": {
                     "file": "scripts/economy_manager.gd"
@@ -2712,7 +2717,7 @@
                   "via": "_fresh_economy"
                 },
                 {
-                  "line": 52,
+                  "line": 53,
                   "name": "new",
                   "target": {
                     "file": "scripts/ship_controller.gd"
@@ -2728,7 +2733,7 @@
             {
               "calls": [
                 {
-                  "line": 45,
+                  "line": 46,
                   "name": "new",
                   "target": {
                     "file": "scripts/economy_manager.gd"
@@ -2736,7 +2741,7 @@
                   "via": "_fresh_economy"
                 },
                 {
-                  "line": 52,
+                  "line": 53,
                   "name": "new",
                   "target": {
                     "file": "scripts/ship_controller.gd"
@@ -2752,7 +2757,7 @@
             {
               "calls": [
                 {
-                  "line": 45,
+                  "line": 46,
                   "name": "new",
                   "target": {
                     "file": "scripts/economy_manager.gd"
@@ -2760,7 +2765,7 @@
                   "via": "_fresh_economy"
                 },
                 {
-                  "line": 52,
+                  "line": 53,
                   "name": "new",
                   "target": {
                     "file": "scripts/ship_controller.gd"
@@ -2776,7 +2781,7 @@
             {
               "calls": [
                 {
-                  "line": 52,
+                  "line": 53,
                   "name": "new",
                   "target": {
                     "file": "scripts/ship_controller.gd"
@@ -2784,7 +2789,7 @@
                   "via": "_stub_ship"
                 },
                 {
-                  "line": 45,
+                  "line": 46,
                   "name": "new",
                   "target": {
                     "file": "scripts/economy_manager.gd"
@@ -2800,7 +2805,7 @@
             {
               "calls": [
                 {
-                  "line": 45,
+                  "line": 46,
                   "name": "new",
                   "target": {
                     "file": "scripts/economy_manager.gd"
@@ -2808,7 +2813,7 @@
                   "via": "_fresh_economy"
                 },
                 {
-                  "line": 52,
+                  "line": 53,
                   "name": "new",
                   "target": {
                     "file": "scripts/ship_controller.gd"
@@ -2824,7 +2829,7 @@
             {
               "calls": [
                 {
-                  "line": 45,
+                  "line": 46,
                   "name": "new",
                   "target": {
                     "file": "scripts/economy_manager.gd"
@@ -2832,7 +2837,7 @@
                   "via": "_fresh_economy"
                 },
                 {
-                  "line": 52,
+                  "line": 53,
                   "name": "new",
                   "target": {
                     "file": "scripts/ship_controller.gd"
@@ -2848,7 +2853,7 @@
             {
               "calls": [
                 {
-                  "line": 52,
+                  "line": 53,
                   "name": "new",
                   "target": {
                     "file": "scripts/ship_controller.gd"
@@ -2864,21 +2869,21 @@
             {
               "calls": [
                 {
-                  "line": 455,
+                  "line": 456,
                   "name": "save_game",
                   "target": {
                     "file": "scripts/save_manager.gd"
                   }
                 },
                 {
-                  "line": 456,
+                  "line": 457,
                   "name": "load_raw_slot",
                   "target": {
                     "file": "scripts/save_manager.gd"
                   }
                 },
                 {
-                  "line": 45,
+                  "line": 46,
                   "name": "new",
                   "target": {
                     "file": "scripts/economy_manager.gd"
@@ -2886,63 +2891,63 @@
                   "via": "_fresh_economy"
                 },
                 {
-                  "line": 466,
+                  "line": 467,
                   "name": "save_game",
                   "target": {
                     "file": "scripts/save_manager.gd"
                   }
                 },
                 {
-                  "line": 473,
+                  "line": 474,
                   "name": "load_raw_slot",
-                  "target": {
-                    "file": "scripts/save_manager.gd"
-                  }
-                },
-                {
-                  "line": 483,
-                  "name": "is_valid_slot_name",
                   "target": {
                     "file": "scripts/save_manager.gd"
                   }
                 },
                 {
                   "line": 484,
-                  "name": "save_game",
+                  "name": "is_valid_slot_name",
                   "target": {
                     "file": "scripts/save_manager.gd"
                   }
                 },
                 {
                   "line": 485,
-                  "name": "load_raw_slot",
-                  "target": {
-                    "file": "scripts/save_manager.gd"
-                  }
-                },
-                {
-                  "line": 486,
-                  "name": "get_slot_summary",
-                  "target": {
-                    "file": "scripts/save_manager.gd"
-                  }
-                },
-                {
-                  "line": 489,
                   "name": "save_game",
                   "target": {
                     "file": "scripts/save_manager.gd"
                   }
                 },
                 {
-                  "line": 495,
+                  "line": 486,
                   "name": "load_raw_slot",
                   "target": {
                     "file": "scripts/save_manager.gd"
                   }
                 },
                 {
-                  "line": 511,
+                  "line": 487,
+                  "name": "get_slot_summary",
+                  "target": {
+                    "file": "scripts/save_manager.gd"
+                  }
+                },
+                {
+                  "line": 490,
+                  "name": "save_game",
+                  "target": {
+                    "file": "scripts/save_manager.gd"
+                  }
+                },
+                {
+                  "line": 496,
+                  "name": "load_raw_slot",
+                  "target": {
+                    "file": "scripts/save_manager.gd"
+                  }
+                },
+                {
+                  "line": 512,
                   "name": "apply_loaded_save",
                   "target": {
                     "file": "scripts/save_manager.gd"
@@ -2957,63 +2962,63 @@
             {
               "calls": [
                 {
-                  "line": 531,
+                  "line": 532,
                   "name": "arrival_count",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
                   }
                 },
                 {
-                  "line": 531,
+                  "line": 532,
                   "name": "arrival_line",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
                   }
                 },
                 {
-                  "line": 542,
+                  "line": 543,
                   "name": "rumor_count",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
                   }
                 },
                 {
-                  "line": 542,
+                  "line": 543,
                   "name": "regional_rumor",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
                   }
                 },
                 {
-                  "line": 546,
+                  "line": 547,
                   "name": "corsair_ids",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
                   }
                 },
                 {
-                  "line": 549,
+                  "line": 550,
                   "name": "corsair_line",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
                   }
                 },
                 {
-                  "line": 553,
+                  "line": 554,
                   "name": "arrival_line",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
                   }
                 },
                 {
-                  "line": 553,
+                  "line": 554,
                   "name": "corsair_line",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
                   }
                 },
                 {
-                  "line": 553,
+                  "line": 554,
                   "name": "regional_rumor",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
@@ -3028,14 +3033,14 @@
             {
               "calls": [
                 {
-                  "line": 602,
+                  "line": 603,
                   "name": "corsair_id_for_vessel",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
                   }
                 },
                 {
-                  "line": 606,
+                  "line": 607,
                   "name": "corsair_line",
                   "target": {
                     "file": "scripts/canon_flavor.gd"
@@ -4071,7 +4076,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "1f711041b80bde15576c57593f4577a829fe030e",
+    "commit": "eda343d05537b25a44bda122fed2bdb4041aaf84",
     "tracked": 386
   },
   "landings": [
@@ -4397,6 +4402,11 @@
           "by": "scripts/main_sea.gd",
           "call": "import",
           "confidence": "ast"
+        },
+        {
+          "by": "scripts/verify_suite.gd",
+          "call": "import",
+          "confidence": "ast"
         }
       ],
       "target": "scripts/ai_fleet.gd",
@@ -4545,6 +4555,11 @@
           "by": "scripts/main_sea.gd",
           "call": "import",
           "confidence": "ast"
+        },
+        {
+          "by": "scripts/verify_suite.gd",
+          "call": "import",
+          "confidence": "ast"
         }
       ],
       "target": "scripts/port_marker.gd",
@@ -4614,6 +4629,11 @@
           "by": "scripts/main_sea.gd",
           "call": "import",
           "confidence": "ast"
+        },
+        {
+          "by": "scripts/verify_suite.gd",
+          "call": "import",
+          "confidence": "ast"
         }
       ],
       "target": "scripts/sea_hud.gd",
@@ -4674,6 +4694,11 @@
         },
         {
           "by": "scripts/sea_hud.gd",
+          "call": "import",
+          "confidence": "ast"
+        },
+        {
+          "by": "scripts/verify_suite.gd",
           "call": "import",
           "confidence": "ast"
         }
