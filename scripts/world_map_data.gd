@@ -115,11 +115,13 @@ func build_from_json(json_path: String = "res://data/world_content.json") -> voi
 	n_moist.fractal_octaves = 4
 	var raw_moist := n_moist.get_image(GRID_W, GRID_H, false, false, false).get_data()
 
-	# 2. Compute continental macro-shapes on coarse 128x96 grid (~12k cells = 0.03s!),
+	# 2. Compute continental macro-shapes on coarse 128x96 grid (~12k cells),
+	#    writing raw RG8 bytes directly instead of 12,288 set_pixel calls,
 	#    then upscale via C++ cubic interpolation to 512x384!
 	var cw := 128
 	var ch := 96
-	var macro_img := Image.create_empty(cw, ch, false, Image.FORMAT_RG8)
+	var macro_buf := PackedByteArray()
+	macro_buf.resize(cw * ch * 2)
 
 	var land_lobes := [
 		# NW North Atlantic: dramatic fjords & rocky peninsula
@@ -175,12 +177,16 @@ func build_from_json(json_path: String = "res://data/world_content.json") -> voi
 		[0.435, 0.775, 0.055, 0.065, 0.20], # Southern Cape indentation
 	]
 
+	var inv_cw := 1.0 / float(cw - 1)
+	var inv_ch := 1.0 / float(ch - 1)
+	var idx_macro := 0
 	for y in range(ch):
-		var vn := float(y) / float(ch - 1)
+		var vn := float(y) * inv_ch
+		var edge_v := minf(vn, 1.0 - vn)
 		for x in range(cw):
-			var un := float(x) / float(cw - 1)
+			var un := float(x) * inv_cw
 			var e := 0.22
-			var edge_d := minf(minf(un, 1.0 - un), minf(vn, 1.0 - vn))
+			var edge_d := minf(minf(un, 1.0 - un), edge_v)
 			var edge_mask := smoothstep(0.018, 0.082, edge_d)
 
 			for lobe in land_lobes:
@@ -198,8 +204,11 @@ func build_from_json(json_path: String = "res://data/world_content.json") -> voi
 					e -= float(basin[4]) * exp(-d2 * 1.50)
 
 			var b := _region_biome_at(un, vn)
-			macro_img.set_pixel(x, y, Color(clampf(e * edge_mask, 0.02, 0.98), b, 0.0, 1.0))
+			macro_buf[idx_macro] = clampi(int(round(clampf(e * edge_mask, 0.02, 0.98) * 255.0)), 0, 255)
+			macro_buf[idx_macro + 1] = clampi(int(round(b * 255.0)), 0, 255)
+			idx_macro += 2
 
+	var macro_img := Image.create_from_data(cw, ch, false, Image.FORMAT_RG8, macro_buf)
 	macro_img.resize(GRID_W, GRID_H, Image.INTERPOLATE_CUBIC)
 	var macro_bytes := macro_img.get_data()
 
@@ -444,10 +453,12 @@ func _ensure_all_ports_connected() -> void:
 		return
 	var start_cell := world_to_grid(start_port["dock_pos"])
 	var visited := _bfs_water(start_cell)
+	var carved := false
 
 	for p in ports:
 		var cell := world_to_grid(p["dock_pos"])
 		if visited[cell.y * GRID_W + cell.x] == 0:
+			carved = true
 			var sd: Vector2 = p["sea_dir"]
 			var cur := Vector2(cell)
 			for _step in range(45):
@@ -461,8 +472,9 @@ func _ensure_all_ports_connected() -> void:
 							var yy := clampi(ci.y + dy, 2, GRID_H - 3)
 							elev_grid[yy * GRID_W + xx] = minf(elev_grid[yy * GRID_W + xx], 0.35)
 				cur += sd * 3.0
-	_rebuild_water_mask()
-	visited = _bfs_water(start_cell)
+	if carved:
+		_rebuild_water_mask()
+		visited = _bfs_water(start_cell)
 
 	reachable_port_count = 0
 	for p in ports:
@@ -471,26 +483,47 @@ func _ensure_all_ports_connected() -> void:
 			reachable_port_count += 1
 
 func _bfs_water(start: Vector2i) -> PackedByteArray:
+	var total := GRID_W * GRID_H
 	var vis := PackedByteArray()
-	vis.resize(GRID_W * GRID_H)
+	vis.resize(total)
 	var sx := clampi(start.x, 1, GRID_W - 2)
 	var sy := clampi(start.y, 1, GRID_H - 2)
-	var queue: Array[Vector2i] = [Vector2i(sx, sy)]
-	vis[sy * GRID_W + sx] = 1
+	var start_idx := sy * GRID_W + sx
+	var queue := PackedInt32Array()
+	queue.resize(total)
+	queue[0] = start_idx
+	vis[start_idx] = 1
 	var head := 0
-	var dirs: Array[Vector2i] = [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
-	while head < queue.size():
-		var cur := queue[head]
+	var tail := 1
+	while head < tail:
+		var idx := queue[head]
 		head += 1
-		for d in dirs:
-			var nx: int = cur.x + d.x
-			var ny: int = cur.y + d.y
-			if nx < 0 or ny < 0 or nx >= GRID_W or ny >= GRID_H:
-				continue
-			var nidx: int = ny * GRID_W + nx
+		var cx := idx % GRID_W
+		var cy := idx / GRID_W
+		if cx + 1 < GRID_W:
+			var nidx := idx + 1
 			if vis[nidx] == 0 and water_mask[nidx] == 1:
 				vis[nidx] = 1
-				queue.append(Vector2i(nx, ny))
+				queue[tail] = nidx
+				tail += 1
+		if cx > 0:
+			var nidx := idx - 1
+			if vis[nidx] == 0 and water_mask[nidx] == 1:
+				vis[nidx] = 1
+				queue[tail] = nidx
+				tail += 1
+		if cy + 1 < GRID_H:
+			var nidx := idx + GRID_W
+			if vis[nidx] == 0 and water_mask[nidx] == 1:
+				vis[nidx] = 1
+				queue[tail] = nidx
+				tail += 1
+		if cy > 0:
+			var nidx := idx - GRID_W
+			if vis[nidx] == 0 and water_mask[nidx] == 1:
+				vis[nidx] = 1
+				queue[tail] = nidx
+				tail += 1
 	return vis
 
 func _compute_shore_distance() -> void:
