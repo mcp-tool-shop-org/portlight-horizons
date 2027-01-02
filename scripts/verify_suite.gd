@@ -19,6 +19,7 @@ static func run_all(world: WorldMapData, live_economy: EconomyManager, live_ship
 	_test_trade_invariants(world)
 	_test_cargo_weight(world)
 	_test_contracts(world)
+	_test_fulfilled_contracts(world)
 	_test_discoveries(world)
 	_test_mates(world)
 	_test_ship_survival(world)
@@ -232,6 +233,64 @@ static func _test_contracts(world: WorldMapData) -> void:
 			if String(c["dest_port_id"]) == String(held["dest_port_id"]) and String(c["good_id"]) == String(held["good_id"]) and int(c["qty"]) == int(held["qty"]):
 				dupe_hidden = false
 	_check("contract_no_dupe_after_load", e3.active_contracts.size() == 1 and dupe_hidden, "")
+	ship.free()
+
+static func _deliver_offer(e: EconomyManager, ship: ShipController, offer: Dictionary) -> bool:
+	e.cargo_lots.append({"good_id": String(offer["good_id"]), "qty": int(offer["qty"]),
+		"acquired_port": "__test__", "acquired_day": 0, "unit_cost": 1.0})
+	return bool(e.turn_in_contract(String(offer["dest_port_id"]), int(offer["uid"]), ship)["ok"])
+
+static func _test_fulfilled_contracts(world: WorldMapData) -> void:
+	var port := "porto_novo"
+	var ship := _stub_ship(world, 3, 50000)
+	var e := _fresh_economy(world)
+	var first := e.get_available_contracts(port, 1)[0]
+	var accepted := e.accept_contract(port, int(first["uid"]))
+	# Legacy saves have the active contract but no record of fulfilled boards.
+	var legacy := e.to_dict()
+	legacy.erase("fulfilled_boards")
+	e.from_dict(JSON.parse_string(JSON.stringify(legacy)))
+	var held := e.get_available_contracts(port, 3)
+	var hidden_uid := int(e.port_contracts[port]["list"][0]["uid"])
+	var retry := e.accept_contract(port, hidden_uid)
+	_check("contract_legacy_active", bool(accepted["ok"]) and held.size() < 4 and not bool(retry["ok"]))
+
+	var silver_before := ship.silver
+	var fame_before := e.trade_fame
+	var delivered := _deliver_offer(e, ship, first)
+	var cached := e.get_available_contracts(port, 4)
+	var reloaded := _fresh_economy(world)
+	reloaded.from_dict(JSON.parse_string(JSON.stringify(e.to_dict())))
+	var regenerated := reloaded.get_available_contracts(port, 5)
+	var same_offer: Dictionary = reloaded.port_contracts[port]["list"][0]
+	var blocked := reloaded.accept_contract(port, int(same_offer["uid"]))
+	_check("contract_fulfilled_once", delivered and cached.size() == held.size()
+		and regenerated.size() == held.size() and not regenerated.has(same_offer)
+		and not bool(blocked["ok"]) and reloaded.active_contracts.is_empty()
+		and reloaded.completed_contracts == 1 and ship.silver == silver_before + int(first["reward"])
+		and reloaded.trade_fame == fame_before + int(first["fame"]))
+
+	# A day-five cache must not hide a new board at the day-six seed boundary.
+	var next := reloaded.get_available_contracts(port, 6)
+	_check("contract_new_window", next.size() == 4 and int(reloaded.port_contracts[port]["day"]) == 6)
+	# Complete a newer offer first, then deliver an older one before its deadline.
+	var late := _fresh_economy(world)
+	var old := late.get_available_contracts(port, 1)[0]
+	late.accept_contract(port, int(old["uid"]))
+	var newer := late.get_available_contracts(port, 6)[0]
+	late.accept_contract(port, int(newer["uid"]))
+	var both := _deliver_offer(late, ship, newer) and _deliver_offer(late, ship, old)
+	reloaded.from_dict(JSON.parse_string(JSON.stringify(late.to_dict())))
+	var remaining := reloaded.get_available_contracts(port, 8)
+	var replayable := false
+	for offer in remaining:
+		if (offer["dest_port_id"] == newer["dest_port_id"] and offer["good_id"] == newer["good_id"]
+				and offer["qty"] == newer["qty"] and offer["reward"] == newer["reward"]):
+			replayable = true
+	_check("contract_late_delivery", both and reloaded.completed_contracts == 2 and not replayable)
+	legacy["active_contracts"] = []
+	reloaded.from_dict(JSON.parse_string(JSON.stringify(legacy)))
+	_check("contract_legacy_clears_history", reloaded.get_available_contracts(port, 6).size() == 4)
 	ship.free()
 
 # --- 4. 15 discoveries: chart once, pay once, persist across save/load ---

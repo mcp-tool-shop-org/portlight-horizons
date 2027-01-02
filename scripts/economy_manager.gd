@@ -16,6 +16,8 @@ var cargo_lots: Array[Dictionary] = []
 # Active Merchant Guild Delivery Contracts (up to 3 simultaneous)
 var active_contracts: Array[Dictionary] = []
 var completed_contracts: int = 0
+# Keep only the newest fulfilled board per origin, at most four offers each.
+var _fulfilled_boards: Dictionary = {}
 
 # Captain & Recruited Tavern Mates (up to 3 officers)
 var active_captain_id: String = "lorenzo_merchant"
@@ -64,6 +66,7 @@ func setup(p_world: WorldMapData, captain_id: String = "lorenzo_merchant") -> vo
 
 	cargo_lots.clear()
 	active_contracts.clear()
+	_fulfilled_boards.clear()
 	recruited_mates.clear()
 	port_contracts.clear()
 	trade_fame = 0
@@ -408,32 +411,48 @@ func tick_daily_markets(current_day: int) -> Array[String]:
 func get_available_contracts(port_id: String, current_day: int) -> Array[Dictionary]:
 	if port_contracts.has(port_id):
 		var cached: Dictionary = port_contracts[port_id]
-		if current_day - int(cached["day"]) < 6:
+		if int(current_day / 6) == int(int(cached["day"]) / 6):
 			var arr: Array[Dictionary] = []
 			for c in cached["list"]:
-				if not _matches_active_contract(c):
+				if not _contract_taken(c):
 					arr.append(c)
 			return arr
 	var generated := _generate_port_contracts(port_id, current_day)
 	port_contracts[port_id] = {"day": current_day, "list": generated}
 	var out: Array[Dictionary] = []
 	for c in generated:
-		if not _matches_active_contract(c):
+		if not _contract_taken(c):
 			out.append(c)
 	return out
 
-func _matches_active_contract(c: Dictionary) -> bool:
-	# The offer board is reseeded per 6-day window and not persisted, so after a
-	# load the same window regenerates offers identical to contracts the player
-	# already holds. Hide those so a contract can never be accepted twice.
+func _contract_window(c: Dictionary) -> int:
+	# The offer day survives JSON reloads, including on older active contracts.
+	return int((int(c["deadline_day"]) - int(c["days_allowed"])) / 6)
+
+func _contract_terms(c: Dictionary) -> String:
+	# UIDs and absolute deadlines change when the board is regenerated.
+	return JSON.stringify([String(c["dest_port_id"]), String(c["good_id"]), int(c["qty"]), int(c.get("reward", 0))])
+
+func _remember_fulfilled(c: Dictionary) -> void:
+	var origin := String(c["origin_port_id"])
+	var window := _contract_window(c)
+	var board: Dictionary = _fulfilled_boards.get(origin, {})
+	var previous := int(board.get("window", -1))
+	if previous > window:
+		return # Delivering an older contract must not reset a newer board.
+	if previous < window:
+		board = {"window": window, "terms": {}}
+		_fulfilled_boards[origin] = board
+	board["terms"][_contract_terms(c)] = true
+
+func _contract_taken(c: Dictionary) -> bool:
+	var origin := String(c["origin_port_id"])
+	var terms := _contract_terms(c)
+	var board: Dictionary = _fulfilled_boards.get(origin, {})
+	if int(board.get("window", -1)) == _contract_window(c) and board.get("terms", {}).has(terms):
+		return true
 	for a in active_contracts:
-		if String(a["origin_port_id"]) != String(c["origin_port_id"]):
-			continue
-		if String(a["dest_port_id"]) != String(c["dest_port_id"]):
-			continue
-		if String(a["good_id"]) != String(c["good_id"]):
-			continue
-		if int(a["qty"]) == int(c["qty"]) and int(a.get("reward", 0)) == int(c.get("reward", 0)):
+		if String(a["origin_port_id"]) == origin and _contract_terms(a) == terms:
 			return true
 	return false
 
@@ -503,7 +522,7 @@ func accept_contract(port_id: String, contract_uid: int) -> Dictionary:
 	var entry: Dictionary = port_contracts.get(port_id, {})
 	var lst: Array = entry.get("list", [])
 	for i in range(lst.size()):
-		if int(lst[i]["uid"]) == contract_uid:
+		if int(lst[i]["uid"]) == contract_uid and not _contract_taken(lst[i]):
 			var c: Dictionary = lst[i].duplicate(true)
 			active_contracts.append(c)
 			lst.remove_at(i)
@@ -541,6 +560,7 @@ func turn_in_contract(port_id: String, contract_uid: int, ship: ShipController) 
 		ship.silver += rew
 		trade_fame += fm
 		completed_contracts += 1
+		_remember_fulfilled(c)
 		active_contracts.remove_at(i)
 		return {"ok": true, "msg": "Contract fulfilled! Paid %d silver (+%d Trade Fame)." % [rew, fm]}
 	return {"ok": false, "msg": "Contract not found."}
@@ -727,6 +747,7 @@ func to_dict() -> Dictionary:
 		"cargo_lots": cargo_lots.duplicate(true),
 		"active_contracts": active_contracts.duplicate(true),
 		"completed_contracts": completed_contracts,
+		"fulfilled_boards": _fulfilled_boards.duplicate(true),
 		"recruited_mates": recruited_mates.duplicate(),
 		"trade_fame": trade_fame,
 		"discovery_fame": discovery_fame,
@@ -749,6 +770,7 @@ func from_dict(d: Dictionary) -> void:
 	for c in d.get("active_contracts", []):
 		active_contracts.append(c)
 	completed_contracts = int(d.get("completed_contracts", 0))
+	_fulfilled_boards = d.get("fulfilled_boards", {}).duplicate(true)
 	recruited_mates.clear()
 	for mid in d.get("recruited_mates", []):
 		recruited_mates.append(String(mid))
