@@ -13,7 +13,7 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "13f05120c6d70038e62bdef310e8a6b9f8d540c94c30273418ee3c48e1fa1045",
+          "hash": "2ee68d4517759f8ad0c1a25c7b2d6f038f007f8d6de92a3a918eb4dfb179581b",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -3452,8 +3452,8 @@
             "curl",
             "echo",
             "godot",
-            "install",
             "mkdir",
+            "rm",
             "sha256sum",
             "sudo",
             "unzip"
@@ -3548,9 +3548,7 @@
           ]
         }
       ],
-      "landings": [
-        "scripts"
-      ],
+      "landings": [],
       "mentions": [],
       "name": "CI",
       "permissions": [
@@ -3559,14 +3557,9 @@
       "pushes": false,
       "reach": [
         {
-          "boundary": "scenes",
-          "depth": 0,
-          "files": 1
-        },
-        {
           "boundary": "scripts",
           "depth": 0,
-          "files": 18
+          "files": 1
         },
         {
           "boundary": "site",
@@ -3574,104 +3567,8 @@
           "files": 6
         }
       ],
-      "readers": [
-        {
-          "by": "scenes/main_sea.tscn",
-          "call": "import",
-          "confidence": "ast",
-          "target": "scripts"
-        },
-        {
-          "by": "scripts/ai_fleet.gd",
-          "call": "import",
-          "confidence": "ast",
-          "target": "scripts"
-        },
-        {
-          "by": "scripts/captain_select.gd",
-          "call": "import",
-          "confidence": "ast",
-          "target": "scripts"
-        },
-        {
-          "by": "scripts/discovery_layer.gd",
-          "call": "import",
-          "confidence": "ast",
-          "target": "scripts"
-        },
-        {
-          "by": "scripts/economy_manager.gd",
-          "call": "import",
-          "confidence": "ast",
-          "target": "scripts"
-        },
-        {
-          "by": "scripts/harbour_desk.gd",
-          "call": "import",
-          "confidence": "ast",
-          "target": "scripts"
-        },
-        {
-          "by": "scripts/main_sea.gd",
-          "call": "import",
-          "confidence": "ast",
-          "target": "scripts"
-        },
-        {
-          "by": "scripts/naval_duel.gd",
-          "call": "import",
-          "confidence": "ast",
-          "target": "scripts"
-        },
-        {
-          "by": "scripts/port_town.gd",
-          "call": "import",
-          "confidence": "ast",
-          "target": "scripts"
-        },
-        {
-          "by": "scripts/save_manager.gd",
-          "call": "import",
-          "confidence": "ast",
-          "target": "scripts"
-        },
-        {
-          "by": "scripts/sea_atmosphere.gd",
-          "call": "import",
-          "confidence": "ast",
-          "target": "scripts"
-        },
-        {
-          "by": "scripts/sea_hud.gd",
-          "call": "import",
-          "confidence": "ast",
-          "target": "scripts"
-        },
-        {
-          "by": "scripts/ship_controller.gd",
-          "call": "import",
-          "confidence": "ast",
-          "target": "scripts"
-        },
-        {
-          "by": "scripts/storm_system.gd",
-          "call": "import",
-          "confidence": "ast",
-          "target": "scripts"
-        },
-        {
-          "by": "scripts/verify_suite.gd",
-          "call": "import",
-          "confidence": "ast",
-          "target": "scripts"
-        }
-      ],
+      "readers": [],
       "runs": [
-        {
-          "job": "verify-godot",
-          "path": "scenes/main_sea.tscn",
-          "runKind": "executes"
-        },
         {
           "job": "verify-godot",
           "path": "scripts/verify.sh",
@@ -3693,7 +3590,7 @@
           "via": "astro build"
         }
       ],
-      "runsCount": 4,
+      "runsCount": 3,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -4174,7 +4071,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "90ca975f2091677e442c683f99440e8aba630dfb",
+    "commit": "1f711041b80bde15576c57593f4577a829fe030e",
     "tracked": 386
   },
   "landings": [
