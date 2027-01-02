@@ -1,21 +1,15 @@
 # portlight-horizons: how it works
 
-Mapped at 2027-01-02 from commit 93d4336 by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit 1f71104 by Atlas 1.28.0.
 
 ## What this is
 
 9 parts, mostly GDScript (17 files), Astro (2), CSS (2), JavaScript (2), TypeScript (2) and shell (1). Work enters through 5 doors; CI and the game each reach 2 parts, and CI is followed because a pull request goes through it. It deploys a site to GitHub Pages. People run the game.
 
-## What changed since 2026-12-06 (fc35e6b)
+## What changed since 2027-01-02 (90ca975)
 
-- CI's pull request trigger no longer names `**/*.md` and `docs/**`.
-- CodeQL (.github/workflows/codeql.yml) is a new door. It starts on a pull request to main; on a push to main; on a schedule (`23 14 * * 1`), Monday at 14:23 UTC; or by hand. It runs no file this map can see.
-- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`23 21 * * 3`), Wednesday at 21:23 UTC; or by hand. It runs no file this map can see.
-- site/astro.config.mjs is now read by site/tests/focusable-scroll.test.mjs.
-- site/src/components/CodeCardGrid.astro is now read by site/tests/focusable-scroll.test.mjs.
-- site/src/pages/index.astro is now read by site/tests/focusable-scroll.test.mjs.
-- And 1 more new writer or reader of a place.
-- 7 files added and 19 changed content, across 5 parts.
+- CI no longer runs scenes/main_sea.tscn.
+- 1 file changed content, across 1 part.
 
 ## What comes in
 

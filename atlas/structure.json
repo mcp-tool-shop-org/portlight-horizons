@@ -13,7 +13,7 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "f603ca5361e2ba3dc0c32747734d19250496f16a7da751ccdd080879a5dfbdef",
+          "hash": "2ee68d4517759f8ad0c1a25c7b2d6f038f007f8d6de92a3a918eb4dfb179581b",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -21,7 +21,7 @@
           "path": ".github/workflows/codeql.yml"
         },
         {
-          "hash": "2f558dbcf31ca1ca2bb90c6f3ef0fcb35a52dd853afeb8fd68b47b6d4ec6e70c",
+          "hash": "6f61be9714d1edfad110c1724523092bb192f90fe57a41384d8ff1de7dde4634",
           "path": ".github/workflows/pages.yml"
         },
         {
@@ -3452,6 +3452,8 @@
             "curl",
             "echo",
             "godot",
+            "mkdir",
+            "rm",
             "sha256sum",
             "sudo",
             "unzip"
@@ -3620,6 +3622,7 @@
         }
       ],
       "uses": [
+        "actions/cache",
         "actions/checkout",
         "actions/setup-node"
       ],
@@ -4068,7 +4071,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "93d4336941297c011c07acb76d879585e23d17b6",
+    "commit": "1f711041b80bde15576c57593f4577a829fe030e",
     "tracked": 386
   },
   "landings": [

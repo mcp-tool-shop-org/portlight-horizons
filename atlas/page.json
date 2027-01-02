@@ -30,74 +30,32 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 7,
+      "added": 0,
       "assigned": 0,
-      "changed": 19,
+      "changed": 1,
       "moved": 0,
-      "parts": 5,
+      "parts": 1,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "door",
-        "sentence": "CI's pull request trigger no longer names `**/*.md` and `docs/**`.",
+        "sentence": "CI no longer runs scenes/main_sea.tscn.",
         "subjects": [
-          ".github/workflows/ci.yml"
+          ".github/workflows/ci.yml",
+          "scenes/main_sea.tscn"
         ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CodeQL (.github/workflows/codeql.yml) is a new door. It starts on a pull request to main; on a push to main; on a schedule (`23 14 * * 1`), Monday at 14:23 UTC; or by hand. It runs no file this map can see.",
-        "subjects": [
-          ".github/workflows/codeql.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`23 21 * * 3`), Wednesday at 21:23 UTC; or by hand. It runs no file this map can see.",
-        "subjects": [
-          ".github/workflows/scorecard.yml"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "site/astro.config.mjs is now read by site/tests/focusable-scroll.test.mjs.",
-        "subjects": [
-          "site/astro.config.mjs",
-          "site/tests/focusable-scroll.test.mjs"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "site/src/components/CodeCardGrid.astro is now read by site/tests/focusable-scroll.test.mjs.",
-        "subjects": [
-          "site/src/components/CodeCardGrid.astro",
-          "site/tests/focusable-scroll.test.mjs"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "site/src/pages/index.astro is now read by site/tests/focusable-scroll.test.mjs.",
-        "subjects": [
-          "site/src/pages/index.astro",
-          "site/tests/focusable-scroll.test.mjs"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "And 1 more new writer or reader of a place.",
-        "subjects": []
       },
       {
         "kind": "counts",
-        "sentence": "7 files added and 19 changed content, across 5 parts.",
+        "sentence": "1 file changed content, across 1 part.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "fc35e6bf81fe17da7abbc72fc93ce3432d019744",
-      "generatedAt": "2026-12-06T02:20:50.330Z"
+      "commit": "90ca975f2091677e442c683f99440e8aba630dfb",
+      "generatedAt": "2027-01-02T14:26:50.426Z"
     },
     "unchanged": false
   },
@@ -106,8 +64,8 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "93d4336941297c011c07acb76d879585e23d17b6",
-  "defaultBranch": "stitch/wave-ac-portlight-horizons",
+  "commit": "1f711041b80bde15576c57593f4577a829fe030e",
+  "defaultBranch": "main",
   "derived": "9 parts, mostly GDScript (17 files), Astro (2), CSS (2), JavaScript (2), TypeScript (2) and shell (1). Work enters through 5 doors; CI and the game each reach 2 parts, and CI is followed because a pull request goes through it. It deploys a site to GitHub Pages. People run the game.",
   "doors": [
     {
@@ -288,7 +246,7 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-02T09:34:30.626Z",
+  "generatedAt": "2027-01-02T14:38:38.283Z",
   "limits": [
     "6 writes and 12 reads use paths built at run time and are not named here.",
     "1 write and 1 read go to the player's data directory (user://), not to this repository.",
